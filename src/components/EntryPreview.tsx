@@ -135,7 +135,7 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
         <section className={styles.content}>
           <a className={styles.back} href={home}>← {t.back}</a>
           <div key={step} className={styles.panel}>
-            <p className="eyebrow">{live ? "Hiilsan" : t.preview}</p>
+            {!live && <p className="eyebrow">{t.preview}</p>}
             <h1 className="h2" ref={title} tabIndex={-1}>{heading}</h1>
             {finished ? (
               <>
@@ -249,10 +249,7 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
         <aside className={styles.visual}>
           <h2 className="h2">{demo ? t.demoHeading : t.heading}</h2>
           <p>{demo ? t.demoCaption : t.caption}</p>
-          <picture>
-            <source media="(max-width: 899px)" srcSet="/brand/hiilsan-logo.svg" />
-            <img alt="" src={demo ? "/screens/pos-mockup-9e92e241-1600.webp" : "/screens/hero-mockup-1502902b-1600.webp"} width="960" height="640" />
-          </picture>
+          <Shot name={demo ? "pos" : "hero"} alt="" sizes="(min-width: 900px) 46vw, 1px" className={demo ? styles.shotPos : styles.shotHero} />
         </aside>
       </main>
     </div>

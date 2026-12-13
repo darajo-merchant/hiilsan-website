@@ -32,8 +32,8 @@
 .progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 24px 0 18px; }
 .progress li { font-size: .88rem; line-height: 1.35; color: var(--muted); }
 .progress li::before { content: ""; display: block; margin-bottom: 9px; height: 4px; background: var(--line); border-radius: 3px; }
-.progress li[data-reached="true"]::before { background: var(--hs-purple-600); }
-.progress li[aria-current] { color: var(--hs-purple-700); font-weight: 600; }
+.progress li[data-reached="true"]::before { background: var(--ink); }
+.progress li[aria-current] { color: var(--ink); font-weight: 600; }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 14px; margin-top: 24px; }
 .fields label, .passField { grid-column: 1 / -1; font-size: .95rem; color: var(--ink); font-weight: 500; }
 .fields .half { grid-column: auto; }
@@ -70,11 +70,24 @@
 @media (min-width: 900px) {
   .layout { display: grid; grid-template-columns: 1fr 1.08fr; gap: 7%; padding-block: 40px; min-height: calc(100svh - 76px); align-items: center; }
   .content { padding-left: 12px; }
-  .visual { display: flex; flex-direction: column; background: var(--hs-night); border-radius: 24px; overflow: hidden; }
-  .visual h2 { color: white; margin: clamp(28px, 4vw, 56px) 9% 14px; font-size: clamp(2rem, 3.3vw, 2.9rem); }
-  .visual p { color: #d7d1e9; margin: 0 9% 40px; max-width: 36ch; font-size: 1.08rem; }
-  .visual picture { overflow: hidden; }
-  .visual img { object-fit: cover; aspect-ratio: 3 / 2; }
+  .visual {
+    display: flex; flex-direction: column;
+    background: var(--canvas); border: 1px solid var(--line); border-radius: 16px;
+    padding: clamp(32px, 3.6vw, 48px);
+  }
+  .visual h2 { color: var(--ink); margin: 0 0 12px; font-size: clamp(1.75rem, 2.5vw, 2.25rem); }
+  .visual p { color: var(--muted); margin: 0 0 32px; max-width: 40ch; font-size: 1rem; }
+  .visual picture {
+    position: relative; display: flex; overflow: hidden;
+    aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: 12px;
+  }
+  .visual picture img { width: 100%; height: auto; flex: none; }
+  /* The captures show the app's helper tab at the right edge; same patch as the home hero. */
+  .visual picture::after { content: ""; position: absolute; inset-inline-end: 0; }
+  .visual .shotHero { align-items: flex-start; background: var(--canvas); }
+  .visual .shotHero::after { top: 47.2%; height: 7.8%; width: 1.9%; background: #fff; border-right: 2px solid #f4f6f9; }
+  .visual .shotPos { aspect-ratio: 1898 / 828; align-items: flex-start; background: #f4f6fa; }
+  .visual .shotPos::after { top: 40.8%; height: 10.3%; width: 2.5%; background: #f4f6fa; }
 }
 @media (max-width: 520px) {
   .header { min-height: 64px; }
@@ -93,12 +106,12 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .panel > :not(:first-child) { animation: enter .29s var(--ease); }
-  .visual img { animation: settle .65s var(--ease); }
+  .visual { animation: rise .7s cubic-bezier(.2,.7,.2,1); }
   .progress li[aria-current]::before { transform-origin: left; animation: fill .34s var(--ease); }
   .fields input, .fields select, .fields textarea { transition: border-color .16s; }
 }
 @keyframes enter { from { opacity: .35; transform: translateY(7px); } }
-@keyframes settle { from { transform: scale(1.035); } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 @keyframes fill { from { transform: scaleX(0); } }
 
 .fields .consent { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-weight: 400; }

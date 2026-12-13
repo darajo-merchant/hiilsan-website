@@ -132,3 +132,4 @@ generated template. These rules now apply on top of sections 2 to 5.
   share one gap.
 - One entrance motion everywhere: fade and 20px rise, 0.7 s, `power3.out`, 0.08 s
   stagger in groups. Hovers change colour or a line, never size.
+- Demo and sign-in pages: the side panel is the same light canvas panel (1px line, radius 16) with a flat capture of the real till or dashboard, never a dark slab or a rendered device photo. The step bar uses ink, not purple.
