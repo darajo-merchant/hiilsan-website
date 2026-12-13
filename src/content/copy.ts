@@ -74,9 +74,9 @@ const en = {
         body: "The waiter opens Table 5, adds a shuwaarmo and a canjeero, then checks the order. With 5% VAT selected, the waiter sends it to the kitchen.",
       },
       {
-        role: "Owner",
-        title: "The guests are ready to pay",
-        body: "The owner opens the bill for Table 5. Once the guests pay $2.63 by EVC Plus, the owner records the payment and prints their receipt.",
+        role: "Cashier",
+title: "The guests are ready to pay",
+body: "The cashier opens the bill for Table 5. Once the guests pay $2.63 by EVC Plus, the cashier records the payment and prints their receipt.",
       },
       {
         role: "Owner",
@@ -402,9 +402,9 @@ const so: Copy = {
         body: "Adeeguhu wuxuu furaa miiska 5, wuxuuna ku daraa shuwaarmo iyo canjeero. Wuxuu hubiyaa dalabka, doortaa canshuurta 5%, kadibna jikada ayuu u diraa.",
       },
       {
-        role: "Milkiilaha",
-        title: "Martidu waxay rabaan inay bixiyaan lacagta",
-        body: "Milkiiluhu wuxuu furaa biilka miiska 5. Markay martidu $2.63 ku bixiyaan EVC Plus, milkiiluhu wuxuu diiwaangeliyaa lacagta oo daabacaa rasiidka.",
+       role: "Khasnajiga",
+title: "Martidu waxay rabaan inay bixiyaan lacagta",
+body: "Khasnajigu wuxuu furaa biilka miiska 5. Markay martidu $2.63 ku bixiyaan EVC Plus, khasnajigu wuxuu diiwaangeliyaa lacagta oo daabacaa rasiidka.",
       },
       {
         role: "Milkiilaha",
