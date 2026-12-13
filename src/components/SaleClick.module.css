@@ -110,7 +110,6 @@
 .receipt small { text-align: center; margin-top: auto; }
 .branch { position: relative; margin: 12px 0 18px; padding: 6px 14px; border: 1px solid var(--hs-purple-100); border-radius: 10px; background: var(--surface-2); }
 .branch svg { width: 100%; height: 27px; display: block; fill: none; stroke: var(--hs-purple-600); stroke-width: 1.6; }
-.branch svg path { stroke-dasharray: 140; }
 .demo .recent {
   display: flex;
   align-items: center;
@@ -135,7 +134,7 @@
   .cursor::before { animation: ring 1.45s both; }
   .receipt, .confirmed, .details, .recent, .branch strong, .branch em, .bill strong { animation: rise .42s cubic-bezier(.2,.75,.22,1) both; }
   .amount, .state { animation: update .26s ease-out both; }
-  .branch:has(em) path { animation: draw .78s ease-out both; }
+  .branch:has(em) svg { animation: draw .78s ease-out both; }
 }
 @keyframes glide {
   0%, 16% { opacity: 0; transform: translate(-65px,-42px); animation-timing-function: cubic-bezier(.35,0,.2,1); }
@@ -152,7 +151,7 @@
 }
 @keyframes update { from { opacity: .45; transform: translateY(3px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
-@keyframes draw { from { stroke-dashoffset: 140; } }
+@keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 .sheet[data-portal=true] { padding: 0; background: #f5f6fa; overflow: hidden; }
 .portal { --accent: #6354ed; position: relative; display: flex; flex-direction: column; flex: 1; padding: 14px; font-size: 13px; }
 .portal strong { font-size: 18px; letter-spacing: -.025em; }
