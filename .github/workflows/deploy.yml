@@ -1,8 +1,12 @@
 # Builds the website and publishes it to Cloudflare Pages (project hiilsan-website, the live
 # hiilsans.com). Runs on:
-#   - a push to main,
-#   - "Run workflow" on GitHub (Actions tab),
-#   - the app, when the platform saves the Plans form (repository_dispatch "plans-changed").
+#   - a push to main: publishes with the prices saved in src/content/plans.json,
+#   - "Run workflow" on GitHub (Actions tab): the same,
+#   - the app, when the platform saves the Plans form (repository_dispatch "plans-changed"):
+#     the app sends its prices with the request; they are checked, saved to plans.json on
+#     main, and published.
+# The workflow never asks the app for prices itself: Cloudflare refuses requests to
+# www.hiilsans.com from GitHub's servers (403).
 # Secrets to add in the repo (Settings, Secrets and variables, Actions):
 #   CLOUDFLARE_API_TOKEN   a token with "Cloudflare Pages: Edit" only
 #   CLOUDFLARE_ACCOUNT_ID  the Cloudflare account id
@@ -16,7 +20,7 @@ on:
     types: [plans-changed]
 
 permissions:
-  contents: read
+  contents: write   # only used to save new prices to plans.json on main
 
 # One deploy at a time; a newer one waits instead of cancelling a deploy half way.
 concurrency:
@@ -31,6 +35,8 @@ jobs:
       NEXT_PUBLIC_DEMO_INBOX: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
@@ -44,10 +50,23 @@ jobs:
         run: |
           if [ -n "${NEXT_PUBLIC_ENTRY_PREVIEW}" ]; then echo "NEXT_PUBLIC_ENTRY_PREVIEW is set: stopping."; exit 1; fi
 
-      - name: Get the live plan prices
+      - name: Use the prices the app sent
+        if: github.event_name == 'repository_dispatch'
         run: node scripts/sync-plans.mjs
         env:
+          PLANS_JSON: ${{ toJSON(github.event.client_payload.plans) }}
           REQUIRE_SYNC: "1"
+
+      - name: Save the new prices on main
+        if: github.event_name == 'repository_dispatch'
+        run: |
+          if git diff --quiet -- src/content/plans.json; then echo "Prices unchanged."; exit 0; fi
+          git config user.name "hiilsan-app"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/content/plans.json
+          git commit -m "Update plan prices from the app"
+          git pull --rebase origin main
+          git push origin HEAD:main
 
       - name: Test the site helper
         run: node scripts/assistant/test.mjs

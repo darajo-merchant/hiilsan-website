@@ -34,25 +34,37 @@ async function main() {
     return false;
   };
 
-  let res;
-  try {
-    res = await fetch(URL_, {
-      headers: { accept: "application/json" },
-      signal: AbortSignal.timeout(10000),
-      redirect: "error",
-    });
-  } catch (e) {
-    return warn(`could not reach ${URL_} (${e.cause?.code ?? e.name})`);
-  }
-  if (!res.ok) return warn(`${URL_} answered ${res.status}`);
-  if (!(res.headers.get("content-type") ?? "").includes("application/json"))
-    return warn("the answer was not JSON (a sign-in or error page?)");
-
   let d;
-  try {
-    d = await res.json();
-  } catch {
-    return warn("the answer could not be read as JSON");
+  let from = URL_;
+  if (process.env.PLANS_JSON) {
+    // GitHub Actions: the app sends its prices with the rebuild request, because
+    // Cloudflare refuses requests to the app from GitHub's servers (403).
+    from = "the app's rebuild request";
+    try {
+      d = JSON.parse(process.env.PLANS_JSON);
+    } catch {
+      return warn("PLANS_JSON could not be read as JSON");
+    }
+  } else {
+    let res;
+    try {
+      res = await fetch(URL_, {
+        headers: { accept: "application/json" },
+        signal: AbortSignal.timeout(10000),
+        redirect: "error",
+      });
+    } catch (e) {
+      return warn(`could not reach ${URL_} (${e.cause?.code ?? e.name})`);
+    }
+    if (!res.ok) return warn(`${URL_} answered ${res.status}`);
+    if (!(res.headers.get("content-type") ?? "").includes("application/json"))
+      return warn("the answer was not JSON (a sign-in or error page?)");
+
+    try {
+      d = await res.json();
+    } catch {
+      return warn("the answer could not be read as JSON");
+    }
   }
 
   const cents = (n) => Number.isInteger(n) && n >= 0 && n <= 1_000_000;
@@ -81,7 +93,7 @@ async function main() {
   if (!ok) return warn("the answer did not look like a plan list");
 
   const next = {
-    source: URL_,
+    source: from === URL_ ? URL_ : "https://www.hiilsans.com/api/public/plans (sent by the app)",
     synced_at: new Date().toISOString(),
     currency: d.currency,
     default_cycle: d.default_cycle,
