@@ -1,8 +1,8 @@
 {
   "source": "https://www.hiilsans.com/api/public/plans (sent by the app)",
-  "synced_at": "2026-12-13T10:01:16.951Z",
+  "synced_at": "2026-12-13T10:02:51.188Z",
   "currency": "USD",
-  "default_cycle": "monthly",
+  "default_cycle": "yearly",
   "yearly_saving": 20,
   "popular": "premium",
   "plans": [
