@@ -37,7 +37,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       <CustomerLogos locale={locale} />
-      <FollowSale t={t.story} />
+      <FollowSale t={t.story} locale={locale} />
       <Showcase locale={locale} link={pageHref(locale, "features")} />
       <nav className="container feature-index" aria-label={t.nav.features}>
         <a id="sell" href={pageHref(locale, "features") + "#sell"}>{t.hero.till}</a>

@@ -65,18 +65,18 @@ const en = {
     eyebrow: "Follow one sale",
     title: "From Table 5 to the day’s takings",
     note: "Follow a $2.63 lunch order through the Hiilsan demo café, from the waiter’s phone to the owner’s dashboard.",
-    order: "Order 0778, Table 5, $2.63",
-    status: ["New order", "Sent to the counter", "Paid by EVC Plus", "In the branch total"],
+    order: "Order #0778",
+    status: ["New order", "Sent to kitchen", "Paid by EVC Plus", "In the branch total"],
     steps: [
       {
         role: "Waiter",
-        title: "Lunch at Table 5",
-        body: "The guests order canjeero and shuwaarmo. Their waiter taps both items on the phone and sends the order to the counter. Hiilsan adds the VAT.",
+        title: "Two guests at Table 5",
+        body: "The waiter opens Table 5, adds a shuwaarmo and a canjeero, then checks the order. With 5% VAT selected, the waiter sends it to the kitchen.",
       },
       {
-        role: "Cashier",
-        title: "A tap to record the payment",
-        body: "The guest pays $2.63 by EVC Plus. The cashier records it against order 0778 and can print the receipt or send it to the guest’s phone.",
+        role: "Owner",
+        title: "The guests are ready to pay",
+        body: "The owner opens the bill for Table 5. Once the guests pay $2.63 by EVC Plus, the owner records the payment and prints their receipt.",
       },
       {
         role: "Owner",
@@ -392,19 +392,19 @@ const so: Copy = {
   story: {
     eyebrow: "Raac hal iib",
     title: "Miiska 5 ilaa wadarta iibka maanta",
-    note: "Raac dalab qado oo ah $2.63. Shaashadahani waxay ka yimaadeen maqaaxida tijaabada ee Hiilsan.",
-    order: "Dalab 0778, Miiska 5, $2.63",
-    status: ["Dalab cusub", "Khasnadda loo diray", "Lagu bixiyay EVC Plus", "Ku jira wadarta laanta"],
+    note: "Raac dalab qado oo ah $2.63, laga bilaabo telefoonka adeegaha ilaa shaashadda milkiilaha.",
+    order: "Dalab #0778",
+    status: ["Dalab cusub", "Jikada loo diray", "Lagu bixiyay EVC Plus", "Ku jira wadarta laanta"],
     steps: [
       {
         role: "Adeegaha",
-        title: "Qadada miiska 5",
-        body: "Martidu waxay dalbadaan canjeero iyo shuwaarmo. Adeeguhu labadaba ayuu telefoonkiisa ka doortaa, dabadeedna dalabka ayuu u diraa khasnadda. Hiilsan ayaa canshuurta ku dara.",
+        title: "Laba qof ayaa fadhiya miiska 5",
+        body: "Adeeguhu wuxuu furaa miiska 5, wuxuuna ku daraa shuwaarmo iyo canjeero. Wuxuu hubiyaa dalabka, doortaa canshuurta 5%, kadibna jikada ayuu u diraa.",
       },
       {
-        role: "Khasnajiga",
-        title: "Lacagta ayaa la diiwaangeliyaa",
-        body: "Macmiilku wuxuu $2.63 ku bixiyaa EVC Plus. Khasnajigu lacagta ayuu ku diiwaangeliyaa dalabka 0778. Rasiidka wuu daabici karaa ama telefoonka macmiilka ayuu u diri karaa.",
+        role: "Milkiilaha",
+        title: "Martidu waxay rabaan inay bixiyaan lacagta",
+        body: "Milkiiluhu wuxuu furaa biilka miiska 5. Markay martidu $2.63 ku bixiyaan EVC Plus, milkiiluhu wuxuu diiwaangeliyaa lacagta oo daabacaa rasiidka.",
       },
       {
         role: "Milkiilaha",

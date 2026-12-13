@@ -68,15 +68,6 @@ export function Motion() {
       });
     });
 
-    mm.add("(prefers-reduced-motion: no-preference) and (max-width: 1023px)", () => {
-      gsap.utils.toArray<HTMLElement>(".sale__fig").forEach((figure) => {
-        gsap.from(figure.querySelectorAll("picture"), {
-          y: 16, opacity: 0.65, stagger: 0.06, duration: 0.5, ease: "power3.out",
-          scrollTrigger: { trigger: figure, start: "top 92%", once: true },
-        });
-      });
-    });
-
     // "Follow one sale" is pinned and scrubbed on screens at least 1024 x 600.
     // Each step gets about one screen of scrolling. Shorter laptops, phones and
     // reduced motion keep the stacked layout, where every step has its screens.
@@ -96,12 +87,7 @@ export function Motion() {
       section.classList.add("sale--live");
       setActive(0);
 
-      const status = (i: number) => `.strip--stage [data-status="${i}"]`;
-      gsap.set(".pane--1, .pane--2, .pane0__sent, .pane2__recent", { autoAlpha: 0 });
-      gsap.set(`${status(1)}, ${status(2)}, ${status(3)}`, { autoAlpha: 0, y: 8 });
-
-      const swapStatus = (tl: gsap.core.Timeline, from: number, to: number, at: number) =>
-        tl.to(status(from), { autoAlpha: 0, y: -8, duration: 0.15 }, at).to(status(to), { autoAlpha: 1, y: 0, duration: 0.15 }, at + 0.1);
+      gsap.set(".pane--1, .pane--2", { autoAlpha: 0 });
 
       // The steps and the stage are pinned under the header together. About
       // 80% of a screen of scrolling moves the story one step on; the line on
@@ -148,25 +134,21 @@ export function Motion() {
         .to(".sale__rail-fill", { scaleY: at(2), ease: "none", duration: 1.0 }, 1.0)
         .to(".sale__rail-fill", { scaleY: 1, ease: "none", duration: 1.0 }, 2.0);
 
-      // Step 1: the waiter's order, then the same order sent.
-      tl.fromTo(".pane0__sent", { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, duration: 0.45 }, 0.25);
-      swapStatus(tl, 0, 1, 0.5);
-      tl.to(".pane0__cart", { autoAlpha: 0.45, duration: 0.3 }, 0.35);
-
-      // Step 2: the cashier's EVC Plus payment, then the receipt.
-      tl.to(".pane--0", { autoAlpha: 0, y: -24, duration: 0.3 }, 1.0)
-        .fromTo(".pane--1", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.35 }, 1.1);
-      swapStatus(tl, 1, 2, 1.3);
-
-      // Step 3: the branch total, then order 0778 at the top of recent orders.
-      tl.to(".pane--1", { autoAlpha: 0, y: -24, duration: 0.3 }, 2.0)
-        .fromTo(".pane--2", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 2.05)
-        .fromTo(".pane2__recent", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 2.3);
-      swapStatus(tl, 2, 3, 2.25);
-      tl.to({}, { duration: 0.5 });
-
-      // A click on a step scrolls to the point where that step is settled.
-      const settle = [0.15, 1.55, 2.65];
+      // Scroll switches roles. Each visible demo advances on its own clock.
+      tl.to(".pane--0", { autoAlpha: 0, y: -24, duration: 0.3 }, 1)
+        .fromTo(".pane--1", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.35 }, 1.1)
+        .to(".pane--1", { autoAlpha: 0, y: -24, duration: 0.3 }, 2)
+        .fromTo(".pane--2", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 2.05);
+      const panes = section.querySelectorAll<HTMLElement>("[data-pane]");
+      panes[0]?.setAttribute("data-ready", "");
+      const reveal = [0, 1.3, 2.24];
+      tl.eventCallback("onUpdate", () => {
+        const time = tl.time();
+        panes.forEach((pane, i) => {
+          pane.toggleAttribute("data-ready", time >= reveal[i] && (i === 2 || time < i + 1.05));
+        });
+      });
+      const settle = [0.78, 1.55, 2.65];
       const onClick = (e: Event) => {
         const i = steps.indexOf(e.currentTarget as HTMLElement);
         const st = tl.scrollTrigger;
@@ -178,6 +160,7 @@ export function Motion() {
       steps.forEach((s) => s.addEventListener("click", onClick));
 
       return () => {
+        panes.forEach((pane) => pane.removeAttribute("data-ready"));
         steps.forEach((s) => s.removeEventListener("click", onClick));
         ScrollTrigger.removeEventListener("refreshInit", fit);
         if (stage) stage.style.zoom = "";

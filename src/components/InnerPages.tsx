@@ -12,7 +12,7 @@ export function HowPage({ locale }: { locale: Locale }) {
   return (
     <Shell t={t} locale={locale} current="how">
       <PageHero title={p.how.title} lead={p.how.lead} />
-      <FollowSale t={t.story} />
+      <FollowSale t={t.story} locale={locale} />
       <Steps t={t} />
       <Faq t={t} items={t.faq.items.slice(0, 3)} more={<More href={pageHref(locale, "faq")} label={p.more.faq} />} />
       <Cta t={t} />
