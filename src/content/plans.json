@@ -1,0 +1,31 @@
+{
+  "source": "https://www.hiilsans.com/api/public/plans",
+  "synced_at": "2026-12-13T09:08:44.277Z",
+  "currency": "USD",
+  "default_cycle": "monthly",
+  "yearly_saving": 20,
+  "popular": "premium",
+  "plans": [
+    {
+      "key": "basic",
+      "name": "Basic",
+      "seats": 10,
+      "monthly": 1500,
+      "yearly": 1200
+    },
+    {
+      "key": "premium",
+      "name": "Premium",
+      "seats": 25,
+      "monthly": 2500,
+      "yearly": 2000
+    },
+    {
+      "key": "pro",
+      "name": "Pro",
+      "seats": 35,
+      "monthly": 3500,
+      "yearly": 2800
+    }
+  ]
+}

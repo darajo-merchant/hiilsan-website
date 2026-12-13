@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "deploy:production": "npm run build && npx wrangler pages deploy out --project-name hiilsan-website --branch main",
+    "sync:plans": "node scripts/sync-plans.mjs",
+    "deploy:production": "node scripts/sync-plans.mjs && npm run build && npx wrangler pages deploy out --project-name hiilsan-website --branch main",
     "start": "node scripts/serve-out.mjs",
     "lint": "eslint"
   },

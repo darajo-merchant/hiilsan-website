@@ -8,6 +8,7 @@ import { assistant, METHODS } from "@/content/assistant";
 import type { Reply } from "@/lib/ask-engine";
 import { answer } from "@/lib/ask-engine";
 import { PAGE_SLUG } from "@/content/pages";
+import { plans } from "@/content/plans";
 
 // "Ask Hiilsan": a question helper that answers from the website's own text.
 // It opens only when the visitor asks for it, runs entirely in the browser,
@@ -153,18 +154,24 @@ export function SiteAssistant({ locale }: { locale: Locale }) {
   const Answer = ({ r }: { r: Reply }) => {
     if (r.t === "topic") {
       const tp = c.topics[r.id];
+      // The price answer is built from the synced plan prices.
+      const pr = r.id === "price" ? c.prices(plans) : null;
+      const list = pr ? pr.list : tp.list;
       return (
         <>
-          {tp.a.map((p) => (
+          {(pr ? pr.a : tp.a).map((p) => (
             <p key={p}>{p}</p>
           ))}
-          {tp.list && (
+          {list && (
             <ul className="ask__list">
-              {tp.list.map((p) => (
+              {list.map((p) => (
                 <li key={p}>{p}</li>
               ))}
             </ul>
           )}
+          {pr?.after.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
           {tp.actions && <Links list={tp.actions} />}
         </>
       );
@@ -172,10 +179,10 @@ export function SiteAssistant({ locale }: { locale: Locale }) {
     if (r.t === "plan")
       return (
         <>
-          {c.plan(r.n).map((p) => (
+          {c.plan(r.n, plans).map((p) => (
             <p key={p}>{p}</p>
           ))}
-          <Links list={r.n > 35 ? ["whatsapp", "demo"] : ["pricing", "demo"]} />
+          <Links list={r.n > Math.max(...plans.plans.map((p) => p.seats)) ? ["whatsapp", "demo"] : ["pricing", "demo"]} />
         </>
       );
     if (r.t === "method")

@@ -6,10 +6,11 @@ import { businessTypes, entry } from "@/content/entry";
 import { homeHref } from "@/content/pages";
 import { TrackingLinks } from "./RequestTracking";
 import { Shot } from "./Shot";
+import { plans, usd } from "@/content/plans";
 import styles from "./EntryPreview.module.css";
 
-const groups = [["business", "type", "staff", "city"], ["name", "phone", "email", "message"]] as const;
-const empty = { business: "", type: "", staff: "", city: "", name: "", phone: "", email: "", message: "" };
+const groups = [["business", "type", "staff", "city", "plan", "cycle"], ["name", "phone", "email", "message"]] as const;
+const empty = { business: "", type: "", staff: "", city: "", plan: "", cycle: plans.default_cycle as string, name: "", phone: "", email: "", message: "" };
 
 export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" | "demo" }) {
   const [language, setLanguage] = useState(locale);
@@ -43,6 +44,18 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
     title.current?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }, [step]);
+
+  // The pricing page links here with ?plan=premium&cycle=yearly: start with that choice.
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search);
+    const plan = query.get("plan") ?? "";
+    const cycle = query.get("cycle") ?? "";
+    if (!plans.plans.some(p => p.key === plan)) return;
+    // After the first paint, so the prerendered page and the browser agree when React takes over.
+    const frame = requestAnimationFrame(() =>
+      setValues(v => ({ ...v, plan, cycle: cycle === "monthly" || cycle === "yearly" ? cycle : v.cycle })));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute("lang", language);
@@ -82,6 +95,8 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
           phone: values.phone,
           email: values.email,
           message: values.message,
+          plan: values.plan || null,
+          cycle: values.plan ? values.cycle : null,
         }),
       });
       const receipt = await response.json();
@@ -90,7 +105,7 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
         return;
       }
       setTracking(receipt.tracking);
-      setValues(empty);
+      setValues({ ...empty, cycle: values.cycle });
       submission.current = "";
       move(3);
     } catch {
@@ -143,7 +158,8 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
                 {step < 2 ? (
                   <div className={styles.fields}>
                     {groups[step].map(field => {
-                      const optional = ["staff", "city", "email", "message"].includes(field);
+                      if (field === "cycle" && !values.plan) return null;
+                      const optional = ["staff", "city", "plan", "cycle", "email", "message"].includes(field);
                       const bind = {
                         value: values[field],
                         required: !optional,
@@ -151,9 +167,20 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
                           setValues({ ...values, [field]: event.target.value }),
                       };
                       return (
-                        <label key={field} className={field === "staff" || field === "city" ? styles.half : undefined}>
-                          <span>{t.fields[field]} {optional && <small>{t.optional}</small>}</span>
-                          {field === "type" ? (
+                        <label key={field} className={["staff", "city", "plan", "cycle"].includes(field) ? styles.half : undefined}>
+                          <span>{t.fields[field]} {optional && field !== "cycle" && <small>{t.optional}</small>}</span>
+                          {field === "plan" ? (
+                            <select {...bind}>
+                              <option value="">{t.planNone}</option>
+                              {plans.plans.map(p => <option key={p.key} value={p.key}>{p.name}</option>)}
+                            </select>
+                          ) : field === "cycle" ? (
+                            <select {...bind}>
+                              {(["monthly", "yearly"] as const).map(c => (
+                                <option key={c} value={c}>{t.cycles[c]}, {t.perMonth.replace("{price}", usd(plans.plans.find(p => p.key === values.plan)?.[c] ?? 0))}</option>
+                              ))}
+                            </select>
+                          ) : field === "type" ? (
                             <select {...bind}>
                               <option value="">{t.choose}</option>
                               {types.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
@@ -185,7 +212,9 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
                     </div>
                     <dl>
                       {group.map(field => values[field].trim() && (
-                        <div key={field}><dt>{t.fields[field]}</dt><dd>{field === "type" ? types.find(type => type.id === values.type)?.label : values[field]}</dd></div>
+                        <div key={field}><dt>{t.fields[field]}</dt><dd>{field === "type" ? types.find(type => type.id === values.type)?.label
+                          : field === "plan" ? plans.plans.find(p => p.key === values.plan)?.name
+                          : field === "cycle" ? (values.plan ? t.cycles[values.cycle as "monthly" | "yearly"] : null) : values[field]}</dd></div>
                       ))}
                     </dl>
                     {index === 1 && whatsapp && <p className={styles.notice}>{t.whatsapp}</p>}

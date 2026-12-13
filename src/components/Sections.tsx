@@ -6,6 +6,8 @@ import { Motion } from "./Motion";
 import { SiteAssistant } from "./SiteAssistant";
 import { Shot } from "./Shot";
 import type { PageKey } from "@/content/pages";
+import { plans as planData, usd } from "@/content/plans";
+import { useId } from "react";
 
 // Shared building blocks for the homepage and the inner pages.
 
@@ -202,55 +204,103 @@ export function Businesses({ t, href, label }: { t: Copy; href: string; label: s
   );
 }
 
+const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
+
+// Plans and prices come from the app (src/content/plans.json). Both cycles are in
+// the page; two radio buttons show one or the other with CSS, so it works without
+// JavaScript, and the platform's chosen cycle is the one checked when the page is built.
 export function Pricing({ t, head = true, more }: { t: Copy; head?: boolean; more?: React.ReactNode }) {
+  const p = t.pricing;
+  const id = useId().replace(/:/g, "");
+  const { plans, popular, yearly_saving: saving, default_cycle: first } = planData;
   return (
-    <section id="pricing" className="section" aria-labelledby={head ? "pricing-title" : undefined} aria-label={head ? undefined : t.pricing.title}>
+    <section id="pricing" className="section" aria-labelledby={head ? "pricing-title" : undefined} aria-label={head ? undefined : p.title}>
       <div className="container">
-        {head && <Head id="pricing-title" title={t.pricing.title} lead={t.pricing.lead} />}
-        <ul className="plans" data-stagger>
-          {t.pricing.plans.map((p, i) => (
-            <li key={p.name} className={i === 1 ? "plan plan--popular" : "plan"}>
-              <div className="plan__top">
-                <h3 className="h3">{p.name}</h3>
-                {i === 1 && <span className="plan__tag">{t.pricing.popular}</span>}
-              </div>
-              <p className="plan__blurb">{p.blurb}</p>
-              <p className="plan__price">
-                <strong>{p.price}</strong> {p.per && <span>{p.per}</span>}
-              </p>
-              <p className="plan__billed">{p.note}</p>
-              <a className={i === 1 ? "btn btn--primary plan__cta" : "btn btn--secondary plan__cta"} href={t.links.demo}>
-                {t.pricing.cta}
-              </a>
-              <ul className="checks plan__points">
-                {p.points.map((pt) => (
-                  <li key={pt}>
-                    <Check />
-                    {pt}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
+        {head && <Head id="pricing-title" title={p.title} lead={p.lead} />}
+        <div className="pricing">
+          <input className="cyc__in cyc__in--m" type="radio" name={`cycle-${id}`} id={`${id}-m`} defaultChecked={first === "monthly"} />
+          <input className="cyc__in cyc__in--y" type="radio" name={`cycle-${id}`} id={`${id}-y`} defaultChecked={first === "yearly"} />
+          <div className="cyc">
+            <label htmlFor={`${id}-m`}>{p.monthly}</label>
+            <label htmlFor={`${id}-y`}>
+              {p.yearly}
+              {saving > 0 && <em>{fill(p.save, { n: saving })}</em>}
+            </label>
+          </div>
+          <ul className="plans" data-stagger>
+            {plans.map((plan) => {
+              const top = plan.key === popular;
+              const extra = p.extras[plan.key];
+              return (
+                <li key={plan.key} className={top ? "plan plan--popular" : "plan"}>
+                  <div className="plan__top">
+                    <h3 className="h3">{plan.name}</h3>
+                    {top && <span className="plan__tag">{p.popular}</span>}
+                  </div>
+                  {extra && <p className="plan__blurb">{extra.blurb}</p>}
+                  <div className="plan__cost">
+                    <div className="plan__cycle plan__cycle--y">
+                      <p className="plan__price">
+                        <strong>{usd(plan.yearly)}</strong> <span>{p.per}</span>
+                      </p>
+                      <p className="plan__billed">{fill(p.billedYearly, { total: usd(plan.yearly * 12) })}</p>
+                    </div>
+                    <div className="plan__cycle plan__cycle--m">
+                      <p className="plan__price">
+                        <strong>{usd(plan.monthly)}</strong> <span>{p.per}</span>
+                      </p>
+                      <p className="plan__billed">{p.billedMonthly}</p>
+                    </div>
+                  </div>
+                  {/* One button per cycle in the same spot; the toggle shows one. The demo form
+                      opens with this plan and cycle already picked. */}
+                  <div className="plan__go">
+                    {(["yearly", "monthly"] as const).map((c) => (
+                      <a key={c} className={(top ? "btn btn--primary" : "btn btn--secondary") + " plan__cta plan__cycle plan__cycle--" + c[0]}
+                        href={t.links.demo.startsWith("/") ? `${t.links.demo}?plan=${plan.key}&cycle=${c}` : t.links.demo}>
+                        {p.cta}
+                      </a>
+                    ))}
+                  </div>
+                  <ul className="checks plan__points">
+                    {[fill(p.seats, { n: plan.seats }), ...(extra?.points ?? [])].map((pt) => (
+                      <li key={pt}>
+                        <Check />
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <div className="demo-band" data-reveal>
+          <div>
+            <h3 className="h4">{p.demo.name}</h3>
+            <p>{p.demo.text}</p>
+          </div>
+          <a className="btn btn--secondary" href={t.links.demo}>
+            {p.demo.cta}
+          </a>
+        </div>
         <div className="included" data-reveal>
-          <h3 className="h4">{t.pricing.includedTitle}</h3>
+          <h3 className="h4">{p.includedTitle}</h3>
           <ul className="included__list">
-            {t.pricing.included.map((x) => (
+            {p.included.map((x) => (
               <li key={x}>
                 <Check />
                 {x}
               </li>
             ))}
           </ul>
-          <p className="included__note">{t.pricing.yearly}</p>
+          {saving > 0 && <p className="included__note">{fill(p.yearlyNote, { n: saving })}</p>}
         </div>
         {more}
       </div>
     </section>
   );
 }
-
 export function Steps({ t }: { t: Copy }) {
   return (
     <section className="section section--canvas" aria-labelledby="steps-title">

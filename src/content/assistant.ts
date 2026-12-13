@@ -5,6 +5,18 @@
 // Somali is a first draft for a native speaker to check.
 
 import type { Locale } from "./copy";
+import type { Plan, PlanData } from "./plans";
+
+// Prices come from src/content/plans.json (synced from the app), passed in by the
+// component, so this file stays free of runtime imports and the tests can run it.
+const money = (c: number) => `$${c % 100 ? (c / 100).toFixed(2) : c / 100}`;
+const bySeats = (d: PlanData) => [...d.plans].sort((a, b) => a.seats - b.seats);
+/** The smallest plan that fits n people, the next one up, and the largest. */
+const fitFor = (n: number, d: PlanData) => {
+  const all = bySeats(d);
+  const i = all.findIndex((p) => p.seats >= n);
+  return { fit: i >= 0 ? all[i] : undefined, up: i >= 0 ? all[i + 1] : undefined, top: all[all.length - 1] };
+};
 
 export type TopicId =
   | "price"
@@ -72,7 +84,9 @@ export type AssistantCopy = {
   waText: string;
   small: Record<SmallTalk, string>;
   /** Plan advice for a team of n people who sign in. */
-  plan: (n: number) => string[];
+  plan: (n: number, d: PlanData) => string[];
+  /** The price answer: paragraphs before and after one line per plan. */
+  prices: (d: PlanData) => { a: string[]; list: string[]; after: string[] };
   /** Whether a named payment method is one Hiilsan lists. */
   method: (name: string, listed: boolean) => string[];
   topics: Record<TopicId, Topic>;
@@ -102,7 +116,7 @@ export const METHODS: { name: string; listed: boolean; keys: string[] }[] = [
 // Words both languages share, so a Somali visitor on the English page (or the
 // other way round) still finds an answer.
 const shared: Partial<Record<TopicId, string[]>> = {
-  price: ["$", "usd", "dollar", "price", "pricing", "cost", "plan", "plans", "premium", "pro", "qiimo", "qiimaha", "imisa", "lacagta"],
+  price: ["$", "usd", "dollar", "price", "pricing", "cost", "plan", "plans", "basic", "premium", "pro", "yearly", "annual", "qiimo", "qiimaha", "imisa", "lacagta"],
   payments: ["evc", "zaad", "edahab", "sahal", "waafi", "jeeb", "mycash", "premier wallet", "lacag-bixin"],
   qr: ["qr", "qr code"],
   deyn: ["deyn", "credit", "dayn"],
@@ -152,15 +166,24 @@ const en: AssistantCopy = {
     pick: "I'm not sure which one you mean. Is it one of these?",
     more: "Here is where you can go from there:",
   },
-  plan: (n) =>
-    n <= 25
-      ? [
-          `For ${n} ${n === 1 ? "person" : "people"}, Premium fits: $25 a month for up to 25 team members.`,
-          "If you expect to grow past 25, Pro is $35 a month for up to 35 team members. Both plans have everything Hiilsan does.",
-        ]
-      : n <= 35
-        ? [`For ${n} people, Pro fits: $35 a month for up to 35 team members, and we help you set up and move your data.`]
-        : [`Pro covers up to 35 team members. For a team of ${n}, talk to us and we will work out the right setup with you.`],
+  plan: (n, d) => {
+    const { fit, up, top } = fitFor(n, d);
+    if (!fit) return [`Our largest plan, ${top.name}, covers up to ${top.seats} team members. For a team of ${n}, talk to us and we will work out the right setup with you.`];
+    const line = (p: Plan) => `${money(p.monthly)} a month, or ${money(p.yearly)} a month paid yearly`;
+    return [
+      `For ${n} ${n === 1 ? "person" : "people"}, ${fit.name} fits: up to ${fit.seats} team members for ${line(fit)}.`,
+      ...(up ? [`If you expect to grow past ${fit.seats}, ${up.name} covers up to ${up.seats} team members for ${line(up)}.`] : []),
+      "Every plan has everything Hiilsan does.",
+    ];
+  },
+  prices: (d) => ({
+    a: [`The demo is free and needs no payment. After that there are ${d.plans.length} plans, paid monthly or yearly:`],
+    list: bySeats(d).map((p) => `${p.name}: ${money(p.monthly)} a month, or ${money(p.yearly)} a month paid yearly. Up to ${p.seats} team members.`),
+    after: [
+      ...(d.yearly_saving > 0 ? [`Paying yearly saves up to ${d.yearly_saving}%.`] : []),
+      "Every plan has everything Hiilsan does, including the AI assistant. Tell me how many people will sign in and I'll say which plan fits.",
+    ],
+  }),
   method: (name, listed) =>
     listed
       ? [`Yes. ${name} is one of the payment methods you can record in Hiilsan, and every payment lands in your branch total.`]
@@ -171,11 +194,7 @@ const en: AssistantCopy = {
   topics: {
     price: {
       q: "How much does it cost?",
-      a: [
-        "The demo is free and needs no payment. After that there are two plans, both billed monthly:",
-        "Premium is $25 a month for up to 25 team members. Pro is $35 a month for up to 35 team members, and we help you set up and move your data.",
-        "Both plans have everything Hiilsan does, including the AI assistant. Tell me how many people will sign in and I'll say which plan fits.",
-      ],
+      a: [], // built from the synced prices, see prices()
       actions: ["pricing", "demo"],
       next: ["start", "fit", "ai"],
       keys: ["how much", "expensive", "cheap", "per month", "monthly", "pay for", "subscription", "fee", "fees", "free", "trial", "demo", "difference between", "which plan", "package"],
@@ -281,7 +300,7 @@ const en: AssistantCopy = {
       q: "What does the AI assistant do?",
       a: [
         "Inside the app you can ask it how the business is doing this week or this month, who owes you, or to take an order. It also runs daily automations, like low-stock alerts and Deyn reminders.",
-        "It sees only your business, and it asks before it changes anything. It is included in both plans.",
+        "It sees only your business, and it asks before it changes anything. It is included in every plan.",
       ],
       next: ["reports", "deyn", "price"],
       keys: ["chat", "automation", "automations", "artificial intelligence", "how is my business", "bot", "smart"],
@@ -487,15 +506,24 @@ const so: AssistantCopy = {
     pick: "Ma hubo midka aad u jeeddo. Ma mid kuwan ka mid ah baa?",
     more: "Waa kuwan meelaha aad halkaas uga gudbi karto:",
   },
-  plan: (n) =>
-    n <= 25
-      ? [
-          `${n} qof, Premium ayaa ku habboon: $25 bishii, ilaa 25 xubnood oo shaqaale ah.`,
-          "Haddii aad filayso inaad ka badato 25, Pro waa $35 bishii, ilaa 35 xubnood. Labada qorshaba waxay leeyihiin wax kasta oo Hiilsan qabto.",
-        ]
-      : n <= 35
-        ? [`${n} qof, Pro ayaa ku habboon: $35 bishii, ilaa 35 xubnood, waxaanan kaa caawinaynaa dejinta iyo u guurinta xogtaada.`]
-        : [`Pro wuxuu qaadaa ilaa 35 xubnood. Koox ${n} qof ah, nala soo xiriir si aan kuula dejinno habka ku habboon.`],
+  plan: (n, d) => {
+    const { fit, up, top } = fitFor(n, d);
+    if (!fit) return [`Qorshahayaga ugu weyn, ${top.name}, wuxuu qaadaa ilaa ${top.seats} xubnood. Koox ${n} qof ah, nala soo xiriir si aan kuula dejinno habka ku habboon.`];
+    const line = (p: Plan) => `${money(p.monthly)} bishii, ama ${money(p.yearly)} bishii haddii sanadkii la bixiyo`;
+    return [
+      `${n} qof, ${fit.name} ayaa ku habboon: ilaa ${fit.seats} xubnood, ${line(fit)}.`,
+      ...(up ? [`Haddii aad filayso inaad ka badato ${fit.seats}, ${up.name} wuxuu qaadaa ilaa ${up.seats} xubnood, ${line(up)}.`] : []),
+      "Qorshe kasta wuxuu leeyahay wax kasta oo Hiilsan qabto.",
+    ];
+  },
+  prices: (d) => ({
+    a: [`Bandhiggu waa bilaash, lacagna looma baahna. Kadib waxaa jira ${d.plans.length} qorshe, oo bil kasta ama sanadkii la bixin karo:`],
+    list: bySeats(d).map((p) => `${p.name}: ${money(p.monthly)} bishii, ama ${money(p.yearly)} bishii haddii sanadkii la bixiyo. Ilaa ${p.seats} xubnood.`),
+    after: [
+      ...(d.yearly_saving > 0 ? [`Sanadkii oo la bixiyo wuxuu badbaadiyaa ilaa ${d.yearly_saving}%.`] : []),
+      "Qorshe kasta wuxuu leeyahay wax kasta oo Hiilsan qabto, oo uu ku jiro kaaliyaha AI. Ii sheeg inta qof ee galaysa, waxaan kuu sheegayaa qorshaha ku habboon.",
+    ],
+  }),
   method: (name, listed) =>
     listed
       ? [`Haa. ${name} waa mid ka mid ah hababka lacag-bixinta ee aad ku diiwaangelin karto Hiilsan, lacag kastana waxay gashaa wadarta laantaada.`]
@@ -503,11 +531,7 @@ const so: AssistantCopy = {
   topics: {
     price: {
       q: "Imisa ayuu ku kacayaa?",
-      a: [
-        "Tijaabadu waa bilaash, lacagna looma baahna. Kadib waxaa jira laba qorshe oo bil kasta la bixiyo:",
-        "Premium waa $25 bishii, ilaa 25 xubnood oo shaqaale ah. Pro waa $35 bishii, ilaa 35 xubnood, waxaanan kaa caawinaynaa dejinta iyo u guurinta xogtaada.",
-        "Labada qorshaba waxay leeyihiin wax kasta oo Hiilsan qabto, oo uu ku jiro kaaliyaha AI. Ii sheeg inta qof ee galaysa, waxaan kuu sheegayaa qorshaha ku habboon.",
-      ],
+      a: [], // built from the synced prices, see prices()
       actions: ["pricing", "demo"],
       next: ["start", "fit", "ai"],
       keys: ["imisa", "qaali", "jaban", "bishii", "bil", "bilaash", "tijaabo", "bixin", "qorshe", "qorshaha", "farqiga"],
@@ -613,7 +637,7 @@ const so: AssistantCopy = {
       q: "Kaaliyaha AI muxuu qabtaa?",
       a: [
         "Gudaha app-ka waxaad weydiin kartaa sida ganacsigu u socdo toddobaadkan ama bishan, cidda deynta kugu leh, ama inuu dalab qaado. Wuxuu kaloo socodsiiyaa hawlo maalinle ah, sida digniinta alaab yaraatay iyo xusuusinta Deynta.",
-        "Wuxuu arkaa ganacsigaaga oo keliya, wax uu beddelo kahor wuu ku weydiiyaa. Labada qorshaba wuu ku jiraa.",
+        "Wuxuu arkaa ganacsigaaga oo keliya, wax uu beddelo kahor wuu ku weydiiyaa. Qorshe kasta wuu ku jiraa.",
       ],
       next: ["reports", "deyn", "price"],
       keys: ["weydii", "hawlo", "otomaatig"],

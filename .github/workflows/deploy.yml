@@ -1,0 +1,61 @@
+# Builds the website and publishes it to Cloudflare Pages (project hiilsan-website, the live
+# hiilsans.com). Runs on:
+#   - a push to main,
+#   - "Run workflow" on GitHub (Actions tab),
+#   - the app, when the platform saves the Plans form (repository_dispatch "plans-changed").
+# Secrets to add in the repo (Settings, Secrets and variables, Actions):
+#   CLOUDFLARE_API_TOKEN   a token with "Cloudflare Pages: Edit" only
+#   CLOUDFLARE_ACCOUNT_ID  the Cloudflare account id
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [plans-changed]
+
+permissions:
+  contents: read
+
+# One deploy at a time; a newer one waits instead of cancelling a deploy half way.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_PUBLIC_DEMO_INBOX: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # Never publish the private entry preview.
+      - name: Check build settings
+        run: |
+          if [ -n "${NEXT_PUBLIC_ENTRY_PREVIEW}" ]; then echo "NEXT_PUBLIC_ENTRY_PREVIEW is set: stopping."; exit 1; fi
+
+      - name: Get the live plan prices
+        run: node scripts/sync-plans.mjs
+        env:
+          REQUIRE_SYNC: "1"
+
+      - name: Test the site helper
+        run: node scripts/assistant/test.mjs
+
+      - run: npm run build
+
+      - name: Publish to Cloudflare Pages
+        run: npx wrangler pages deploy out --project-name hiilsan-website --branch main --commit-dirty=true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

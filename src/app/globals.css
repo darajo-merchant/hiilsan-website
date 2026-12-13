@@ -561,7 +561,33 @@ picture img { width: 100%; height: auto; }
 .plan__billed { margin-block-start: 6px; font-size: 14px; color: var(--muted); }
 .plan__cta { margin-block: 24px; width: 100%; justify-content: center; }
 .plan__points { padding-block-start: 20px; border-block-start: 1px solid var(--line); }
-.included { margin-block-start: 40px; padding-block-start: 24px; border-block-start: 1px solid var(--line-strong); }
+/* Monthly or yearly: two hidden radios before the switch and the plans. */
+.pricing { position: relative; display: grid; }
+.cyc__in { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.cyc {
+  justify-self: start; display: inline-flex; gap: 4px; margin-block-end: 24px; padding: 4px;
+  border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface);
+}
+.cyc label {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding-inline: 18px;
+  border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--muted); cursor: pointer;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+.cyc label:hover { color: var(--ink); }
+.cyc em { font-style: normal; font-size: 13px; font-weight: 600; color: var(--hs-purple-600); }
+.cyc__in--y:checked ~ .cyc label[for$="-y"], .cyc__in--m:checked ~ .cyc label[for$="-m"] { background: var(--hs-purple-600); color: #fff; }
+.cyc__in--y:checked ~ .cyc label[for$="-y"] em { color: #fff; }
+.cyc__in--y:focus-visible ~ .cyc label[for$="-y"], .cyc__in--m:focus-visible ~ .cyc label[for$="-m"] { outline: 2px solid var(--hs-purple-600); outline-offset: 2px; }
+/* Both prices share one cell, so switching never moves the cards. */
+.plan__cost { display: grid; }
+.plan__cycle { grid-area: 1 / 1; }
+.plan__go { display: grid; }
+.cyc__in--y:checked ~ .plans .plan__cycle--m, .cyc__in--m:checked ~ .plans .plan__cycle--y { visibility: hidden; }
+.demo-band {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px;
+  margin-block-start: 24px; padding: 20px 24px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface);
+}
+.demo-band p { margin-block-start: 4px; color: var(--muted); max-width: 60ch; }.included { margin-block-start: 40px; padding-block-start: 24px; border-block-start: 1px solid var(--line-strong); }
 .included__list { display: grid; gap: 10px 32px; margin-block-start: 16px; }
 .included__list li { display: flex; gap: 10px; color: var(--ink); }
 .included__list svg { color: var(--hs-purple-600); flex: none; margin-block-start: 3px; }

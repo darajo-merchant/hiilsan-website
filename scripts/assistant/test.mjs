@@ -2,6 +2,7 @@
 // Run: node scripts/assistant/test.mjs   (Node 23.6+ loads the TypeScript sources directly)
 import { answer } from "../../src/lib/ask-engine.ts";
 import { assistant, METHODS } from "../../src/content/assistant.ts";
+import plans from "../../src/content/plans.json" with { type: "json" };
 
 const sets = [assistant.en.topics, assistant.so.topics];
 const show = (r) =>
@@ -19,6 +20,9 @@ const cases = [
   ["we are 30 staff, which plan?", "plan:30"],
   ["I have 12 employees", "plan:12"],
   ["we have 50 people", "plan:50"],
+  ["8 staff", "plan:8"],
+  ["how much is the yearly plan", "price"],
+  ["what does basic cost", "price"],
   ["imisa ayuu ku kacayaa bishii", "price"],
   ["10 shaqaale ayaan leeyahay", "plan:10"],
   // payments
@@ -115,5 +119,35 @@ for (const [q, want, last] of cases) {
     console.log(`FAIL  ${JSON.stringify(q)}  want ${want}  got ${got}`);
   }
 }
-console.log(`${cases.length - fail}/${cases.length} passed`);
+// Plan advice follows the synced seat limits, smallest plan that fits first.
+const bySeats = [...plans.plans].sort((a, b) => a.seats - b.seats);
+const advice = [
+  [1, bySeats[0].name],
+  [bySeats[0].seats, bySeats[0].name],
+  [bySeats[0].seats + 1, bySeats[1].name],
+  [bySeats.at(-1).seats, bySeats.at(-1).name],
+];
+let checks = cases.length;
+for (const [lang, c] of Object.entries(assistant)) {
+  for (const [n, name] of advice) {
+    checks++;
+    const first = c.plan(n, plans)[0];
+    if (!first.includes(`${name} `)) {
+      fail++;
+      console.log(`FAIL  ${lang} plan(${n}) should name ${name}: ${first}`);
+    }
+  }
+  checks += 2;
+  const big = c.plan(bySeats.at(-1).seats + 1, plans)[0];
+  if (!big.includes(String(bySeats.at(-1).seats))) {
+    fail++;
+    console.log(`FAIL  ${lang} plan over the limit: ${big}`);
+  }
+  const pr = c.prices(plans);
+  if (pr.list.length !== plans.plans.length || pr.list.join(" ").includes("NaN")) {
+    fail++;
+    console.log(`FAIL  ${lang} price list: ${pr.list}`);
+  }
+}
+console.log(`${checks - fail}/${checks} passed`);
 process.exit(fail ? 1 : 0);

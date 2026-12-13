@@ -6,6 +6,8 @@ const categories = new Set([
   "travel", "airline", "ecommerce", "hotel", "electronics", "perfume", "clothing",
   "laundry", "wholesale", "other",
 ]);
+const plans = new Set(["basic", "premium", "pro"]);
+const cycles = new Set(["monthly", "yearly"]);
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 const reply = (status, data = {}) => Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
 
@@ -23,7 +25,12 @@ function validate(body) {
   if (data.email && !/^[a-zA-Z0-9._%+'-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(data.email)) return null;
   const staff = body.staff_count;
   if (staff !== null && (!Number.isInteger(staff) || staff < 0 || staff > 100000)) return null;
-  return { ...data, business_type: body.business_type, staff_count: staff };
+  // The plan picked on the form: optional, and only from the fixed list.
+  const plan = body.plan ?? null;
+  if (plan !== null && !plans.has(plan)) return null;
+  const cycle = plan === null ? null : body.cycle;
+  if (plan !== null && !cycles.has(cycle)) return null;
+  return { ...data, business_type: body.business_type, staff_count: staff, plan, cycle };
 }
 
 async function enqueue(request, db, secret) {

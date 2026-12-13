@@ -131,9 +131,9 @@ const en: Pages = {
   },
   pricing: {
     metaTitle: "Pricing: plans for every size of business",
-    metaDescription: "Start with a free demo. Premium is $25 a month and Pro is $35 a month, and both have everything Hiilsan does.",
+    metaDescription: "Start with a free demo. Basic, Premium and Pro have everything Hiilsan does, paid monthly or yearly, and differ by how many people can sign in.",
     title: "Simple plans, everything included",
-    lead: "Start with a free demo. Both paid plans have everything Hiilsan does and differ only by how many people can sign in.",
+    lead: "Start with a free demo. Every paid plan has everything Hiilsan does, and you can pay monthly or yearly. The plans differ only by how many people can sign in.",
   },
   faq: {
     metaTitle: "Questions from business owners",
@@ -287,9 +287,9 @@ const so: Pages = {
   },
   pricing: {
     metaTitle: "Qiimaha: qorshayaal ganacsi kasta",
-    metaDescription: "Ku bilow bandhig bilaash ah. Premium waa $25 bishii, Pro waa $35 bishii, labaduba waxay leeyihiin wax kasta oo Hiilsan qabto.",
+    metaDescription: "Ku bilow bandhig bilaash ah. Basic, Premium iyo Pro waxay leeyihiin wax kasta oo Hiilsan qabto, bil kasta ama sanadkii ayaa la bixin karaa.",
     title: "Qorshayaal fudud, wax walba ku jiraan",
-    lead: "Ku bilow bandhig bilaash ah. Labada qorshe ee lacagta leh waxay leeyihiin wax kasta oo Hiilsan qabto, waxayna ku kala duwan yihiin oo keliya inta qof ee geli karta.",
+    lead: "Ku bilow bandhig bilaash ah. Qorshe kasta oo lacag leh wuxuu leeyahay wax kasta oo Hiilsan qabto, bil kasta ama sanadkii ayaad bixin kartaa. Qorshayaashu waxay ku kala duwan yihiin oo keliya inta qof ee geli karta.",
   },
   faq: {
     metaTitle: "Su'aalaha milkiilayaasha ganacsiga",
