@@ -23,7 +23,6 @@ export function FollowSale({ t }: { t: Copy["story"] }) {
     <section id="story" className="sale" aria-labelledby="sale-title">
       <div className="container">
         <div className="section__head sale__head">
-          <p className="eyebrow">{t.eyebrow}</p>
           <h2 id="sale-title" className="h2">
             {t.title}
           </h2>

@@ -24,22 +24,26 @@ export function Motion() {
       gsap.ticker.lagSmoothing(0);
 
       // Below the fold: each block rises once as it enters.
-      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
+      // One entrance for the whole site: fade and a 20px rise, 0.7 s, power3.out.
+      gsap.utils.toArray<HTMLElement>("[data-reveal], .sc-card").forEach((el) => {
+        // Already on screen when the page opens: leave it as it is, so nothing flashes.
+        if (el.getBoundingClientRect().top < window.innerHeight) return;
         gsap.from(el, {
           opacity: 0,
-          y: 14,
-          duration: 0.52,
+          y: 20,
+          duration: 0.7,
           ease: "power3.out",
           scrollTrigger: { trigger: el, start: "top 88%", once: true },
         });
       });
       gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((group) => {
+        if (group.getBoundingClientRect().top < window.innerHeight) return;
         gsap.from(group.children, {
           opacity: 0,
-          y: 12,
-          duration: 0.48,
+          y: 20,
+          duration: 0.7,
           ease: "power3.out",
-          stagger: 0.055,
+          stagger: 0.08,
           scrollTrigger: { trigger: group, start: "top 85%", once: true },
         });
       });

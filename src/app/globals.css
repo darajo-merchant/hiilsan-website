@@ -1977,3 +1977,117 @@ a.sc-card:hover .sc-card__go { background: #fff; color: var(--ink); border-color
 }
 @media print { .ask { display: none; } }
 /* ===== /Ask Hiilsan ===== */
+
+/* ===== Refinement pass (2026-12-13): calmer colour, fewer template signals =====
+   Purple is only for the primary button, links and focus. Labels, numbers and
+   check marks are neutral or teal-700. One entrance motion (Motion.tsx). */
+
+/* Section rhythm: one padding, a little tighter on wide screens */
+@media (min-width: 1024px) {
+  .section, .sale { padding-block: 96px; }
+  .section__head { margin-block-end: 48px; }
+  .hero { padding-block: 72px 48px; }
+}
+.section__lead { color: var(--muted); }
+
+/* Labels that sat in purple above headings are now quiet text */
+.eyebrow, .eyebrow--brand { color: var(--muted); font-weight: 500; font-size: 14px; }
+.sale__role { color: var(--muted); letter-spacing: 0; font-weight: 500; font-size: 14px; }
+.steps__num { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.card:hover, .steps__item:hover { border-block-start-color: var(--ink); }
+
+/* Hero: the real screen in a plain frame */
+.hero { border-bottom: 0; }
+.hero-views { padding-top: calc(62.5% + 8px); }
+.hero-view picture {
+  aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: var(--r-card);
+  background: var(--canvas); display: flex; align-items: flex-start;
+}
+.hero-view picture img { width: 100%; height: auto; object-fit: initial; flex: none; }
+.hero-view--pos picture { align-items: center; background: #f4f6fa; }
+/* The captures show the app's own helper tab at the right edge; a patch in the
+   surrounding colour hides it without cropping the screen. */
+.hero-view picture::after { content: ""; position: absolute; inset-inline-end: 0; }
+.hero-view--hero picture::after { top: 47.2%; height: 7.8%; width: 1.9%; background: #fff; border-right: 2px solid #f4f6f9; }
+.hero-view--pos picture::after { top: 43.6%; height: 7.2%; width: 2.5%; background: #f4f6fa; }
+.hero-view input:checked + label { border-color: var(--ink); color: var(--ink); }
+@media (max-width: 959px) {
+  .hero-views { padding: 0 0 calc(62.5% + 12px); }
+}
+
+/* Problem pairs: the label is context, not a badge */
+.pair__label, .pair__label--brand { font-size: 13px; font-weight: 500; color: var(--muted); }
+.pair__after { font-weight: 500; }
+.pair__after .pair__label::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--hs-teal); margin-inline-end: 8px; vertical-align: 2px;
+}
+
+/* Check marks: the brand's second colour, quietly */
+.checks svg, .included__list svg { color: var(--hs-teal-700); }
+
+/* Showcase cards: one heading with a plain description, no fake window bar */
+.sc-card__title { font-size: clamp(1.25rem, 1.1rem + .4vw, 1.5rem); }
+.sc-card__desc {
+  margin-block-start: 6px; max-width: 40ch;
+  font-size: 16px; line-height: 1.5; font-weight: 400; letter-spacing: 0; color: var(--muted);
+}
+a.sc-card { transition: border-color 200ms var(--ease), background-color 200ms var(--ease); }
+a.sc-card:hover { background: var(--canvas); border-color: var(--line-strong); }
+.sc-card__body { margin-block-start: 22px; }
+.sc-card__stage { padding-block-start: 22px; }
+
+/* Business types: hover is a line change, not a purple wash */
+.biz__card { transition: background-color 200ms var(--ease); }
+.biz__card:hover, .biz__card:focus-visible { background: var(--canvas); }
+.biz__card > svg { color: var(--muted); transition: transform 200ms var(--ease), color 200ms var(--ease); }
+.biz__card:hover > svg { color: var(--ink); transform: translateX(3px); }
+
+/* Pricing: the popular plan stands out by its button, not a thick purple frame */
+.plan--popular, .plan--popular:hover { border: 1px solid var(--ink); padding: 28px 24px; background: var(--surface); }
+.section--canvas .plan--popular { background: var(--surface); }
+.plan__tag {
+  font-size: 12px; font-weight: 500; color: var(--ink-2);
+  background: var(--wash); border-radius: var(--r-chip); padding: 4px 8px;
+}
+.cyc em { color: var(--hs-teal-700); }
+
+/* Closing call to action: a calm panel instead of a purple slab */
+.cta__box {
+  background: var(--canvas); color: var(--ink-2); border: 1px solid var(--line); border-radius: var(--r-card);
+}
+.cta__box .h2 { color: var(--ink); }
+.cta__box p { color: var(--muted); }
+.cta__box .btn { background: var(--hs-purple-600); color: #fff; }
+.cta__box .btn:hover { background: var(--hs-purple-700); color: #fff; }
+.cta__box .btn:focus-visible { outline-color: var(--hs-purple-600); }
+
+/* Question helper: a quiet secondary button, so "Book a demo" stays the one action */
+.ask__launch {
+  height: 44px; padding: 0 16px 0 14px; border-radius: 12px;
+  background: var(--surface); color: var(--ink); border-color: var(--line-strong); font-weight: 500;
+}
+.ask__launch svg { color: var(--hs-purple-600); }
+.ask__launch:hover { background: var(--canvas); color: var(--ink); }
+
+/* Smooth, consistent hovers */
+.btn { transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease); }
+.faq__item summary { transition: color 180ms var(--ease); }
+.faq__item summary:hover { color: var(--hs-purple-700); }
+/* The second part was written as a continuation; on its own line it starts with a capital */
+.sc-card__desc::first-letter { text-transform: uppercase; }
+/* Billing toggle: a neutral segmented control */
+.cyc { background: var(--wash); border-color: var(--wash); }
+.cyc__in--y:checked ~ .cyc label[for$="-y"], .cyc__in--m:checked ~ .cyc label[for$="-m"] {
+  background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.cyc__in--y:checked ~ .cyc label[for$="-y"] em { color: var(--hs-teal-700); }
+.cyc label { transition: background-color 180ms var(--ease), color 180ms var(--ease); }
+
+/* Two white sections in a row share one gap instead of two */
+.section:not(.section--canvas):not(.sc) + .section:not(.section--canvas) { padding-block-start: 0; }
+/* The line under the hero buttons: who Hiilsan is for */
+.hero__note { margin-block-start: 20px; font-size: 14px; color: var(--muted); }
+/* After a grey band the closing panel needs its own space, or the two merge */
+.section--canvas + .cta { padding-block-start: 56px; }
+@media (min-width: 1024px) { .section--canvas + .cta { padding-block-start: 96px; } }

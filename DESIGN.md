@@ -108,3 +108,27 @@ demo business on the local work copy, never from a live business.
 - English at `/`, Somali at `/so/`. Each page has `hreflang` en, so and x-default.
 - The app moves to app.hiilsans.com. "Sign in" and "Request a demo" link there
   until the website has its own demo form.
+
+## 7. Refinement pass (2026-12-13)
+
+The owner asked for a calmer, more professional look with fewer signs of a
+generated template. These rules now apply on top of sections 2 to 5.
+
+- Purple is only for the primary button, links and the focus outline. Labels,
+  step numbers, roles and the selected tab are neutral (ink or muted). Check marks
+  in lists are teal-700.
+- No small coloured label above a heading. Context goes in the lead under it.
+- Cards in the feature showcase have one heading and a plain description line.
+  No fake window bars and no arrow buttons in the corner; the whole card is the link.
+- The hero shows a flat capture of the real screen in a plain frame (1px line,
+  radius 16). No device renders.
+- The closing call to action is a canvas panel with a line, not a purple band.
+  The footer stays the one dark band.
+- The popular plan is marked by its primary button, a 1px ink line and a neutral
+  tag. The billing toggle is a neutral segmented control.
+- The question helper button is a secondary button (white, line, ink text), so
+  "Book a demo" stays the one main action on every view.
+- Sections use 96px vertical padding on wide screens. Two white sections in a row
+  share one gap.
+- One entrance motion everywhere: fade and 20px rise, 0.7 s, `power3.out`, 0.08 s
+  stagger in groups. Hovers change colour or a line, never size.

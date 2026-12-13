@@ -4,6 +4,7 @@ import { pageHref, pages } from "@/content/pages";
 import { FollowSale } from "./FollowSale";
 import { CustomerLogos } from "./CustomerLogos";
 import { Showcase } from "./Showcase";
+import { Shot } from "./Shot";
 import { Arrow, Businesses, Cta, Faq, FeatureRows, More, Pricing, Problems, Shell, Steps } from "./Sections";
 
 // The homepage: a short version of every inner page, each with a link to the full one.
@@ -12,18 +13,18 @@ export function HomePage({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const p = pages[locale];
 
+  // Flat captures of the real screens, in a plain frame (no device render).
   const views = [
-    { label: t.hero.dashboard, image: "/screens/hero-mockup-1502902b", alt: t.hero.shotAlt },
-    { label: t.hero.till, image: "/screens/pos-mockup-9e92e241", alt: t.features.alt[0] },
+    { label: t.hero.dashboard, name: "hero" as const, alt: t.hero.shotAlt },
+    { label: t.hero.till, name: "pos" as const, alt: t.features.alt[0] },
   ];
-  const sizes = "(min-width: 960px) min(54vw, 660px), calc(100vw - 32px)";
+  const sizes = "(min-width: 960px) min(56vw, 700px), calc(100vw - 32px)";
 
   return (
     <Shell t={t} locale={locale}>
       <section className="hero">
         <div className="container hero__in">
           <div className="hero__text">
-            <p className="eyebrow">{t.hero.eyebrow}</p>
             <h1 className="display hero__title">{t.hero.title}</h1>
             <p className="lead hero__lead">{t.hero.lead}</p>
             <div className="actions hero__actions">
@@ -34,26 +35,16 @@ export function HomePage({ locale }: { locale: Locale }) {
                 {t.hero.secondary}
               </a>
             </div>
+            <p className="hero__note">{t.hero.eyebrow}</p>
           </div>
 
           <fieldset className="hero-views">
             <legend className="sr-only">{t.hero.view}</legend>
-            {views.map(({ label, image, alt }, index) => (
-              <div key={image} className="hero-view">
+            {views.map(({ label, name, alt }, index) => (
+              <div key={name} className={"hero-view hero-view--" + name}>
                 <input className="sr-only" type="radio" id={"product-view-" + index} name="product-view" defaultChecked={index === 0} />
                 <label htmlFor={"product-view-" + index}>{label}</label>
-                <picture>
-                  <source type="image/avif" srcSet={image + "-960.avif 960w, " + image + "-1600.avif 1600w, " + image + "-2400.avif 2400w"} sizes={sizes} />
-                  <img
-                    src={image + "-960.webp"}
-                    srcSet={image + "-960.webp 960w, " + image + "-1600.webp 1600w, " + image + "-2400.webp 2400w"}
-                    sizes={sizes}
-                    width={960}
-                    height={640}
-                    alt={alt}
-                    fetchPriority={index === 0 ? "high" : "low"}
-                  />
-                </picture>
+                <Shot name={name} alt={alt} sizes={sizes} eager={index === 0} />
               </div>
             ))}
           </fieldset>

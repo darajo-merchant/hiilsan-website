@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Locale } from "@/content/copy";
 import { showcase, type ShowcaseCopy } from "@/content/showcase";
-import { Arrow, Check } from "./Sections";
+import { Check } from "./Sections";
 
 // Animated feature cards. Each little screen is drawn in HTML after the
 // app's own invoice, quotation, receipt, till and pay screens, and plays once
@@ -1129,9 +1129,8 @@ export function Showcase({ locale, link }: { locale: Locale; link?: string }) {
               <>
                 <div className="sc-card__head">
                   <div>
-                    <h3 className="sc-card__title">
-                      {c.strong} <span>{c.soft}</span>
-                    </h3>
+                    <h3 className="sc-card__title">{c.strong}</h3>
+                    <p className="sc-card__desc">{c.soft}</p>
                     {wide && (
                       <ul className="sc-card__points">
                         {s.receiptPoints.map((p) => (
@@ -1143,19 +1142,10 @@ export function Showcase({ locale, link }: { locale: Locale; link?: string }) {
                       </ul>
                     )}
                   </div>
-                  {link && (
-                    <span className="sc-card__go" aria-hidden="true">
-                      <Arrow />
-                    </span>
-                  )}
+
                 </div>
                 <div className="sc-card__body" aria-hidden="true">
-                  <div className="sc-chrome">
-                    <i />
-                    <i />
-                    <i />
-                    <span>{s.windows[key]}</span>
-                  </div>
+
                   <div className="sc-card__stage">{stage}</div>
                 </div>
               </>
