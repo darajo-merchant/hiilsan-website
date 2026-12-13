@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hiilsan website
 
-## Getting Started
+The public website for hiilsans.com. Next.js 16 (static export), React, TypeScript,
+GSAP + ScrollTrigger + Lenis. Design rules: `DESIGN.md`. All text: `src/content/copy.ts`.
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+npm run dev      # http://localhost:3000
+npm run build    # static site in out/
+npm start        # preview the build at http://127.0.0.1:3211
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Production deployment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Run `npm run deploy:production` from the project root with Wrangler authenticated to the Cloudflare account that owns `hiilsan-website`. The command builds the static export and, on success, deploys `out/` to the Pages project’s `main` branch.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Layout
 
-## Learn More
+- `src/app/(en)/` English at `/`, `src/app/so/` Somali at `/so/`. Each is its own root layout.
+- `src/components/HomePage.tsx` the home page, built from `Mocks.tsx` (product screens in HTML, fictional Riverside Cafe data).
+- `src/components/Motion.tsx` every animation. Nothing runs under reduced motion.
+- `public/brand/` logo, mark and icons from the Hiilsan brand book.
 
-To learn more about Next.js, take a look at the following resources:
+## Before going live
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Somali text is a first draft. A native speaker checks `so` in `src/content/copy.ts`.
+2. The links point at `https://app.hiilsans.com` (sign in, request a demo, privacy, terms). The app has to move to that address first.
+3. The footer email `hello@hiilsans.com` needs a Cloudflare Email Routing rule, or a change to an address that already works.
+4. Deploy `out/` to Cloudflare Pages and point hiilsans.com at it.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Product screenshots
 
-## Deploy on Vercel
+The screens on the home page are real Hiilsan screens from a demo cafe ("Riverside Cafe") in the test database, never a live business.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Seed: `php scripts/screens/seed-riverside.php D:\darajo-integrity-work <logins-file>` (refuses to run unless the database is the `_test_claude` one).
+2. Start the app on port 8012 (launch entry "darajo-work-screens"), then run `capture2.mjs`, `recent.mjs` and `hero.mjs` in `scripts/screens/`.
+3. `node scripts/screens/optimize.mjs` writes AVIF and WebP files to `public/screens/` and regenerates `src/content/screens.ts`.
+4. `node scripts/screens/check-site.mjs <w> <h> <motion|reduce> [path]` screenshots the built site while scrolling through "Follow one sale".

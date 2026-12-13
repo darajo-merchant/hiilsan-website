@@ -1,0 +1,39 @@
+diff --git a/src/content/copy.ts b/src/content/copy.ts
+--- a/src/content/copy.ts
++++ b/src/content/copy.ts
+@@ -128,7 +128,7 @@ const en = {
+       },
+       {
+         before: "At closing, the cash rarely matches and the difference is hard to trace.",
+-        after: "The register is opened and closed with a count, and handovers are recorded.",
++        after: "At closing, count the drawer and compare it with the opening float plus cash sales, less cash paid out.",
+       },
+     ],
+     beforeLabel: "Today",
+@@ -206,7 +206,7 @@ const en = {
+     items: [
+       { title: "Staff and roles", body: "Each person signs in with their own PIN and sees only what their role allows." },
+       { title: "Several branches", body: "Run more than one location and switch between them from one account." },
+-      { title: "Customers and loyalty", body: "Keep customer details, reward regulars and send SMS or WhatsApp messages they agreed to." },
++      { title: "Customer follow-ups", body: "See who comes back, which regulars you could win back and whose birthday is coming up. Keep track of your follow-ups in the CRM." },
+       { title: "Invoices and quotations", body: "Turn a quotation into an invoice, take returns and keep the balance on Deyn." },
+       { title: "Stock and expiry", body: "Stock goes down with every sale. Low items and close expiry dates show up early." },
+       { title: "Online orders", body: "Customers order from a QR code at the table or from your own shop page." },
+@@ -447,7 +447,7 @@ const so: Copy = {
+       },
+       {
+         before: "Xiritaanka, lacagtu marna isma waafaqdo, cidna ma garato sababta.",
+-        after: "Khasnadda waxaa lagu furaa laguna xiraa tirin, wareejintana waa la diiwaangeliyaa.",
++        after: "Marka aad xirayso, tiri lacagta khasnadda ku jirta. Barbar dhig lacagtii furitaanka iyo iibkii caddaanka ahaa oo la isku daray, lagana jaray lacagtii laga bixiyay khasnadda.",
+       },
+     ],
+     beforeLabel: "Maanta",
+@@ -525,7 +525,7 @@ const so: Copy = {
+     items: [
+       { title: "Shaqaale iyo doorar", body: "Qof walba wuxuu ku galaa PIN-kiisa, wuxuuna arkaa kaliya waxa doorkiisu u oggol yahay." },
+       { title: "Laamo badan", body: "Maamul hal goob wax ka badan, kana dhex beddel hal akoon." },
+-      { title: "Macaamiil iyo daacadnimo", body: "Kaydi xogta macaamiisha, abaal-mari kuwa joogtada ah, una dir SMS ama WhatsApp ay oggolaadeen." },
++      { title: "La socodka macaamiisha", body: "Arag macaamiisha soo noqota, kuwii joogtada ahaa ee muddo kaa maqnaa iyo kuwa ay dhalashadoodu soo dhowdahay. CRM-ka kala soco cidda aad la xiriiri doonto." },
+       { title: "Qaansheegyo iyo qiimeyn", body: "Qiimeyn u beddel qaansheeg, qaado celin, haraaga deyn ku hay." },
+       { title: "Alaab iyo dhicitaan", body: "Alaabtu way yaraataa iib kasta. Alaabta yaraatay iyo tan dhowaan dhacaysa hore ayaa loo arkaa." },
+       { title: "Dalabyo online ah", body: "Macaamiishu waxay ka dalbadaan koodh QR miiska ama boggaaga dukaanka." },

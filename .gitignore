@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# demo logins written by scripts/screens/seed-riverside.php
+scripts/screens/*.txt
+riverside-logins.txt
+scripts/screens/raw/
+scripts/screens/node_modules
+
+# wrangler local state
+.wrangler/

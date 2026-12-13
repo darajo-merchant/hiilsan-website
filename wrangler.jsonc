@@ -1,0 +1,19 @@
+{
+  "name": "hiilsan-website",
+  "pages_build_output_dir": "./out",
+  "compatibility_date": "2025-12-01",
+  "env": {
+    "production": {
+      "services": [
+        { "binding": "DEMO_MAIL", "service": "hiilsan-demo-confirmations" }
+      ],
+      "d1_databases": [
+        {
+          "binding": "DEMO_DB",
+          "database_name": "hiilsan-demo-inbox",
+          "database_id": "1a186382-3f79-4f2d-92f8-fe7d3cdf893c"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+diff --git a/src/content/pages.ts b/src/content/pages.ts
+--- a/src/content/pages.ts
++++ b/src/content/pages.ts
+@@ -71,11 +71,11 @@ const en: Pages = {
+     types: [
+       {
+         title: "Cafes and restaurants",
+-        body: "Waiters take orders at the table on their phone, the kitchen sees them at once, and the table pays as one bill.",
++        body: "At the start of service, the waiter picks a table or starts a counter order. During the rush, the owner can see which tables are occupied, who is asking for the bill and what is ready to serve.",
+         points: [
+           "Tables and rooms, with seats and who is sitting where",
+           "A waiter app that sends orders straight to the counter",
+-          "A kitchen screen for every food order",
++          "In the kitchen, accept a ticket, start cooking and mark it ready to serve",
+           "Order ahead, with an \"I'm here\" button for the customer",
+           "Meal times, including suhoor and iftar in Ramadan",
+           "QR code ordering from the table",
+@@ -223,11 +223,11 @@ const so: Pages = {
+     types: [
+       {
+         title: "Kafateeriyo iyo makhaayado",
+-        body: "Adeegayaashu dalabka miiska ayay telefoonkooda ku qaataan, jikadu isla markiiba way aragtaa, miiskuna hal biil ayuu bixiyaa.",
++        body: "Adeeguhu wuxuu doortaa miis ama wuxuu dalab ka bilaabaa khasnadda. Marka shaqadu badato, milkiiluhu wuxuu arkaa miisaska la fadhiyo, martida biilka codsatay iyo cuntada diyaar u ah in la geeyo.",
+         points: [
+           "Miisas iyo qolal, kuraasta iyo cidda meel kasta fadhida",
+           "App adeege oo dalabka si toos ah khasnadda ugu dira",
+-          "Shaashad jikada oo dalab kasta oo cunto ah muujisa",
++          "Shaqaalaha jikadu dalabka way aqbalaan, karinta ayay bilaabaan, dabadeedna waxay calaamadiyaan in cuntadu diyaar tahay",
+           "Dalab hore, iyo badhan \"Waan imid\" oo macmiilka ah",
+           "Waqtiyada cuntada, oo ay ku jiraan suxuurka iyo afurka Ramadaanka",
+           "Dalab QR code ah oo miiska laga sameeyo",

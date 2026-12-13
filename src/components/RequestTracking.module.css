@@ -1,0 +1,31 @@
+.page { min-height: 100svh; background: var(--canvas); padding: 0 var(--gutter) 42px; }
+.page header { margin: auto; max-width: 1200px; height: 76px; display: flex; align-items: center; justify-content: space-between; }
+.logo { display: block; width: 112px; height: 34px; background: url(/brand/hiilsan-logo.svg) left center / contain no-repeat; }
+.page main { max-width: 560px; margin: clamp(8px, 4vh, 54px) auto 0; }
+.page article { padding: clamp(22px, 5vw, 44px); background: white; border: 1px solid var(--line); border-radius: var(--r-card); margin-block: 16px; }
+.page h1 { font-size: clamp(1.85rem, 5vw, 2.45rem); }
+.page strong { display: block; margin: 14px 0 4px; overflow-wrap: anywhere; color: var(--ink); }
+.page ol { margin: 24px 0 14px; }
+.page li { position: relative; padding: 0 0 18px 32px; color: var(--muted); }
+.page li:last-child { padding-bottom: 0; }
+.page li::before { content: ""; position: absolute; top: 5px; left: 0; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line-strong); }
+.page li:not(:last-child)::after { content: ""; position: absolute; left: 7px; top: 21px; bottom: -5px; width: 2px; background: var(--line); }
+.page li[data-done=true]::before, .page li[data-done=true]::after { background: var(--hs-teal-700); border-color: var(--hs-teal-700); }
+.page li[aria-current] { color: var(--hs-purple-700); font-weight: 600; }
+.page li[aria-current]::before { border: 4px solid var(--hs-purple-600); }
+.page small { display: block; color: var(--muted); font-weight: 400; }
+.page article > a { margin-top: 18px; }
+.page a, .page button { cursor: pointer; }
+.page article > button { background: transparent; border: none; font: 500 .95rem var(--font); color: var(--hs-purple-600); padding: 12px 0 0; width: 100%; min-height: 44px; }
+.page article > button:disabled { color: var(--muted); }
+.links { display: grid; gap: 12px; margin-top: 20px; }
+.links p { color: var(--muted); font-size: .9rem; }
+.links input { min-width: 0; width: 100%; padding: 10px; }
+@media (prefers-reduced-motion: no-preference) {
+  .page section, .links { animation: appear .32s var(--ease); }
+  .page li::before { animation: mark .42s var(--ease) both; }
+  .page li:nth-child(2)::before { animation-delay: 80ms; }
+  .page li:nth-child(3)::before { animation-delay: 160ms; }
+}
+@keyframes appear { from { opacity: 0; transform: translateY(7px); } }
+@keyframes mark { from { transform: scale(.45); opacity: 0; } }

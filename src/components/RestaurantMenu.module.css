@@ -1,0 +1,42 @@
+.intro { max-width: 55ch; margin-block: 14px 32px; color: var(--muted); }
+.spread { display: grid; grid-template-columns: 1.15fr 1fr; border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; }
+.menu, .cost { padding: clamp(20px, 3vw, 42px); min-width: 0; }
+.menu { display: flex; flex-direction: column; background: var(--hs-night); color: white; }
+.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.toolbar h3, .cost > p:first-child { font-size: .875rem; font-weight: 500; }
+.switch { display: flex; flex-wrap: wrap; padding: 3px; margin: 0; border: 1px solid #584f72; border-radius: 10px; }
+.switch label { position: relative; cursor: pointer; }
+.switch span { display: block; padding: 9px 12px; border-radius: 7px; color: #e1daed; font-size: .875rem; }
+.switch input:checked + span { background: white; color: var(--hs-night); }
+.switch input:focus-visible + span { outline: 2px solid var(--hs-teal); outline-offset: 1px; }
+.dish { margin-block: auto; padding-block: 32px; }
+.dish p, .menu .note { color: #c8c2d8; }
+.dish h4 { font-size: clamp(1.9rem, 3.2vw, 3rem); font-weight: 500; line-height: 1.12; letter-spacing: -.035em; margin-block: 6px 14px; }
+.available, .closed { align-items: center; gap: 8px; font-size: .92rem; font-weight: 500; }
+.available { display: inline-flex; color: #87e4d6; }
+.closed { display: none; color: #ded9e8; }
+.available::before, .closed::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1px solid currentColor; }
+.available::before { background: currentColor; }
+.menu:has(input[value="1"]:checked) .available { display: none; }
+.menu:has(input[value="1"]:checked) .closed { display: inline-flex; }
+.note { font-size: .94rem; line-height: 1.55; }
+.menu .note { padding-top: 16px; border-top: 1px solid #453c5e; }
+.cost { background: var(--hs-purple-50); }
+.cost > p:first-child { color: var(--hs-purple-700); margin-bottom: 8px; }
+.cost dl { margin: 18px 0; }
+.cost dl div { display: flex; justify-content: space-between; padding-block: 5px; gap: 12px; }
+.cost dd { margin: 0; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.meter { height: 6px; background: var(--hs-purple-100); border-radius: 4px; overflow: hidden; }
+.meter::before { display: block; content: ""; width: 30%; height: 100%; background: var(--hs-purple-600); }
+.share { margin-block: 8px 18px; }
+.share strong { color: var(--hs-purple-700); }
+@media (max-width: 740px) { .spread { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: no-preference) {
+  .available, .closed { animation: settle 200ms var(--ease) both; }
+  .switch span { transition: color 150ms, background-color 150ms; }
+  @supports (animation-timeline: view()) {
+    .meter::before { transform-origin: left; animation: fill linear both; animation-timeline: view(); animation-range: entry 0% cover 32%; }
+  }
+}
+@keyframes settle { from { opacity: .35; transform: translateY(3px); } }
+@keyframes fill { from { transform: scaleX(.05); } to { transform: scaleX(1); } }

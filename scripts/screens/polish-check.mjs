@@ -1,0 +1,13 @@
+﻿import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+const p = await b.newPage(); await p.setViewport({ width: 1440, height: 900 });
+await p.goto('http://127.0.0.1:3211/questions/', { waitUntil: 'networkidle0' });
+await p.click('.faq__item summary'); await new Promise(r => setTimeout(r, 120));
+const mid = await p.evaluate(() => document.querySelector('.faq__item p').getBoundingClientRect().height + '|' + getComputedStyle(document.querySelector('.faq__item'), '::details-content').blockSize);
+await new Promise(r => setTimeout(r, 500));
+const end = await p.evaluate(() => document.querySelector('.faq__item').getBoundingClientRect().height);
+await p.goto('http://127.0.0.1:3211/', { waitUntil: 'networkidle0' });
+const row = (await p.$$('.row__visual'))[0]; await row.scrollIntoView(); await new Promise(r => setTimeout(r, 1800));
+const op = await p.evaluate(() => [...document.querySelectorAll('.row__visual')].slice(0,1).map(v => getComputedStyle(v.querySelector('.frame')).opacity + ' ' + getComputedStyle(v.querySelector('.row__pay')).opacity));
+console.log('faq mid', mid, 'end', end, 'row', op, (await b.version()));
+await b.close();

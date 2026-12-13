@@ -1,0 +1,21 @@
+diff --git a/src/content/copy.ts b/src/content/copy.ts
+--- a/src/content/copy.ts
++++ b/src/content/copy.ts
+@@ -204,7 +204,7 @@ const en = {
+   more: {
+     title: "And the rest of your day",
+     items: [
+-      { title: "Staff and roles", body: "Each person signs in with their own PIN and sees only what their role allows." },
++      { title: "A cashier’s shift", body: "At the start of a shift, the cashier checks the drawer against the last shift’s count. At the till, they can save a draft, print a bill or put a sale on Deyn." },
+       { title: "Several branches", body: "Run more than one location and switch between them from one account." },
+       { title: "Customer follow-ups", body: "See who comes back, which regulars you could win back and whose birthday is coming up. Keep track of your follow-ups in the CRM." },
+       { title: "Invoices and quotations", body: "Turn a quotation into an invoice, take returns and keep the balance on Deyn." },
+@@ -523,7 +523,7 @@ const so: Copy = {
+   more: {
+     title: "Iyo ganacsiga intiisa kale",
+     items: [
+-      { title: "Shaqaale iyo doorar", body: "Qof walba wuxuu ku galaa PIN-kiisa, wuxuuna arkaa kaliya waxa doorkiisu u oggol yahay." },
++      { title: "Shaqada khasnajiga", body: "Marka shaqadu bilaabato, khasnajigu wuxuu lacagta khasnadda ku jirta barbar dhigaa tirintii shaqaalihii ka horreeyay. Wuxuu dalab kaydin karaa si uu mar dambe u dhammaystiro, biil daabici karaa ama iib deyn ah diiwaangelin karaa." },
+       { title: "Laamo badan", body: "Maamul hal goob wax ka badan, kana dhex beddel hal akoon." },
+       { title: "La socodka macaamiisha", body: "Arag macaamiisha soo noqota, kuwii joogtada ahaa ee muddo kaa maqnaa iyo kuwa ay dhalashadoodu soo dhowdahay. CRM-ka kala soco cidda aad la xiriiri doonto." },
+       { title: "Qaansheegyo iyo qiimeyn", body: "Qiimeyn u beddel qaansheeg, qaado celin, haraaga deyn ku hay." },

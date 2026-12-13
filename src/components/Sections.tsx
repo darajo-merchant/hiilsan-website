@@ -1,0 +1,368 @@
+import type { Copy, Locale } from "@/content/copy";
+import type { ScreenName } from "@/content/screens";
+import { Header } from "./Header";
+import { Footer } from "./Footer";
+import { Motion } from "./Motion";
+import { SiteAssistant } from "./SiteAssistant";
+import { Shot } from "./Shot";
+import type { PageKey } from "@/content/pages";
+
+// Shared building blocks for the homepage and the inner pages.
+
+export function Arrow() {
+  return (
+    <svg className="icon-dir" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
+export function Check() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </svg>
+  );
+}
+
+export function Shell({ t, locale, current, children }: { t: Copy; locale: Locale; current?: PageKey; children: React.ReactNode }) {
+  return (
+    <>
+      <a className="skip" href="#main">
+        {t.skip}
+      </a>
+      <Header t={t} locale={locale} current={current} />
+      <main id="main">{children}</main>
+      <Footer t={t} locale={locale} current={current} />
+      <SiteAssistant locale={locale} />
+      <Motion />
+    </>
+  );
+}
+
+/** The top of an inner page: one h1 and a short lead. */
+export function PageHero({ title, lead }: { title: string; lead: string }) {
+  return (
+    <section className="page-hero">
+      <div className="container">
+        <h1 className="display page-hero__title">{title}</h1>
+        <p className="lead page-hero__lead">{lead}</p>
+      </div>
+    </section>
+  );
+}
+
+/** A quiet "See all ..." link under a homepage section. */
+export function More({ href, label }: { href: string; label: string }) {
+  return (
+    <p className="more" data-reveal>
+      <a className="more__link" href={href}>
+        {label}
+        <Arrow />
+      </a>
+    </p>
+  );
+}
+
+function Head({ id, title, lead, as = "h2" }: { id: string; title: string; lead?: string; as?: "h2" }) {
+  const H = as;
+  return (
+    <div className="section__head" data-reveal>
+      <H id={id} className="h2">
+        {title}
+      </H>
+      {lead && <p className="section__lead">{lead}</p>}
+    </div>
+  );
+}
+
+export function Problems({ t }: { t: Copy }) {
+  return (
+    <section className="section section--canvas" aria-labelledby="problems-title">
+      <div className="container">
+        <Head id="problems-title" title={t.problems.title} />
+        <ul className="pairs" data-stagger>
+          {t.problems.items.map((p) => (
+            <li key={p.before} className="pair">
+              <div className="pair__before">
+                <span className="pair__label">{t.problems.beforeLabel}</span>
+                <p>{p.before}</p>
+              </div>
+              <div className="pair__after">
+                <span className="pair__label pair__label--brand">{t.problems.afterLabel}</span>
+                <p>{p.after}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+// Till on a countertop terminal, mirrored (scripts/mockups/pos-composite.mjs with "236,33,1669,985" flip). New picture, new hash.
+const POS_MOCKUP = "/screens/pos-mockup-9e92e241";
+const rowShot: Record<string, ScreenName> = { sell: "pos", credit: "credit", crm: "crm", insights: "dashboard", tables: "tables" };
+
+export function FeatureRows({ t, only, title, more }: { t: Copy; only?: string[]; title?: string; more?: React.ReactNode }) {
+  const rows = t.features.rows.map((r, i) => ({ r, i })).filter(({ r }) => !only || only.includes(r.key));
+  return (
+    <section id="features" className="section" aria-labelledby="features-title">
+      <div className="container">
+        {title !== "" && <Head id="features-title" title={title ?? t.features.title} />}
+        <div className="rows">
+          {rows.map(({ r, i }, n) => (
+            <article key={r.key} className={n % 2 ? "row row--flip" : "row"} id={r.key}>
+              <div className="row__text" data-reveal>
+                <h3 className="h3 h3--lg">{r.title}</h3>
+                <p>{r.body}</p>
+                <ul className="checks">
+                  {r.points.map((p) => (
+                    <li key={p}>
+                      <Check />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {r.key === "sell" ? (
+              <div className="row__visual row__visual--photo" data-reveal>
+                <picture>
+                  <source type="image/avif" srcSet={`${POS_MOCKUP}-960.avif 960w, ${POS_MOCKUP}-1600.avif 1600w, ${POS_MOCKUP}-2400.avif 2400w`} sizes="(min-width: 1024px) 680px, calc(100vw - 32px)" />
+                  <img
+                    src={`${POS_MOCKUP}-1600.webp`}
+                    srcSet={`${POS_MOCKUP}-960.webp 960w, ${POS_MOCKUP}-1600.webp 1600w, ${POS_MOCKUP}-2400.webp 2400w`}
+                    sizes="(min-width: 1024px) 680px, calc(100vw - 32px)"
+                    width={3000}
+                    height={2000}
+                    alt={t.features.alt[i]}
+                    loading="lazy"
+                  />
+                </picture>
+              </div>
+              ) : (
+              <div className={`row__visual row__visual--${r.key}`} data-reveal>
+                <div className="frame">
+                  <Shot name={rowShot[r.key]} alt={t.features.alt[i]} sizes="(min-width: 1024px) 680px, calc(100vw - 32px)" />
+                </div>
+                {r.key === "credit" && <Shot name="statement" alt={t.features.statementAlt} sizes="(min-width: 1024px) 220px, 34vw" className="shot-card row__receipt" />}
+                {r.key === "tables" && <Shot name="receipt" alt={t.features.receiptAlt} sizes="(min-width: 1024px) 220px, 34vw" className="shot-card row__receipt" />}
+              </div>
+              )}
+            </article>
+          ))}
+        </div>
+        {more}
+      </div>
+    </section>
+  );
+}
+
+export function MoreFeatures({ t, title }: { t: Copy; title?: string }) {
+  return (
+    <section className="section section--canvas" aria-labelledby="more-title">
+      <div className="container">
+        <Head id="more-title" title={title ?? t.more.title} />
+        <ul className="cards" data-stagger>
+          {t.more.items.map((m) => (
+            <li key={m.title} className="card">
+              <h3 className="h4">{m.title}</h3>
+              <p>{m.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function Businesses({ t, href, label }: { t: Copy; href: string; label: string }) {
+  return (
+    <section id="businesses" className="section" aria-labelledby="biz-title">
+      <div className="container">
+        <div className="biz__head">
+          <h2 id="biz-title" className="h2">{t.businesses.title}</h2>
+          <More href={href} label={label} />
+        </div>
+        <ul className="biz" data-stagger>
+          {t.businesses.items.map((b) => (
+            <li key={b.kind}>
+              <a className="biz__card" href={href + "#" + b.kind} aria-labelledby={"biz-" + b.kind}>
+                <div className="biz__copy">
+                  <h3 id={"biz-" + b.kind} className="h3">{b.title}</h3>
+                  <p>{b.body}</p>
+                </div>
+                <Arrow />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function Pricing({ t, head = true, more }: { t: Copy; head?: boolean; more?: React.ReactNode }) {
+  return (
+    <section id="pricing" className="section" aria-labelledby={head ? "pricing-title" : undefined} aria-label={head ? undefined : t.pricing.title}>
+      <div className="container">
+        {head && <Head id="pricing-title" title={t.pricing.title} lead={t.pricing.lead} />}
+        <ul className="plans" data-stagger>
+          {t.pricing.plans.map((p, i) => (
+            <li key={p.name} className={i === 1 ? "plan plan--popular" : "plan"}>
+              <div className="plan__top">
+                <h3 className="h3">{p.name}</h3>
+                {i === 1 && <span className="plan__tag">{t.pricing.popular}</span>}
+              </div>
+              <p className="plan__blurb">{p.blurb}</p>
+              <p className="plan__price">
+                <strong>{p.price}</strong> {p.per && <span>{p.per}</span>}
+              </p>
+              <p className="plan__billed">{p.note}</p>
+              <a className={i === 1 ? "btn btn--primary plan__cta" : "btn btn--secondary plan__cta"} href={t.links.demo}>
+                {t.pricing.cta}
+              </a>
+              <ul className="checks plan__points">
+                {p.points.map((pt) => (
+                  <li key={pt}>
+                    <Check />
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+        <div className="included" data-reveal>
+          <h3 className="h4">{t.pricing.includedTitle}</h3>
+          <ul className="included__list">
+            {t.pricing.included.map((x) => (
+              <li key={x}>
+                <Check />
+                {x}
+              </li>
+            ))}
+          </ul>
+          <p className="included__note">{t.pricing.yearly}</p>
+        </div>
+        {more}
+      </div>
+    </section>
+  );
+}
+
+export function Steps({ t }: { t: Copy }) {
+  return (
+    <section className="section section--canvas" aria-labelledby="steps-title">
+      <div className="container">
+        <Head id="steps-title" title={t.steps.title} />
+        <ol className="steps" data-stagger>
+          {t.steps.items.map((s, i) => (
+            <li key={s.title} className="steps__item">
+              <span className="steps__num">
+                {t.steps.label} {i + 1}
+              </span>
+              <h3 className="h4">{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+export function Faq({ t, items, title, more }: { t: Copy; items: { q: string; a: string }[]; title?: string; more?: React.ReactNode }) {
+  return (
+    <section id="faq" className="section" aria-labelledby={title === "" ? undefined : "faq-title"} aria-label={title === "" ? t.faq.title : undefined}>
+      <div className={title === "" ? "container faq faq--solo" : "container faq"}>
+        {title !== "" && <Head id="faq-title" title={title ?? t.faq.title} />}
+        <div>
+          <div className="faq__list" data-reveal>
+            {items.map((f) => (
+              <details key={f.q} className="faq__item">
+                <summary>
+                  {f.q}
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+          {more}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Cta({ t }: { t: Copy }) {
+  return (
+    <section className="cta" aria-labelledby="cta-title">
+      <div className="container">
+        <div className="cta__box" data-reveal>
+          <div className="cta__text">
+            <h2 id="cta-title" className="h2">
+              {t.cta.title}
+            </h2>
+            <p>{t.cta.body}</p>
+          </div>
+          <a className="btn btn--primary btn--lg" href={t.links.demo}>
+            {t.cta.button}
+            <Arrow />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** The value proposition: what the business's own customers get. */
+export function Guests({ t }: { t: Copy }) {
+  const g = t.guests;
+  return (
+    <section id="guests" className="section" aria-labelledby="guests-title">
+      <div className="container">
+        <Head id="guests-title" title={g.title} lead={g.lead} />
+        <div className="stand">
+          <article className="stand__panel stand__panel--table" data-reveal>
+            <h3 className="h3 h3--lg">{g.table.title}</h3>
+            <p className="stand__body">{g.table.body}</p>
+            <ul className="stand__items">
+              {g.table.items.map((x) => (
+                <li key={x.title}>
+                  <h4 className="h4">{x.title}</h4>
+                  <p>{x.body}</p>
+                </li>
+              ))}
+            </ul>
+          </article>
+          <article className="stand__panel" data-reveal>
+            <h3 className="h3 h3--lg">{g.ahead.title}</h3>
+            <p className="stand__body">{g.ahead.body}</p>
+          </article>
+          <article className="stand__panel" data-reveal>
+            <h3 className="h3 h3--lg">{g.delivery.title}</h3>
+            <p className="stand__body">{g.delivery.body}</p>
+          </article>
+          <article className="stand__panel stand__panel--points" data-reveal>
+            <div className="stand__intro">
+              <h3 className="h3 h3--lg">{g.points.title}</h3>
+              <p className="stand__body">{g.points.body}</p>
+            </div>
+            <ul className="stand__items stand__items--four">
+              {g.points.items.map((x) => (
+                <li key={x.title}>
+                  <h4 className="h4">{x.title}</h4>
+                  <p>{x.body}</p>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  );
+}

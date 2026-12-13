@@ -1,0 +1,21 @@
+diff --git a/src/content/pages.ts b/src/content/pages.ts
+--- a/src/content/pages.ts
++++ b/src/content/pages.ts
+@@ -71,7 +71,7 @@ const en: Pages = {
+     types: [
+       {
+         title: "Cafes and restaurants",
+-        body: "At the start of service, the waiter picks a table or starts a counter order. During the rush, the owner can see which tables are occupied, who is asking for the bill and what is ready to serve.",
++        body: "The waiter takes the order and the kitchen marks it ready. When a guest asks for the bill, the cashier can find their table in Live Orders and check what is still unpaid.",
+         points: [
+           "Tables and rooms, with seats and who is sitting where",
+           "A waiter app that sends orders straight to the counter",
+@@ -223,7 +223,7 @@ const so: Pages = {
+     types: [
+       {
+         title: "Kafateeriyo iyo makhaayado",
+-        body: "Adeeguhu wuxuu doortaa miis ama wuxuu dalab ka bilaabaa khasnadda. Marka shaqadu badato, milkiiluhu wuxuu arkaa miisaska la fadhiyo, martida biilka codsatay iyo cuntada diyaar u ah in la geeyo.",
++        body: "Adeeguhu dalabka ayuu qaadaa, jikaduna waxay calaamadisaa marka cuntadu diyaar tahay. Marka martidu biilka codsato, khasnajigu miiska ayuu ka heli karaa liiska dalabyada socda, wuxuuna hubin karaa lacagta weli lagu leeyahay.",
+         points: [
+           "Miisas iyo qolal, kuraasta iyo cidda meel kasta fadhida",
+           "App adeege oo dalabka si toos ah khasnadda ugu dira",
