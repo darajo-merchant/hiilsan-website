@@ -76,6 +76,14 @@ export function Document({ locale, children }: { locale: Locale; children: React
       <body>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
         <StructuredData locale={locale} />
+        {/* Cloudflare Web Analytics: visits and page views, no cookies. The token is public. */}
+        {process.env.NODE_ENV === "production" && (
+          <script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon='{"token": "3c5cc2be7ad449b0a37bc296bb23a5be"}'
+          />
+        )}
         {children}
       </body>
     </html>
