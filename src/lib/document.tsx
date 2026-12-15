@@ -36,6 +36,8 @@ export function pageMetadata(locale: Locale): Metadata {
       description: t.meta.description,
       locale: locale === "en" ? "en_US" : "so_SO",
     },
+    // Bing Webmaster Tools ownership check (public by design).
+    verification: { other: { "msvalidate.01": "E46E0AC663C1E739C134311E34245B0E" } },
     ...(locale === "so" ? { other: { google: "notranslate" } } : {}),
     icons: {
       icon: [
