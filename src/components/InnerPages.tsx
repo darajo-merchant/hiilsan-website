@@ -4,6 +4,7 @@ import type { Locale } from "@/content/copy";
 import { CONTACT_EMAIL, copy, WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/content/copy";
 import { pageHref, pages } from "@/content/pages";
 import { FollowSale } from "./FollowSale";
+import { StoryIndex } from "./StoryIndex";
 import { Arrow, Check, Cta, Guests, Faq, FeatureRows, More, MoreFeatures, PageHero, Pricing, Shell, Steps } from "./Sections";
 
 export function HowPage({ locale }: { locale: Locale }) {
@@ -116,18 +117,11 @@ export function AboutPage({ locale }: { locale: Locale }) {
             <h2 id="story-title" className="h2" data-reveal>
               {a.story.title}
             </h2>
-            <ol className="story__index" aria-hidden="true">
-              {a.story.chapters.map((c, i) => (
-                <li key={c.title}>
-                  <span>{two(i)}</span>
-                  {c.title}
-                </li>
-              ))}
-            </ol>
+            <StoryIndex chapters={a.story.chapters.map((c) => c.title)} label={a.story.title} />
           </div>
           <div className="story__body">
             {a.story.chapters.map((c, i) => (
-              <article key={c.title} className="story__chapter" data-reveal>
+              <article key={c.title} id={`chapter-${i + 1}`} className="story__chapter" data-reveal>
                 <h3 className="story__moment">{c.moment}</h3>
                 {c.body.map((x) => (
                   <p key={x}>{x}</p>
@@ -226,11 +220,6 @@ export function AboutPage({ locale }: { locale: Locale }) {
             <h2 id="founder-title" className="h2">
               {a.founder.title}
             </h2>
-            <div className="founder">
-              <p className="founder__name">{a.founder.name}</p>
-              <p className="founder__role">{a.founder.role}, Hiilsan</p>
-              <p className="founder__role">{a.founder.place}</p>
-            </div>
           </div>
           <div className="split__body" data-reveal>
             {a.founder.body.map((x) => (

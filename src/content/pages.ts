@@ -38,7 +38,7 @@ type Pages = {
     fixes: { title: string; lead: string; saw: string; does: string; items: { problem: string; answer: string }[] };
     name: { title: string; parts: { word: string; meaning: string }[]; body: string };
     values: { title: string; items: { title: string; body: string }[] };
-    founder: { title: string; name: string; role: string; place: string; body: string[]; ask: string };
+    founder: { title: string; body: string[]; ask: string };
     next: { title: string; body: string };
   };
   contact: Head & {
@@ -239,7 +239,7 @@ const en: Pages = {
         },
         {
           problem: "Customers are checked by the last digits of a phone number.",
-          answer: "Each customer is saved with their full number, and Hiilsan shows which network it is on, so the next visit starts with their history.",
+          answer: "Each customer is saved with their full number, and Hiilsan shows which telecom it belongs to, so the next visit starts with their history.",
         },
         {
           problem: "Software that needs a course before anyone can use it.",
@@ -265,19 +265,17 @@ const en: Pages = {
       ],
     },
     founder: {
-      title: "Who builds it",
-      name: "Shuceyb Ali Abdinor",
-      role: "Founder",
-      place: "Mogadishu, Somalia",
+      title: "The team behind Hiilsan",
       body: [
-        "Before Hiilsan I spent years designing brands and campaigns for Somali companies, and I mentor young Somali people in design, branding and digital skills. That work showed me how many good businesses lose money to guesswork.",
-        "Hiilsan is my answer: one system that keeps the day in order, built with the same care I would give any brand.",
+        "Hiilsan is built by a team that knows how Somali businesses work. We design the system, build it, set it up with each business and stay with you after you go live. When something needs fixing, a person on our team answers.",
+        "We don't build it alone. The owners, supervisors and managers who gave us their time decided what each screen does. The businesses using Hiilsan tell us what slows them down, and we change it.",
+        "Our size is an advantage for you. When you message Hiilsan on WhatsApp, you reach the people who build it, not a call centre, and what you tell us can be in the next update.",
       ],
-      ask: "Want to see it with your own menu or products? Book a demo and I'll show you.",
+      ask: "Want to see it with your own menu or products? Book a demo and we'll show you.",
     },
     next: {
       title: "Where we're going",
-      body: "We're starting with cafes and restaurants, then shops, hotels and the other businesses Hiilsan already runs. The goal is simple: a system any business can trust at closing time, wherever the power and the network are unreliable.",
+      body: "We're starting with cafes and restaurants, then shops, hotels and the other businesses Hiilsan already runs. As more businesses join, the team grows with them, starting with setup and support. The goal stays simple: a system any business can trust at closing time, wherever the power and the network are unreliable.",
     },
   },
   contact: {
@@ -488,7 +486,7 @@ const so: Pages = {
         },
         {
           problem: "Macaamiisha waxaa lagu hubiyaa lambarrada ugu dambeeya ee telefoonka.",
-          answer: "Macmiil kasta waxaa lagu kaydiyaa lambarkiisa oo dhan, Hiilsan-na wuxuu muujiyaa shabakadda uu ku jiro, si booqashada xigta ay taariikhdiisa ka bilaabato.",
+          answer: "Macmiil kasta waxaa lagu kaydiyaa lambarkiisa oo dhan, Hiilsan-na wuxuu muujiyaa shirkadda isgaarsiinta uu ka tirsan yahay, si booqashada xigta ay taariikhdiisa ka bilaabato.",
         },
         {
           problem: "Software u baahan koorso ka hor inta aan la isticmaalin.",
@@ -514,19 +512,17 @@ const so: Pages = {
       ],
     },
     founder: {
-      title: "Cidda dhisaysa",
-      name: "Shuceyb Ali Abdinor",
-      role: "Aasaasaha",
-      place: "Muqdisho, Soomaaliya",
+      title: "Kooxda ka dambaysa Hiilsan",
       body: [
-        "Hiilsan ka hor, sanado ayaan u naqshadeynayay summado iyo ololeyaal shirkado Soomaaliyeed, waxaanan dhalinyarada Soomaaliyeed ku hagaa naqshadeynta, summadeynta iyo xirfadaha dijitaalka. Shaqadaas ayaa i tusisay inta ganacsi wanaagsan ee lacag ku lumiya male.",
-        "Hiilsan waa jawaabtayda: hal nidaam oo maalinta habsami u haya, oo lagu dhisay daryeelka aan summad kasta siiyo.",
+        "Hiilsan waxaa dhisa koox garanaysa sida ganacsiyada Soomaaliyeed u shaqeeyaan. Annagaa naqshadeyna nidaamka, dhisna, ganacsi kasta la dejina, lagana la joognaa markaad bilowdo kadib. Marka wax hagaajin u baahdo, qof kooxdayada ka mid ah ayaa kuu jawaaba.",
+        "Keligeen ma dhisno. Milkiilayaasha, kormeerayaasha iyo maareeyayaasha waqtigooda na siiyay ayaa go'aamiyay waxa shaashad kastaa qabato. Ganacsiyada isticmaala Hiilsan ayaa noo sheega waxa hakiya, annaguna waan beddelnaa.",
+        "Cabbirkayagu faa'iido ayuu kuu leeyahay. Markaad Hiilsan WhatsApp ugu qorto, waxaad la xiriirtaa dadka dhisa, ma aha xarun wicitaan, waxaad noo sheegtana waxay geli kartaa cusboonaysiinta xigta.",
       ],
-      ask: "Ma rabtaa inaad ku aragto liiskaaga cuntada ama alaabtaada? Codso bandhig, anigaa ku tusaya.",
+      ask: "Ma rabtaa inaad ku aragto liiskaaga cuntada ama alaabtaada? Codso bandhig, waan ku tusaynaa.",
     },
     next: {
       title: "Halka aan u socono",
-      body: "Waxaan ka bilaabaynaa kafateeriyada iyo makhaayadaha, kadibna dukaamada, hoteellada iyo ganacsiyada kale ee Hiilsan horey u maamulo. Hadafku waa fudud yahay: nidaam ganacsi kasta ku kalsoonaan karo waqtiga xiritaanka, meel kasta oo korontadu iyo shabakaddu aysan la isku hallayn karin.",
+      body: "Marka ganacsiyo badan ku soo biiraan, kooxdu way la kortaa, laga bilaabo dejinta iyo taageerada. Waxaan ka bilaabaynaa kafateeriyada iyo makhaayadaha, kadibna dukaamada, hoteellada iyo ganacsiyada kale ee Hiilsan horey u maamulo. Hadafku weli waa fudud yahay: nidaam ganacsi kasta ku kalsoonaan karo waqtiga xiritaanka, meel kasta oo korontadu iyo shabakaddu aysan la isku hallayn karin.",
     },
   },
   contact: {
