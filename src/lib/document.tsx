@@ -10,6 +10,7 @@ import "../app/globals.css";
 const uncut = localFont({
   src: "../fonts/UncutSans-VF.woff2",
   weight: "400 600",
+  style: "normal",
   display: "swap",
   variable: "--font-uncut",
   fallback: ["ui-sans-serif", "system-ui", "Segoe UI", "Roboto", "sans-serif"],
