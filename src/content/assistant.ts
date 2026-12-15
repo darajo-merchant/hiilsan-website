@@ -173,7 +173,7 @@ const en: AssistantCopy = {
     return [
       `For ${n} ${n === 1 ? "person" : "people"}, ${fit.name} fits: up to ${fit.seats} team members for ${line(fit)}.`,
       ...(up ? [`If you expect to grow past ${fit.seats}, ${up.name} covers up to ${up.seats} team members for ${line(up)}.`] : []),
-      "Every plan has everything Hiilsan does.",
+      "Basic covers up to 2 branches, Premium up to 10, and Pro has no limit. Premium adds the AI assistant, the meeting room and SMS and WhatsApp messages; Pro adds recruitment.",
     ];
   },
   prices: (d) => ({
@@ -181,7 +181,7 @@ const en: AssistantCopy = {
     list: bySeats(d).map((p) => `${p.name}: ${money(p.monthly)} a month, or ${money(p.yearly)} a month paid yearly. Up to ${p.seats} team members.`),
     after: [
       ...(d.yearly_saving > 0 ? [`Paying yearly saves up to ${d.yearly_saving}%.`] : []),
-      "Every plan has everything Hiilsan does, including the AI assistant. Tell me how many people will sign in and I'll say which plan fits.",
+      "Basic has QR table ordering, order ahead, custom quotations and the loyalty card, for up to 2 branches. Premium adds the AI assistant, the meeting room and SMS and WhatsApp messages, for up to 10 branches. Pro adds recruitment and unlimited branches. Tell me how many people will sign in and I'll say which plan fits.",
     ],
   }),
   method: (name, listed) =>
@@ -300,7 +300,7 @@ const en: AssistantCopy = {
       q: "What does the AI assistant do?",
       a: [
         "Inside the app you can ask it how the business is doing this week or this month, who owes you, or to take an order. It also runs daily automations, like low-stock alerts and Deyn reminders.",
-        "It sees only your business, and it asks before it changes anything. It is included in every plan.",
+        "It sees only your business, and it asks before it changes anything. It comes with the Premium and Pro plans.",
       ],
       next: ["reports", "deyn", "price"],
       keys: ["chat", "automation", "automations", "artificial intelligence", "how is my business", "bot", "smart"],
@@ -338,7 +338,7 @@ const en: AssistantCopy = {
       q: "Can I run more than one branch?",
       a: [
         "Yes. Each branch has its own staff, stock and sales, and you can see one branch or all of them together.",
-        "You switch between branches from one account.",
+        "You switch between branches from one account. Basic covers up to 2 branches, Premium up to 10, and Pro as many as you need.",
       ],
       next: ["reports", "staff", "price"],
       keys: ["branch", "branches", "location", "locations", "outlet", "outlets", "several shops", "more than one", "second shop", "multiple"],
@@ -513,7 +513,7 @@ const so: AssistantCopy = {
     return [
       `${n} qof, ${fit.name} ayaa ku habboon: ilaa ${fit.seats} xubnood, ${line(fit)}.`,
       ...(up ? [`Haddii aad filayso inaad ka badato ${fit.seats}, ${up.name} wuxuu qaadaa ilaa ${up.seats} xubnood, ${line(up)}.`] : []),
-      "Qorshe kasta wuxuu leeyahay wax kasta oo Hiilsan qabto.",
+      "Basic wuxuu qaadaa ilaa 2 laamood, Premium ilaa 10, Pro-na xad ma leh. Premium wuxuu ku daraa kaaliyaha AI, qolka shirarka iyo fariimaha SMS iyo WhatsApp; Pro wuxuu ku daraa shaqaalaysiinta.",
     ];
   },
   prices: (d) => ({
@@ -521,7 +521,7 @@ const so: AssistantCopy = {
     list: bySeats(d).map((p) => `${p.name}: ${money(p.monthly)} bishii, ama ${money(p.yearly)} bishii haddii sanadkii la bixiyo. Ilaa ${p.seats} xubnood.`),
     after: [
       ...(d.yearly_saving > 0 ? [`Sanadkii oo la bixiyo wuxuu badbaadiyaa ilaa ${d.yearly_saving}%.`] : []),
-      "Qorshe kasta wuxuu leeyahay wax kasta oo Hiilsan qabto, oo uu ku jiro kaaliyaha AI. Ii sheeg inta qof ee galaysa, waxaan kuu sheegayaa qorshaha ku habboon.",
+      "Basic wuxuu leeyahay dalbashada miiska QR, hore u dalbo, qiimeyn gaar ah iyo kaarka daacadnimada, ilaa 2 laamood. Premium wuxuu ku daraa kaaliyaha AI, qolka shirarka iyo fariimaha SMS iyo WhatsApp, ilaa 10 laamood. Pro wuxuu ku daraa shaqaalaysiinta iyo laamo aan xad lahayn. Ii sheeg inta qof ee galaysa, waxaan kuu sheegayaa qorshaha ku habboon.",
     ],
   }),
   method: (name, listed) =>
@@ -637,7 +637,7 @@ const so: AssistantCopy = {
       q: "Kaaliyaha AI muxuu qabtaa?",
       a: [
         "Gudaha app-ka waxaad weydiin kartaa sida ganacsigu u socdo toddobaadkan ama bishan, cidda deynta kugu leh, ama inuu dalab qaado. Wuxuu kaloo socodsiiyaa hawlo maalinle ah, sida digniinta alaab yaraatay iyo xusuusinta Deynta.",
-        "Wuxuu arkaa ganacsigaaga oo keliya, wax uu beddelo kahor wuu ku weydiiyaa. Qorshe kasta wuu ku jiraa.",
+        "Wuxuu arkaa ganacsigaaga oo keliya, wax uu beddelo kahor wuu ku weydiiyaa. Wuxuu la socdaa qorshayaasha Premium iyo Pro.",
       ],
       next: ["reports", "deyn", "price"],
       keys: ["weydii", "hawlo", "otomaatig"],
@@ -673,7 +673,7 @@ const so: AssistantCopy = {
     },
     branches: {
       q: "Ma maamuli karaa laamo badan?",
-      a: ["Haa. Laan kasta waxay leedahay shaqaale, alaab iyo iib u gaar ah, waxaadna arki kartaa hal laan ama dhammaantood.", "Hal akoon ayaad uga dhex beddeshaa laamaha."],
+      a: ["Haa. Laan kasta waxay leedahay shaqaale, alaab iyo iib u gaar ah, waxaadna arki kartaa hal laan ama dhammaantood.", "Hal akoon ayaad uga dhex beddeshaa laamaha. Basic wuxuu qaadaa ilaa 2 laamood, Premium ilaa 10, Pro-na inta aad u baahato."],
       next: ["reports", "staff", "price"],
       keys: ["laan", "laamo", "laamaha", "laan kale", "goobo", "dukaan labaad"],
     },

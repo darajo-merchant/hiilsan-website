@@ -209,7 +209,7 @@ const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w
 // Plans and prices come from the app (src/content/plans.json). Both cycles are in
 // the page; two radio buttons show one or the other with CSS, so it works without
 // JavaScript, and the platform's chosen cycle is the one checked when the page is built.
-export function Pricing({ t, head = true, more }: { t: Copy; head?: boolean; more?: React.ReactNode }) {
+export function Pricing({ t, head = true, more, compare = false }: { t: Copy; head?: boolean; more?: React.ReactNode; compare?: boolean }) {
   const p = t.pricing;
   const id = useId().replace(/:/g, "");
   const { plans, popular, yearly_saving: saving, default_cycle: first } = planData;
@@ -275,6 +275,55 @@ export function Pricing({ t, head = true, more }: { t: Copy; head?: boolean; mor
             })}
           </ul>
         </div>
+        {compare && (
+          <div className="compare" data-reveal>
+            <h3 className="h3">{p.compare.title}</h3>
+            <p className="compare__lead">{p.compare.lead}</p>
+            <div className="compare__scroll">
+              <table className="compare__table">
+                <thead>
+                  <tr>
+                    <th scope="col">{p.compare.feature}</th>
+                    {plans.map((plan) => (
+                      <th key={plan.key} scope="col" className={plan.key === popular ? "is-popular" : undefined}>
+                        {plan.name}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">{p.compare.seats}</th>
+                    {plans.map((plan) => (
+                      <td key={plan.key} className="compare__num">{plan.seats}</td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <th scope="row">{p.compare.branches.label}</th>
+                    {plans.map((plan) => (
+                      <td key={plan.key} className="compare__num">{p.compare.branches.values[plan.key] ?? "-"}</td>
+                    ))}
+                  </tr>
+                  {p.compare.rows.map((row) => (
+                    <tr key={row.label}>
+                      <th scope="row">{row.label}</th>
+                      {plans.map((plan) => (
+                        <td key={plan.key}>
+                          {row.on.includes(plan.key) ? (
+                            <span className="compare__yes" aria-label={p.compare.yes}><Check /></span>
+                          ) : (
+                            <span className="compare__no" aria-label={p.compare.no}>-</span>
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+
+              </table>
+            </div>
+          </div>
+        )}
         <div className="demo-band" data-reveal>
           <div>
             <h3 className="h4">{p.demo.name}</h3>

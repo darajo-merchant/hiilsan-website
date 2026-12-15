@@ -34,10 +34,12 @@ type Pages = {
   pricing: Head;
   faq: Head & { extra: { q: string; a: string }[] };
   about: Head & {
-    why: { title: string; body: string[] };
-    name: { title: string; body: string };
+    story: { title: string; chapters: { title: string; moment: string; body: string[] }[]; quote: string; quoteBy: string };
+    fixes: { title: string; lead: string; saw: string; does: string; items: { problem: string; answer: string }[] };
+    name: { title: string; parts: { word: string; meaning: string }[]; body: string };
     values: { title: string; items: { title: string; body: string }[] };
-    team: { title: string; body: string };
+    founder: { title: string; name: string; role: string; place: string; body: string[]; ask: string };
+    next: { title: string; body: string };
   };
   contact: Head & {
     whatsapp: { title: string; body: string; action: string };
@@ -59,7 +61,7 @@ const en: Pages = {
     metaTitle: "Features: till, Deyn, customers, reports and receipts",
     metaDescription: "The Hiilsan till, customer credit (Deyn), CRM, sales reports, tables and receipts, stock, branches and staff roles.",
     title: "From the first order to closing time",
-    lead: "See how your team takes orders, records payments and checks the day’s sales. Explore a workflow below.",
+    lead: "See how your team takes orders, records payments and checks the day's sales. Explore a workflow below.",
     moreTitle: "Also in Hiilsan",
     ownTitle: "What your team gets",
   },
@@ -131,9 +133,9 @@ const en: Pages = {
   },
   pricing: {
     metaTitle: "Pricing: plans for every size of business",
-    metaDescription: "Start with a free demo. Basic, Premium and Pro have everything Hiilsan does, paid monthly or yearly, and differ by how many people can sign in.",
-    title: "Simple plans, everything included",
-    lead: "Start with a free demo. Every paid plan has everything Hiilsan does, and you can pay monthly or yearly. The plans differ only by how many people can sign in.",
+    metaDescription: "Hiilsan plans grow with your business: Basic for up to 2 branches, Premium for up to 10 with the AI assistant, Pro for unlimited branches. Start with a free demo.",
+    title: "Plans that grow with your business",
+    lead: "Start with what you need today. Each plan adds more branches and more tools as you grow. Pay monthly or yearly, and start with a free demo.",
   },
   faq: {
     metaTitle: "Questions from business owners",
@@ -157,32 +159,125 @@ const en: Pages = {
   },
   about: {
     metaTitle: "About Hiilsan",
-    metaDescription: "Why Hiilsan exists, what the name means and what we hold to: a business system built for Somali cafes, restaurants and shops.",
-    title: "Built for the way Somali businesses work",
-    lead: "Hiilsan started at the counter of cafes and restaurants, where sales, payments and Deyn were kept in notebooks, phones and memory. We built one system that keeps all of it in order.",
-    why: {
-      title: "Why we built Hiilsan",
-      body: [
-        "Most of the businesses around us take money in many ways: cash, EVC Plus, eDahab, ZAAD and more. Customers buy on Deyn. Staff change shifts. At the end of the day the owner still has to work out what was sold, who paid and what is owed.",
-        "The tools on the market were built for other countries. They did not know our payment methods, did not speak Somali and stopped when the internet did. So we built Hiilsan around the way a Somali counter really works, starting with cafes and restaurants and growing from there.",
+    metaDescription: "The story behind Hiilsan: an idea that started with one problem, a bill written in a notebook when the network went down.",
+    title: "The story behind Hiilsan",
+    lead: "An idea that started with one problem: a bill written in a notebook on the day the network went down.",
+    story: {
+      title: "It started with one problem",
+      chapters: [
+        {
+          title: "An ordinary lunch",
+          moment: "It started with an ordinary lunch.",
+          body: [
+            "One day, I was eating at a restaurant when the telecom network went down. Mobile money stopped working, and with it every payment in the room. The cashier stayed calm. They opened a notebook, asked for my name, and wrote it down. \"Pay us later,\" they said.",
+            "Nobody called to remind me. Weeks later I remembered on my own, went back, paid, and watched them cross my name off the page.",
+            "It seemed like a small thing. But walking out, I kept asking myself one question: what if I had forgotten? The restaurant would never have known. My bill, and every other bill on that page, depended on someone's memory.",
+            "That was the problem. When payment depends on the network, the business's records depend on luck.",
+          ],
+        },
+        {
+          title: "One problem, many forms",
+          moment: "Once I'd seen it, I saw it everywhere.",
+          body: [
+            "Regular customers at many restaurants ate there every day and paid at the end of the month. The cashier kept those balances on paper. Then an electrical fire would break out, and months of records, along with the money owed, would turn to dust in an afternoon.",
+            "At cafe counters, cashiers confirmed mobile payments by asking for the last few digits of the customer's phone number. When the same customer came back the next day, there was no record of them at all. Even when a number was written down, nothing showed which telecom it belonged to, in a country with several.",
+            "A notebook at a restaurant, a credit book lost in a fire, a cafe guessing from four digits. They looked like different problems. They were the same one: businesses had no reliable way to keep their own records.",
+          ],
+        },
+        {
+          title: "Testing the idea",
+          moment: "I didn't want to build on a feeling.",
+          body: [
+            "Before writing any code, I went and listened. I met business owners, supervisors and managers and asked how they kept track of sales, credit and customers.",
+            "Some used large international systems and found them hard to understand. Their staff needed training courses just to get started. Others had local systems that didn't fit how they worked, or stopped without warning and kept repeating the same faults. Many had no system at all, only notebooks, receipts and memory.",
+            "That settled it for me. The problem wasn't mine alone. It was real, it was common, and the tools on the market weren't solving it.",
+          ],
+        },
+        {
+          title: "Five months of building",
+          moment: "Much of it failed. I kept going.",
+          body: [
+            "The first version took more than five months. I'd build a part, test it against what owners had told me, find where it fell short, and start again. There were late nights and setbacks, and more than one moment when stopping would have been easier.",
+            "What kept me going was the question that began it all. When the network drops and a customer is standing at the counter, what does the cashier need? Every decision came back to that.",
+          ],
+        },
+        {
+          title: "A name with a purpose",
+          moment: "Good support, in one word.",
+          body: [
+            "The system needed a name that was short, simple and easy to say. I brainstormed, built moodboards and filled pages with notes.",
+            "Then one word stood out. Hiilsan. In Somali, hiil means support and help, and san means good, well, better. It described exactly what I wanted the product to be for the people relying on it.",
+            "The brand got the same care. I started with a brand brief, then sketched, mind-mapped and explored many versions of the mark. I tested each against the five pillars of brand identity and shared the strongest with friends and colleagues. The mark that survived is the one you see today.",
+          ],
+        },
+        {
+          title: "The answer to one problem",
+          moment: "The network still goes down. The record doesn't.",
+          body: [
+            "The till keeps working offline. An unpaid bill is saved to the customer's account with their name and full phone number, and the system knows which telecom that number belongs to.",
+            "Monthly credit has a limit and a due date instead of a line in a notebook. Records are backed up, so a fire can't erase them.",
+            "It all began with my name written in a notebook, on a day when one cashier had no better option. Hiilsan is that better option.",
+          ],
+        },
+      ],
+      quote: "My idea wasn't a guess. I saw the problem myself, then checked it with the people who deal with it every day.",
+      quoteBy: "Shuceyb Ali Abdinor, founder",
+    },
+    fixes: {
+      title: "What we saw, and what Hiilsan does about it",
+      lead: "Every part of Hiilsan answers something an owner or a cashier told us.",
+      saw: "What we saw",
+      does: "What Hiilsan does",
+      items: [
+        {
+          problem: "The network drops in the middle of a payment.",
+          answer: "The till keeps taking sales without internet and sends them when it is back. A bill left unpaid goes on the customer's account, with a name and phone number, not on a scrap of paper.",
+        },
+        {
+          problem: "A month of credit lives in one notebook.",
+          answer: "Deyn keeps every customer's balance, limit and due date, and your records are backed up every few minutes, so a fire or a lost book can't take them.",
+        },
+        {
+          problem: "Customers are checked by the last digits of a phone number.",
+          answer: "Each customer is saved with their full number, and Hiilsan shows which network it is on, so the next visit starts with their history.",
+        },
+        {
+          problem: "Software that needs a course before anyone can use it.",
+          answer: "Each screen does one job, in Somali and English. We show your team how it works and stay on hand after you go live.",
+        },
       ],
     },
     name: {
       title: "What the name means",
-      body: "Hiil means support in Somali. That is the job: to support the people who run a business, not to give them more work.",
+      parts: [
+        { word: "Hiil", meaning: "support, help" },
+        { word: "San", meaning: "good, well, better" },
+      ],
+      body: "Together: good support. Helping the people who run a business work better is still the test for every screen we build.",
     },
     values: {
       title: "What we hold to",
       items: [
         { title: "Made for the counter", body: "Every screen is tested against a busy hour. If it slows a cashier or a waiter down, it changes." },
-        { title: "Your records are yours", body: "Each business's data is kept apart from every other, and staff see only what their role allows." },
+        { title: "Your records are safe", body: "Each business's data is kept apart from every other, backed up every few minutes, and staff see only what their role allows." },
         { title: "It keeps working", body: "The till keeps taking sales when the internet drops and catches up when it is back." },
         { title: "In your language", body: "Every screen is in English and Somali, and each person chooses their own." },
       ],
     },
-    team: {
+    founder: {
       title: "Who builds it",
-      body: "Hiilsan is built by a small team led by its founder, Shuceyb Ali Abdinor. We set up every new business with the owner and stay on hand after it goes live.",
+      name: "Shuceyb Ali Abdinor",
+      role: "Founder",
+      place: "Mogadishu, Somalia",
+      body: [
+        "Before Hiilsan I spent years designing brands and campaigns for Somali companies, and I mentor young Somali people in design, branding and digital skills. That work showed me how many good businesses lose money to guesswork.",
+        "Hiilsan is my answer: one system that keeps the day in order, built with the same care I would give any brand.",
+      ],
+      ask: "Want to see it with your own menu or products? Book a demo and I'll show you.",
+    },
+    next: {
+      title: "Where we're going",
+      body: "We're starting with cafes and restaurants, then shops, hotels and the other businesses Hiilsan already runs. The goal is simple: a system any business can trust at closing time, wherever the power and the network are unreliable.",
     },
   },
   contact: {
@@ -287,9 +382,9 @@ const so: Pages = {
   },
   pricing: {
     metaTitle: "Qiimaha: qorshayaal ganacsi kasta",
-    metaDescription: "Ku bilow bandhig bilaash ah. Basic, Premium iyo Pro waxay leeyihiin wax kasta oo Hiilsan qabto, bil kasta ama sanadkii ayaa la bixin karaa.",
-    title: "Qorshayaal fudud, wax walba ku jiraan",
-    lead: "Ku bilow bandhig bilaash ah. Qorshe kasta oo lacag leh wuxuu leeyahay wax kasta oo Hiilsan qabto, bil kasta ama sanadkii ayaad bixin kartaa. Qorshayaashu waxay ku kala duwan yihiin oo keliya inta qof ee geli karta.",
+    metaDescription: "Qorshayaasha Hiilsan way la koraan ganacsigaaga: Basic ilaa 2 laamood, Premium ilaa 10 oo leh kaaliyaha AI, Pro laamo aan xad lahayn. Ku bilow bandhig bilaash ah.",
+    title: "Qorshayaal la kora ganacsigaaga",
+    lead: "Ku bilow waxa aad maanta u baahan tahay. Qorshe kasta wuxuu ku darayaa laamo iyo qalab badan marka aad korto. Bil kasta ama sanadkii bixi, kuna bilow bandhig bilaash ah.",
   },
   faq: {
     metaTitle: "Su'aalaha milkiilayaasha ganacsiga",
@@ -313,32 +408,125 @@ const so: Pages = {
   },
   about: {
     metaTitle: "Ku saabsan Hiilsan",
-    metaDescription: "Sababta Hiilsan u jiro, waxa magacu macnihiisu yahay iyo waxa aan ku taagan nahay: nidaam ganacsi oo loogu talagalay kafateeriyada, makhaayadaha iyo dukaamada Soomaaliyeed.",
-    title: "Loo dhisay sida ganacsiga Soomaalidu u shaqeeyo",
-    lead: "Hiilsan wuxuu ka bilaabmay khasnadda kafateeriyada iyo makhaayadaha, halkaas oo iibka, lacag-bixinta iyo deynta lagu hayn jiray buugaag, telefoono iyo xusuus. Waxaan dhisnay hal nidaam oo dhammaan si habsami ah u haya.",
-    why: {
-      title: "Sababta aan u dhisnay Hiilsan",
-      body: [
-        "Inta badan ganacsiyada nagu xeeran lacagta siyaabo badan ayay ku qaataan: lacag caddaan ah, EVC Plus, eDahab, ZAAD iyo kuwo kale. Macaamiishu deyn ayay ku iibsadaan. Shaqaaluhu way isbeddelaan. Dhammaadka maalinta milkiiluhu weli waa inuu xisaabiyaa waxa la iibiyay, cidda bixisay iyo waxa lagu leeyahay.",
-        "Qalabka suuqa yaal waxaa loo sameeyay waddamo kale. Ma aqoonin hababkeena lacag-bixinta, Af-Soomaali kuma hadlin, wayna istaageen marka internetku go'o. Sidaas darteed waxaan Hiilsan u dhisnay sida khasnad Soomaaliyeed dhab ahaan u shaqeyso, annagoo ka bilaabay kafateeriyada iyo makhaayadaha.",
+    metaDescription: "Sheekada Hiilsan: fikrad ka bilaabatay hal dhibaato, biil buug lagu qoray maalintii shabakaddu go'day.",
+    title: "Sheekada Hiilsan",
+    lead: "Fikrad ka bilaabatay hal dhibaato: biil buug lagu qoray maalintii shabakaddu go'day.",
+    story: {
+      title: "Waxay ka bilaabatay hal dhibaato",
+      chapters: [
+        {
+          title: "Qado caadi ah",
+          moment: "Waxay ka bilaabatay qado caadi ah.",
+          body: [
+            "Maalin maalmaha ka mid ah, makhaayad ayaan wax ka cunayay markii shabakadda isgaarsiintu go'day. Lacagta mobilku way istaagtay, lacag-bixin kasta oo qolka ka dhacaysayna way la istaagtay. Khasnajigu wuu degganaa. Buug ayuu furay, magacayga ayuu i weydiiyay, wuuna qoray. \"Mar dambe noo keen,\" ayuu yiri.",
+            "Cidna iima soo wacin si ay ii xusuusiso. Toddobaadyo kadib anigaa iska xusuustay, dib u laabtay, bixiyay, waxaanan arkay iyagoo magacayga bogga ka tirtiraya.",
+            "Wax yar ayay u ekayd. Laakiin anigoo baxaya, hal su'aal ayaan iska weydiinayay: haddii aan illoobi lahaa? Makhaayaddu weligeed ma ogaateen. Biilkayga, iyo biil kasta oo boggaas ku qornaa, waxay ku xirnaayeen xusuusta qof.",
+            "Taasi ayay ahayd dhibaatada. Marka lacag-bixintu ku xiran tahay shabakadda, diiwaannada ganacsiguna waxay ku xiran yihiin nasiib.",
+          ],
+        },
+        {
+          title: "Hal dhibaato, qaabab badan",
+          moment: "Markii aan arkay, meel walba ayaan ku arkay.",
+          body: [
+            "Macaamiil joogto ah ayaa makhaayado badan maalin walba wax ka cuni jiray, bisha dhammaadkeedna bixin jiray. Khasnajigu haraagaas warqad ayuu ku hayn jiray. Kadib dab koronto ayaa kici jiray, diiwaanno bilo ah iyo lacagtii lagu lahaana galab keliya ayay dambas noqon jireen.",
+            "Khasnadaha kafateeriyada, khasnajiyadu lacag-bixinta mobilka waxay ku hubin jireen lambarrada ugu dambeeya ee telefoonka macmiilka. Marka isla macmiilkaasi maalinta xigta soo laabto, diiwaan uga ma jirin. Xitaa marka lambar la qoro, ma muuqan shirkadda isgaarsiinta uu ka tirsan yahay, dal ay shirkado badan ku jiraan.",
+            "Buug makhaayad ku jira, buug deyn oo dab ku lumay, kafateeriya ka male-awaalaysa afar lambar. Waxay u ekaayeen dhibaatooyin kala duwan. Waxay ahaayeen isku mid: ganacsiyadu ma haysan hab lagu kalsoonaan karo oo ay diiwaannadooda ku hayaan.",
+          ],
+        },
+        {
+          title: "Hubinta fikradda",
+          moment: "Ma rabin inaan dareen ku dhiso.",
+          body: [
+            "Intaanan wax kood ah qorin, waxaan tagay oo dhegaystay. Waxaan la kulmay milkiilayaal ganacsi, kormeerayaal iyo maareeyayaal, waxaanan weydiiyay sida ay ula socdaan iibka, deynta iyo macaamiisha.",
+            "Qaar waxay isticmaalayeen nidaamyo caalami ah oo waaweyn, way ku adkaayeen in la fahmo. Shaqaalahoodu koorsooyin ayay u baahdeen si ay u bilaabaan oo keliya. Qaar kale waxay haysteen nidaamyo maxalli ah oo aan ku habboonayn sida ay u shaqeeyaan, ama istaaga iyadoon digniin jirin oo isla cilladaha ku celceliya. Qaar badan nidaam ma haysan, buugaag, rasiidyo iyo xusuus mooyee.",
+            "Taasi ayaa ii xaqiijisay. Dhibaatadu aniga oo keliya ma ahayn. Run bay ahayd, way baahsanayd, qalabka suuqa yaallana ma xallinayn.",
+          ],
+        },
+        {
+          title: "Shan bilood oo dhisid",
+          moment: "Wax badan ayaa fashilmay. Waan sii socday.",
+          body: [
+            "Nuqulkii ugu horreeyay wuxuu qaatay in ka badan shan bilood. Qayb ayaan dhisi jiray, ku tijaabin jiray wixii milkiilayaashu ii sheegeen, arki jiray meesha ay ka gaabinayso, dibna u bilaabi jiray. Waxaa jiray habeenno dheer iyo dib-u-dhac, iyo in ka badan hal mar oo joojintu fududaan lahayd.",
+            "Waxa i sii wadday waa su'aashii wax walba ka bilaabatay. Marka shabakaddu go'do oo macmiil khasnadda taagan yahay, maxay khasnajigu u baahan yahay? Go'aan kasta halkaas ayuu ku noqday.",
+          ],
+        },
+        {
+          title: "Magac ujeeddo leh",
+          moment: "Taageero wanaagsan, hal eray.",
+          body: [
+            "Nidaamku wuxuu u baahday magac gaaban, fudud oo sahlan in la dhaho. Fikrado ayaan soo ururiyay, sawir-ururin ayaan sameeyay, bogagna qoraallo ayaan ka buuxiyay.",
+            "Kadib hal eray ayaa soo baxay. Hiilsan. Af Soomaaliga, hiil waa taageero iyo caawimo, san waa wanaagsan, fiican, ka wanaagsan. Wuxuu si sax ah u sharxay waxa aan rabay in badeecadu u noqoto dadka ku tiirsan.",
+            "Summaddu isla daryeelkaas ayay heshay. Waxaan ku bilaabay brief summadeed, kadib sawir gacmeed, khariidado fikradeed iyo noocyo badan oo astaanta ah. Mid kasta waxaan ku cabbiray shanta tiir ee aqoonsiga summadda, kuwa ugu xoogga badanna waxaan la wadaagay saaxiibbo iyo asxaab. Astaanta badbaaday waa tan aad maanta aragto.",
+          ],
+        },
+        {
+          title: "Jawaabta hal dhibaato",
+          moment: "Shabakaddu weli way go'daa. Diiwaanku ma go'o.",
+          body: [
+            "Khasnaddu way sii shaqaysaa iyadoon internet jirin. Biil aan la bixin wuxuu galaa xisaabta macmiilka oo leh magaciisa iyo lambarkiisa oo dhan, nidaamkuna wuu garanayaa shirkadda isgaarsiinta uu lambarkaasi ka tirsan yahay.",
+            "Deynta bishu waxay leedahay xad iyo taariikh bixin, halkii ay xariiq buug ku jira ahaan lahayd. Diiwaannada kayd ayaa laga sameeyaa, si dab aanu u tirtirin.",
+            "Wax walba waxay ka bilaabmeen magacayga oo buug ku qoran, maalin aan khasnajigu haysan doorasho ka wanaagsan. Hiilsan waa doorashadaas ka wanaagsan.",
+          ],
+        },
+      ],
+      quote: "Fikradaydu male ma ahayn. Dhibaatada anigaa arkay, kadibna waxaan ku hubiyay dadka maalin kasta la kulma.",
+      quoteBy: "Shuceyb Ali Abdinor, aasaasaha",
+    },
+    fixes: {
+      title: "Waxa aan aragnay, iyo waxa Hiilsan ka qabto",
+      lead: "Qayb kasta oo Hiilsan ka mid ah waxay ka jawaabtaa wax milkiile ama khasnaji noo sheegay.",
+      saw: "Waxa aan aragnay",
+      does: "Waxa Hiilsan qabto",
+      items: [
+        {
+          problem: "Shabakaddu way go'daa iyadoo lacagta la bixinayo.",
+          answer: "Khasnaddu iibka way sii qaadaa internet la'aan, wayna dirtaa marka uu soo laabto. Biil aan la bixin wuxuu galaa xisaabta macmiilka oo leh magac iyo lambar telefoon, ee ma galo warqad.",
+        },
+        {
+          problem: "Deynta bisha oo dhan hal buug ayay ku jirtaa.",
+          answer: "Deyntu waxay haysaa haraaga, xadka iyo taariikhda bixinta macmiil kasta, xogtaadana dhowr daqiiqo kasta ayaa kayd laga sameeyaa, si dab ama buug lumay aanu u qaadin.",
+        },
+        {
+          problem: "Macaamiisha waxaa lagu hubiyaa lambarrada ugu dambeeya ee telefoonka.",
+          answer: "Macmiil kasta waxaa lagu kaydiyaa lambarkiisa oo dhan, Hiilsan-na wuxuu muujiyaa shabakadda uu ku jiro, si booqashada xigta ay taariikhdiisa ka bilaabato.",
+        },
+        {
+          problem: "Software u baahan koorso ka hor inta aan la isticmaalin.",
+          answer: "Shaashad kasta hal shaqo ayay qabataa, Af-Soomaali iyo Ingiriis. Kooxdaada waxaan tusnaa sida uu u shaqeeyo, waxaanan diyaar u nahay kadib markaad bilowdo.",
+        },
       ],
     },
     name: {
       title: "Waxa magacu macnihiisu yahay",
-      body: "Hiil waa taageero. Taasi waa shaqadeenna: inaan taageerno dadka ganacsiga wada, ee aynaan shaqo dheeraad ah u keenin.",
+      parts: [
+        { word: "Hiil", meaning: "taageero, caawimaad" },
+        { word: "San", meaning: "wanaagsan, fiican" },
+      ],
+      body: "Labadooduba: taageero wanaagsan. In la caawiyo dadka ganacsiga wada si ay si fiican u shaqeeyaan ayaa weli ah imtixaanka shaashad kasta oo aan dhisno.",
     },
     values: {
       title: "Waxa aan ku taagan nahay",
       items: [
         { title: "Loo sameeyay khasnadda", body: "Shaashad kasta waxaa lagu tijaabiyaa saacad mashquul ah. Haddii ay khasnajiga ama adeegaha gaabiso, waa la beddelaa." },
-        { title: "Diiwaannadaadu adiga ayay kuu gaar yihiin", body: "Xogta ganacsi kasta waa laga sooca ganacsi kasta oo kale, shaqaaluhuna waxay arkaan oo keliya waxa doorkoodu u oggol yahay." },
+        { title: "Diiwaannadaadu way ammaan yihiin", body: "Xogta ganacsi kasta waa laga sooca kuwa kale, dhowr daqiiqo kasta ayaa kayd laga sameeyaa, shaqaaluhuna waxay arkaan oo keliya waxa doorkoodu u oggol yahay." },
         { title: "Wuu sii shaqeeyaa", body: "Khasnaddu iibka way sii qaadaa marka internetku go'o, wayna la qabsataa marka uu soo laabto." },
         { title: "Luqaddaada", body: "Shaashad kasta waxay ku jirtaa Ingiriis iyo Af-Soomaali, qof walbana kan uu doorto." },
       ],
     },
-    team: {
+    founder: {
       title: "Cidda dhisaysa",
-      body: "Hiilsan waxaa dhisa koox yar oo uu hoggaamiyo aasaasaha, Shuceyb Ali Abdinor. Ganacsi kasta oo cusub waxaan la dejinaa milkiilaha, waxaanan diyaar u nahay kadib markuu bilaabo.",
+      name: "Shuceyb Ali Abdinor",
+      role: "Aasaasaha",
+      place: "Muqdisho, Soomaaliya",
+      body: [
+        "Hiilsan ka hor, sanado ayaan u naqshadeynayay summado iyo ololeyaal shirkado Soomaaliyeed, waxaanan dhalinyarada Soomaaliyeed ku hagaa naqshadeynta, summadeynta iyo xirfadaha dijitaalka. Shaqadaas ayaa i tusisay inta ganacsi wanaagsan ee lacag ku lumiya male.",
+        "Hiilsan waa jawaabtayda: hal nidaam oo maalinta habsami u haya, oo lagu dhisay daryeelka aan summad kasta siiyo.",
+      ],
+      ask: "Ma rabtaa inaad ku aragto liiskaaga cuntada ama alaabtaada? Codso bandhig, anigaa ku tusaya.",
+    },
+    next: {
+      title: "Halka aan u socono",
+      body: "Waxaan ka bilaabaynaa kafateeriyada iyo makhaayadaha, kadibna dukaamada, hoteellada iyo ganacsiyada kale ee Hiilsan horey u maamulo. Hadafku waa fudud yahay: nidaam ganacsi kasta ku kalsoonaan karo waqtiga xiritaanka, meel kasta oo korontadu iyo shabakaddu aysan la isku hallayn karin.",
     },
   },
   contact: {
