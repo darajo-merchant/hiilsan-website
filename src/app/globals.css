@@ -55,9 +55,10 @@ body {
   color: var(--ink-2);
   background: var(--surface);
   -webkit-font-smoothing: antialiased;
-  /* Uncut Sans has a slant axis; pin it upright so Safari never slants the text. */
-  font-variation-settings: "slnt" 0;
 }
+/* Uncut Sans has a slant axis and Safari slants it unless pinned. The `font:`
+   shorthand (buttons, inputs) resets this property, so pin it on every element. */
+*, *::before, *::after { font-variation-settings: "slnt" 0 !important; }
 html.menu-open { overflow: hidden; }
 img, svg { display: block; max-width: 100%; }
 h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
