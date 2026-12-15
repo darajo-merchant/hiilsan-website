@@ -186,28 +186,28 @@ const en: Pages = {
         },
         {
           title: "Testing the idea",
-          moment: "I didn't want to build on a feeling.",
+          moment: "I didn't want to build on a feeling, or alone.",
           body: [
-            "Before writing any code, I went and listened. I met business owners, supervisors and managers and asked how they kept track of sales, credit and customers.",
+            "This is where Hiilsan stopped being one person's idea. Before writing any code, we went and listened. We met business owners, supervisors and managers and asked how they kept track of sales, credit and customers.",
             "Some used large international systems and found them hard to understand. Their staff needed training courses just to get started. Others had local systems that didn't fit how they worked, or stopped without warning and kept repeating the same faults. Many had no system at all, only notebooks, receipts and memory.",
-            "That settled it for me. The problem wasn't mine alone. It was real, it was common, and the tools on the market weren't solving it.",
+            "That settled it for us. The problem wasn't mine alone. It was real, it was common, and the tools on the market weren't solving it.",
           ],
         },
         {
           title: "Five months of building",
-          moment: "Much of it failed. I kept going.",
+          moment: "Much of it failed. We kept going.",
           body: [
-            "The first version took more than five months. I'd build a part, test it against what owners had told me, find where it fell short, and start again. There were late nights and setbacks, and more than one moment when stopping would have been easier.",
-            "What kept me going was the question that began it all. When the network drops and a customer is standing at the counter, what does the cashier need? Every decision came back to that.",
+            "The first version took more than five months. We'd build a part, test it against what owners had told us, find where it fell short, and start again. There were late nights and setbacks, and more than one moment when stopping would have been easier.",
+            "What kept us going was the question that began it all. When the network drops and a customer is standing at the counter, what does the cashier need? Every decision came back to that.",
           ],
         },
         {
           title: "A name with a purpose",
           moment: "Good support, in one word.",
           body: [
-            "The system needed a name that was short, simple and easy to say. I brainstormed, built moodboards and filled pages with notes.",
-            "Then one word stood out. Hiilsan. In Somali, hiil means support and help, and san means good, well, better. It described exactly what I wanted the product to be for the people relying on it.",
-            "The brand got the same care. I started with a brand brief, then sketched, mind-mapped and explored many versions of the mark. I tested each against the five pillars of brand identity and shared the strongest with friends and colleagues. The mark that survived is the one you see today.",
+            "The system needed a name that was short, simple and easy to say. We brainstormed, built moodboards and filled pages with notes.",
+            "Then one word stood out. Hiilsan. In Somali, hiil means support and help, and san means good, well, better. It described exactly what we wanted the product to be for the people relying on it.",
+            "The brand got the same care. We started with a brand brief, then sketched, mind-mapped and explored many versions of the mark. We tested each against the five pillars of brand identity and shared the strongest with friends and colleagues. The mark that survived is the one you see today.",
           ],
         },
         {
@@ -216,11 +216,11 @@ const en: Pages = {
           body: [
             "The till keeps working offline. An unpaid bill is saved to the customer's account with their name and full phone number, and the system knows which telecom that number belongs to.",
             "Monthly credit has a limit and a due date instead of a line in a notebook. Records are backed up, so a fire can't erase them.",
-            "It all began with my name written in a notebook, on a day when one cashier had no better option. Hiilsan is that better option.",
+            "It all began with my name written in a notebook, on a day when one cashier had no better option. Hiilsan is the better option we built.",
           ],
         },
       ],
-      quote: "My idea wasn't a guess. I saw the problem myself, then checked it with the people who deal with it every day.",
+      quote: "My idea wasn't a guess. I saw the problem myself, then we checked it with the people who deal with it every day.",
       quoteBy: "Shuceyb Ali Abdinor, founder",
     },
     fixes: {
@@ -433,28 +433,28 @@ const so: Pages = {
         },
         {
           title: "Hubinta fikradda",
-          moment: "Ma rabin inaan dareen ku dhiso.",
+          moment: "Ma rabin inaan dareen ku dhiso, ama keligay.",
           body: [
-            "Intaanan wax kood ah qorin, waxaan tagay oo dhegaystay. Waxaan la kulmay milkiilayaal ganacsi, kormeerayaal iyo maareeyayaal, waxaanan weydiiyay sida ay ula socdaan iibka, deynta iyo macaamiisha.",
+            "Halkan ayay Hiilsan ka joogsatay inay noqoto fikrad hal qof. Intaanan wax kood ah qorin, waan tagnay oo dhegaysanay. Waxaan la kulannay milkiilayaal ganacsi, kormeerayaal iyo maareeyayaal, waxaanan weydiinnay sida ay ula socdaan iibka, deynta iyo macaamiisha.",
             "Qaar waxay isticmaalayeen nidaamyo caalami ah oo waaweyn, way ku adkaayeen in la fahmo. Shaqaalahoodu koorsooyin ayay u baahdeen si ay u bilaabaan oo keliya. Qaar kale waxay haysteen nidaamyo maxalli ah oo aan ku habboonayn sida ay u shaqeeyaan, ama istaaga iyadoon digniin jirin oo isla cilladaha ku celceliya. Qaar badan nidaam ma haysan, buugaag, rasiidyo iyo xusuus mooyee.",
-            "Taasi ayaa ii xaqiijisay. Dhibaatadu aniga oo keliya ma ahayn. Run bay ahayd, way baahsanayd, qalabka suuqa yaallana ma xallinayn.",
+            "Taasi ayaa noo xaqiijisay. Dhibaatadu aniga oo keliya ma ahayn. Run bay ahayd, way baahsanayd, qalabka suuqa yaallana ma xallinayn.",
           ],
         },
         {
           title: "Shan bilood oo dhisid",
-          moment: "Wax badan ayaa fashilmay. Waan sii socday.",
+          moment: "Wax badan ayaa fashilmay. Waan sii soconnay.",
           body: [
-            "Nuqulkii ugu horreeyay wuxuu qaatay in ka badan shan bilood. Qayb ayaan dhisi jiray, ku tijaabin jiray wixii milkiilayaashu ii sheegeen, arki jiray meesha ay ka gaabinayso, dibna u bilaabi jiray. Waxaa jiray habeenno dheer iyo dib-u-dhac, iyo in ka badan hal mar oo joojintu fududaan lahayd.",
-            "Waxa i sii wadday waa su'aashii wax walba ka bilaabatay. Marka shabakaddu go'do oo macmiil khasnadda taagan yahay, maxay khasnajigu u baahan yahay? Go'aan kasta halkaas ayuu ku noqday.",
+            "Nuqulkii ugu horreeyay wuxuu qaatay in ka badan shan bilood. Qayb ayaan dhisi jirnay, ku tijaabin jirnay wixii milkiilayaashu noo sheegeen, arki jirnay meesha ay ka gaabinayso, dibna u bilaabi jirnay. Waxaa jiray habeenno dheer iyo dib-u-dhac, iyo in ka badan hal mar oo joojintu fududaan lahayd.",
+            "Waxa na sii waday waa su'aashii wax walba ka bilaabatay. Marka shabakaddu go'do oo macmiil khasnadda taagan yahay, maxay khasnajigu u baahan yahay? Go'aan kasta halkaas ayuu ku noqday.",
           ],
         },
         {
           title: "Magac ujeeddo leh",
           moment: "Taageero wanaagsan, hal eray.",
           body: [
-            "Nidaamku wuxuu u baahday magac gaaban, fudud oo sahlan in la dhaho. Fikrado ayaan soo ururiyay, sawir-ururin ayaan sameeyay, bogagna qoraallo ayaan ka buuxiyay.",
-            "Kadib hal eray ayaa soo baxay. Hiilsan. Af Soomaaliga, hiil waa taageero iyo caawimo, san waa wanaagsan, fiican, ka wanaagsan. Wuxuu si sax ah u sharxay waxa aan rabay in badeecadu u noqoto dadka ku tiirsan.",
-            "Summaddu isla daryeelkaas ayay heshay. Waxaan ku bilaabay brief summadeed, kadib sawir gacmeed, khariidado fikradeed iyo noocyo badan oo astaanta ah. Mid kasta waxaan ku cabbiray shanta tiir ee aqoonsiga summadda, kuwa ugu xoogga badanna waxaan la wadaagay saaxiibbo iyo asxaab. Astaanta badbaaday waa tan aad maanta aragto.",
+            "Nidaamku wuxuu u baahday magac gaaban, fudud oo sahlan in la dhaho. Fikrado ayaan soo ururinnay, sawir-ururin ayaan samaynay, bogagna qoraallo ayaan ka buuxinnay.",
+            "Kadib hal eray ayaa soo baxay. Hiilsan. Af Soomaaliga, hiil waa taageero iyo caawimo, san waa wanaagsan, fiican, ka wanaagsan. Wuxuu si sax ah u sharxay waxa aan rabnay in badeecadu u noqoto dadka ku tiirsan.",
+            "Summaddu isla daryeelkaas ayay heshay. Waxaan ku bilownay brief summadeed, kadib sawir gacmeed, khariidado fikradeed iyo noocyo badan oo astaanta ah. Mid kasta waxaan ku cabbirnay shanta tiir ee aqoonsiga summadda, kuwa ugu xoogga badanna waxaan la wadaagnay saaxiibbo iyo asxaab. Astaanta badbaaday waa tan aad maanta aragto.",
           ],
         },
         {
@@ -463,11 +463,11 @@ const so: Pages = {
           body: [
             "Khasnaddu way sii shaqaysaa iyadoon internet jirin. Biil aan la bixin wuxuu galaa xisaabta macmiilka oo leh magaciisa iyo lambarkiisa oo dhan, nidaamkuna wuu garanayaa shirkadda isgaarsiinta uu lambarkaasi ka tirsan yahay.",
             "Deynta bishu waxay leedahay xad iyo taariikh bixin, halkii ay xariiq buug ku jira ahaan lahayd. Diiwaannada kayd ayaa laga sameeyaa, si dab aanu u tirtirin.",
-            "Wax walba waxay ka bilaabmeen magacayga oo buug ku qoran, maalin aan khasnajigu haysan doorasho ka wanaagsan. Hiilsan waa doorashadaas ka wanaagsan.",
+            "Wax walba waxay ka bilaabmeen magacayga oo buug ku qoran, maalin aan khasnajigu haysan doorasho ka wanaagsan. Hiilsan waa doorashadaas ka wanaagsan ee aan dhisnay.",
           ],
         },
       ],
-      quote: "Fikradaydu male ma ahayn. Dhibaatada anigaa arkay, kadibna waxaan ku hubiyay dadka maalin kasta la kulma.",
+      quote: "Fikradaydu male ma ahayn. Dhibaatada anigaa arkay, kadibna waxaan ku hubinnay dadka maalin kasta la kulma.",
       quoteBy: "Shuceyb Ali Abdinor, aasaasaha",
     },
     fixes: {
