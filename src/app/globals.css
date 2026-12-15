@@ -2101,6 +2101,15 @@ a.sc-card:hover { background: var(--canvas); border-color: var(--line-strong); }
 .story__body { display: grid; gap: 48px; max-width: 40em; }
 .story__chapter { display: grid; gap: 14px; color: var(--ink-2); font-size: 17px; line-height: 1.7; }
 .story__chapter .h3 { color: var(--ink); margin-block-end: 2px; }
+/* Phones have no chapter index, so each chapter carries a small numbered label.
+   Story text fills the line (Safari's pretty wrapping left lines short and ragged). */
+.story__num { display: flex; gap: 10px; font-size: 14px; font-weight: 500; color: var(--muted); }
+.story__num span { color: var(--hs-purple-600); font-weight: 600; font-variant-numeric: tabular-nums; }
+.story__chapter p:not(.story__num) { text-wrap: wrap; hyphens: manual; }
+@media (max-width: 1023px) {
+  .story__chapter .story__moment { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.02em; margin-block-end: 0; }
+  .story__chapter { font-size: 16.5px; line-height: 1.65; }
+}
 
 .story__quote { margin: 8px 0 0; padding-block-start: 32px; border-block-start: 1px solid var(--line-strong); }
 .story__quote blockquote { margin: 0; }
@@ -2114,6 +2123,7 @@ a.sc-card:hover { background: var(--canvas); border-color: var(--line-strong); }
   .story__index a { position: relative; display: flex; gap: 14px; padding: 6px 0 6px 16px; font-size: 15px; color: var(--muted); text-decoration: none; transition: color 200ms cubic-bezier(.2,.7,.2,1); }
   .story__index a::before { content: ""; position: absolute; inset-inline-start: 0; inset-block: 6px; width: 2px; border-radius: 2px; background: var(--line); transition: background-color 200ms cubic-bezier(.2,.7,.2,1); }
   .story__index a:hover { color: var(--ink); }
+  .story__num { display: none; }
   .story__index span { font-variant-numeric: tabular-nums; color: var(--ink-2); font-weight: 600; }
   .story__index .is-active a { color: var(--ink); font-weight: 500; }
   .story__index .is-active a::before { background: var(--hs-purple-600); }

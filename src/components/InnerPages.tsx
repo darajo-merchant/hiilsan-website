@@ -122,6 +122,9 @@ export function AboutPage({ locale }: { locale: Locale }) {
           <div className="story__body">
             {a.story.chapters.map((c, i) => (
               <article key={c.title} id={`chapter-${i + 1}`} className="story__chapter" data-reveal>
+                <p className="story__num" aria-hidden="true">
+                  <span>{String(i + 1).padStart(2, "0")}</span> {c.title}
+                </p>
                 <h3 className="story__moment">{c.moment}</h3>
                 {c.body.map((x) => (
                   <p key={x}>{x}</p>

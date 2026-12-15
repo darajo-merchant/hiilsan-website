@@ -163,7 +163,7 @@ const en: Pages = {
     title: "The story behind Hiilsan",
     lead: "An idea that started with one problem: a bill written in a notebook on the day the network went down.",
     story: {
-      title: "It started with one problem",
+      title: "How it happened",
       chapters: [
         {
           title: "An ordinary lunch",
@@ -410,7 +410,7 @@ const so: Pages = {
     title: "Sheekada Hiilsan",
     lead: "Fikrad ka bilaabatay hal dhibaato: biil buug lagu qoray maalintii shabakaddu go'day.",
     story: {
-      title: "Waxay ka bilaabatay hal dhibaato",
+      title: "Sida ay u dhacday",
       chapters: [
         {
           title: "Qado caadi ah",
