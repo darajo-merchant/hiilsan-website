@@ -4,6 +4,7 @@ import type { Locale } from "@/content/copy";
 import { copy } from "@/content/copy";
 import type { PageKey } from "@/content/pages";
 import { PAGE_SLUG, pages } from "@/content/pages";
+import { StructuredData } from "./structuredData";
 import "../app/globals.css";
 
 const uncut = localFont({
@@ -72,6 +73,7 @@ export function Document({ locale, children }: { locale: Locale; children: React
     <html lang={locale} dir="ltr" className={uncut.variable} translate={locale === "so" ? "no" : undefined} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
+        <StructuredData locale={locale} />
         {children}
       </body>
     </html>
