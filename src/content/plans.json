@@ -1,17 +1,17 @@
 {
   "source": "https://www.hiilsans.com/api/public/plans (sent by the app)",
-  "synced_at": "2026-12-22T19:44:50.651Z",
+  "synced_at": "2026-12-22T19:46:22.548Z",
   "currency": "USD",
-  "default_cycle": "yearly",
+  "default_cycle": "monthly",
   "yearly_saving": 20,
   "popular": "premium",
   "plans": [
     {
       "key": "basic",
       "name": "Basic",
-      "seats": 12,
-      "monthly": 1800,
-      "yearly": 1500
+      "seats": 10,
+      "monthly": 1500,
+      "yearly": 1200
     },
     {
       "key": "premium",
