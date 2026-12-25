@@ -178,10 +178,10 @@ a:hover { color: var(--hs-purple-700); }
 .lang a[aria-current="true"] { color: var(--ink); background: var(--wash); }
 
 /* Hero */
-.hero { padding-block: clamp(36px, 6vw, 88px); border-bottom: 1px solid var(--line); }
+.hero { padding-block: clamp(24px, 6vw, 88px); border-bottom: 1px solid var(--line); }
 .hero__in { display: grid; gap: 32px; align-items: center; }
 .hero__title { font-size: clamp(2.45rem, 5vw, 4.25rem); letter-spacing: -.04em; max-width: 14em; }
-.hero__lead { margin-block: 18px 26px; max-width: 42ch; color: var(--ink-2); text-wrap: pretty; }
+.hero__lead { margin-block: 20px 28px; max-width: 36ch; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); line-height: 1.5; letter-spacing: -0.014em; color: var(--muted); text-wrap: pretty; }
 .hero__actions .btn { padding-inline: clamp(12px, 3vw, 22px); }
 .hero-views {
   position: relative;
@@ -533,20 +533,7 @@ picture img { width: 100%; height: auto; }
 /* Businesses */
 .biz__head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 24px; margin-bottom: 28px; }
 .biz__head .more { margin: 0; }
-.biz { display: grid; gap: 1px; padding: 1px; background: var(--line); border-radius: var(--r-card); overflow: hidden; }
-.biz__card {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 20px;
-  height: 100%; padding: clamp(20px, 3vw, 36px); background: var(--surface);
-  color: var(--ink); transition: background-color 160ms var(--ease);
-}
-.biz__card:hover, .biz__card:focus-visible { background: var(--hs-purple-50); }
-.biz__card:focus-visible { outline-offset: -3px; }
-.biz__copy p { margin-top: 8px; max-width: 40ch; color: var(--muted); line-height: 1.5; }
-.biz__card > svg { flex: none; color: var(--hs-purple-600); }
-.type[id] { scroll-margin-top: 86px; }
-@media (min-width: 640px) {
-  .biz { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+.kind[id] { scroll-margin-top: 86px; }
 
 /* Pricing */
 .section__lead { margin-block-start: 12px; color: var(--muted); max-width: 40em; }
@@ -689,7 +676,6 @@ picture img { width: 100%; height: auto; }
   .type__points { margin-block-start: 0; }
 }
 .header__nav a[aria-current="page"] { color: var(--ink); }
-.header__nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 10px; text-decoration-color: var(--hs-purple-600); }
 .sheet a[aria-current="page"] { color: var(--hs-purple-600); }
 /* Polish: calm interaction, no decoration.
    Everything here is a transition on colour, a small movement or a smooth open,
@@ -708,13 +694,13 @@ p, li { text-wrap: pretty; }
 .btn .icon-dir { transition: transform 200ms var(--ease); }
 .btn:hover .icon-dir { transform: translateX(3px); }
 
-/* Menu: a thin line under the link you point at; purple under the page you are on. */
-.header__nav a {
-  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 10px;
-  text-decoration-color: transparent; transition: color 150ms var(--ease), text-decoration-color 200ms var(--ease);
+/* Menu: a line draws itself under the link you point at, and stays under the page you are on. */
+.header__nav a { position: relative; display: block; padding-block: 10px; transition: color 200ms var(--ease); }
+.header__nav a::after {
+  content: ""; position: absolute; inset-inline: 0; bottom: 4px; height: 2px; border-radius: 2px; background: var(--hs-purple-600);
+  transform: scaleX(0); transform-origin: right; transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.header__nav a:hover { text-decoration-color: var(--line-strong); }
-.header__nav a[aria-current="page"], .header__nav a[aria-current="page"]:hover { text-decoration-color: var(--hs-purple-600); }
+.header__nav a:is(:hover, :focus-visible, [aria-current="page"])::after { transform: scaleX(1); transform-origin: left; }
 
 /* Questions open and close smoothly. */
 .faq__item::details-content { block-size: 0; overflow: hidden; transition: block-size 300ms var(--ease), content-visibility 300ms allow-discrete; }
@@ -741,7 +727,6 @@ p, li { text-wrap: pretty; }
 @media (min-width: 1024px) { .cards--four { grid-template-columns: repeat(4, 1fr); } }
 
 .header__nav a { white-space: nowrap; }
-@media (max-width: 1179px) { .header__nav ul { gap: 18px; } .header__nav a { font-size: 14px; } }
 
 /* Contact page */
 .ways { display: grid; gap: 16px; }
@@ -773,7 +758,6 @@ p, li { text-wrap: pretty; }
   .sale--live .sale__rail { display: block; position: absolute; inset-inline-start: 17px; top: 36px; bottom: 36px; width: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
   .sale--live .sale__rail-fill { display: block; height: 100%; background: var(--hs-purple-600); transform: scaleY(0); transform-origin: top; }
 }
-@media (max-width: 1279px) { .header__nav-wide { display: none; } }
 
 /* Story list fills the column: the line runs the full height, step 1 at the
    top, 2 in the middle and 3 at the end. Every step keeps its text in place
@@ -1984,7 +1968,9 @@ a.sc-card:hover .sc-card__go { background: #fff; color: var(--ink); border-color
 @media (min-width: 1024px) {
   .section, .sale { padding-block: 96px; }
   .section__head { margin-block-end: 48px; }
-  .hero { padding-block: 72px 48px; }
+  .hero { padding-block: 48px; }
+  .hero__in { align-items: start; }
+  .hero__text { padding-block-start: 28px; }
 }
 .section__lead { color: var(--muted); }
 
@@ -2036,10 +2022,6 @@ a.sc-card:hover { background: var(--canvas); border-color: var(--line-strong); }
 .sc-card__stage { padding-block-start: 22px; }
 
 /* Business types: hover is a line change, not a purple wash */
-.biz__card { transition: background-color 200ms var(--ease); }
-.biz__card:hover, .biz__card:focus-visible { background: var(--canvas); }
-.biz__card > svg { color: var(--muted); transition: transform 200ms var(--ease), color 200ms var(--ease); }
-.biz__card:hover > svg { color: var(--ink); transform: translateX(3px); }
 
 /* Pricing: the popular plan stands out by its button, not a thick purple frame */
 .plan--popular, .plan--popular:hover { border: 1px solid var(--ink); padding: 28px 24px; background: var(--surface); }
@@ -2084,8 +2066,6 @@ a.sc-card:hover { background: var(--canvas); border-color: var(--line-strong); }
 
 /* Two white sections in a row share one gap instead of two */
 .section:not(.section--canvas):not(.sc) + .section:not(.section--canvas) { padding-block-start: 0; }
-/* The line under the hero buttons: who Hiilsan is for */
-.hero__note { margin-block-start: 20px; font-size: 14px; color: var(--muted); }
 /* After a grey band the closing panel needs its own space, or the two merge */
 .section--canvas + .cta { padding-block-start: 56px; }
 @media (min-width: 1024px) { .section--canvas + .cta { padding-block-start: 96px; } }
@@ -2261,23 +2241,6 @@ a.sc-card:hover { background: var(--wash); }
   .rows { gap: 160px; }
 }
 
-/* Business types: a list you can read across the room */
-.biz { display: block; background: none; padding: 0; border-radius: 0; overflow: visible; }
-.biz li { border-block-start: 1px solid var(--line-strong); }
-.biz li:last-child { border-block-end: 1px solid var(--line-strong); }
-.biz__card { align-items: center; padding: 26px 0; background: none; }
-.biz__card:hover, .biz__card:focus-visible { background: none; }
-.biz__card .h3 { font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.75rem); line-height: 1.08; letter-spacing: -0.035em; transition: color 200ms var(--ease); }
-.biz__card:hover .h3 { color: var(--hs-purple-600); }
-.biz__card > svg { width: 24px; height: 24px; }
-.biz__copy p { margin-block-start: 8px; }
-.biz__head { margin-block-end: 40px; }
-@media (min-width: 1024px) {
-  .biz__card { padding: 36px 0; }
-  .biz__copy { flex: 1; display: grid; grid-template-columns: 7fr 5fr; gap: 40px; align-items: center; }
-  .biz__copy p { margin: 0; font-size: 18px; }
-  .biz__head { margin-block-end: 64px; }
-}
 .type .h3 { font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem); line-height: 1.1; letter-spacing: -0.03em; }
 
 /* Pricing */
@@ -2303,13 +2266,24 @@ a.sc-card:hover { background: var(--wash); }
 /* Header: the logo keeps its width. Somali labels are longer, so its menu is
    tighter, and small laptops get the menu button instead. */
 .header__logo { flex: none; }
+.lang--compact { gap: 0; }
+.lang--compact a, .lang--compact a:hover, .lang--compact a[aria-current="true"] { background: none; padding-inline: 7px; }
+.lang--compact a:not([aria-current]) { color: var(--muted); font-weight: 400; }
+.lang--compact a:not([aria-current]):hover { color: var(--hs-purple-600); }
 @media (min-width: 1024px) {
-  html[lang="so"] .header__in { gap: 20px; }
-  html[lang="so"] .header__nav ul { gap: 14px; }
-  html[lang="so"] .header__nav a { font-size: 14px; }
-  html[lang="so"] .header__end { gap: 4px; }
+  /* The links belong with the logo; the space sets them apart from the language and the buttons. */
+  .header__in { display: grid; grid-template-columns: auto 1fr auto; gap: clamp(28px, 3.4vw, 52px); }
+  .header__nav ul { gap: clamp(20px, 2.4vw, 36px); }
+  .header__nav a { font-size: 15px; letter-spacing: -0.012em; }
+  .header__end { gap: 12px; }
+  .header__end .btn { height: 40px; letter-spacing: -0.012em; }
+  .header__end .btn--ghost { padding-inline: 8px; }
+  .header__end .btn--ghost:hover { background: none; color: var(--hs-purple-600); }
+  .header__end .btn--primary { padding-inline: 18px; }
+  html[lang="so"] .header__nav ul { gap: clamp(16px, 1.7vw, 28px); }
 }
 @media (min-width: 1024px) and (max-width: 1199px) {
+  html[lang="so"] .header__in { grid-template-columns: auto 1fr; }
   html[lang="so"] .header__nav { display: none; }
   html[lang="so"] .header__menu { display: grid; }
   html[lang="so"] .sheet:not([hidden]) { display: block !important; }
@@ -2331,10 +2305,9 @@ a.sc-card:hover { background: var(--wash); }
   main :is(h1, h2, h3, h4):not(.hero__title, .sr-only):hover,
   main :is(a, .plan, .card, .way, .type, .stand__items li):hover :is(h2, h3, h4) { background-position: 0 0; }
   main [class*="_menu"] :is(h3, h4) { --sweep: var(--hs-teal); }
-  .biz__card:hover .h3 { color: var(--ink); }
-  main :is(.section__lead, .page-hero__lead, .cta__text p, .sc-card__desc, .stand__body, .stand__items p, .row__text p, .card p, .plan__blurb, .type__body, .way__body, .story__chapter p, .split__body p, .name__text, .name__part dd, .biz__copy p),
+  main :is(.section__lead, .page-hero__lead, .cta__text p, .sc-card__desc, .stand__body, .stand__items p, .row__text p, .card p, .plan__blurb, .type__body, .way__body, .story__chapter p, .split__body p, .name__text, .name__part dd),
   main :is(.checks, .included__list, .showpiece__points) li { transition: color 300ms; }
-  main :is(.section__lead, .page-hero__lead, .cta__text p, .sc-card__desc, .stand__body, .stand__items p, .row__text p, .card p, .plan__blurb, .type__body, .way__body, .story__chapter p, .split__body p, .name__text, .name__part dd, .biz__copy p):hover { color: var(--ink); }
+  main :is(.section__lead, .page-hero__lead, .cta__text p, .sc-card__desc, .stand__body, .stand__items p, .row__text p, .card p, .plan__blurb, .type__body, .way__body, .story__chapter p, .split__body p, .name__text, .name__part dd):hover { color: var(--ink); }
   main :is(.checks, .included__list, .showpiece__points) li:hover { color: var(--hs-purple-600); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2349,3 +2322,97 @@ a.sc-card:hover { background: var(--wash); }
   from { transform: translateY(100%); clip-path: inset(-10% -5% 100% -5%); }
   to { transform: none; clip-path: inset(-10% -5% 0% -5%); }
 }
+
+/* The two main actions are one pair: same height, same round arrow at the end */
+.btn.btn--go { height: 46px; padding: 0 6px 0 20px; gap: 12px; font-size: 15px; letter-spacing: -0.012em; justify-content: space-between; }
+.btn__go { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; background: rgb(255 255 255 / 0.16); color: #fff; transition: background-color 260ms var(--ease), color 260ms var(--ease); }
+.btn--secondary .btn__go { background: var(--canvas); color: var(--ink); }
+.btn__go svg { position: absolute; inset: 0; margin: auto; transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+.btn__go svg + svg { transform: translateX(-26px); }
+.btn__go--down svg + svg { transform: translateY(-26px); }
+@media (hover: hover) {
+  .btn--go:hover .btn__go { background: #fff; color: var(--hs-purple-600); }
+  .btn--secondary.btn--go:hover .btn__go { background: var(--hs-purple-600); color: #fff; }
+  .btn--go:hover .btn__go svg { transform: translateX(26px); }
+  .btn--go:hover .btn__go--down svg { transform: translateY(26px); }
+  .btn--go:hover .btn__go svg + svg { transform: none; }
+  .btn--secondary.btn--go:hover { background: var(--surface); border-color: var(--ink); }
+}
+@media (max-width: 640px) {
+  .hero__actions .btn--go { flex: 1 1 auto; padding-inline-start: 18px; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .btn__go svg { transition: none; } }
+
+/* What the guests get: three pictures in a row, the loyalty card under them */
+.stand__panel--pic { padding: 0 0 28px; gap: 10px; overflow: hidden; }
+.stand__panel--pic > :is(h3, p) { margin-inline: 24px; }
+.stand__panel--pic > h3 { margin-block-start: 18px; }
+@media (min-width: 1024px) {
+  .stand { grid-template-columns: repeat(3, 1fr); }
+  .stand__panel--pic { padding: 0 0 36px; }
+  .stand__panel--pic > :is(h3, p) { margin-inline: 32px; }
+}
+
+/* Prices: small corners and a thin line; the recommended plan is the one in colour */
+main .plans > .plan { border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface); }
+main .plans > .plan:hover { border-color: var(--ink); }
+main .plans > .plan--popular, main .plans > .plan--popular:hover { border-color: var(--hs-purple-600); background: var(--hs-purple-600); }
+main .plan--popular :is(h3, h3:hover, p, p:hover, strong, span, li, svg) { color: #fff; }
+main .plan--popular :is(.plan__blurb, .plan__billed, .plan__price span), main .plan--popular :is(.plan__blurb, .plan__billed):hover { color: rgb(255 255 255 / 0.8); }
+main .plan--popular h3, main .plan--popular:hover h3 { background: none; -webkit-text-fill-color: currentColor; }
+main .plan--popular .plan__top > .plan__tag { background: var(--hs-teal); color: var(--hs-night); }
+main .plan--popular .plan__points { border-color: rgb(255 255 255 / 0.24); }
+main .plan--popular .btn { background: #fff; color: var(--hs-purple-600); }
+main .plan--popular .btn:hover { background: var(--hs-purple-50); color: var(--hs-purple-700); }
+main .plan--popular .btn:focus-visible { outline-color: #fff; outline-offset: -5px; outline: 2px solid var(--hs-purple-600); }
+@media (min-width: 1024px) { main .plans > .plan--popular { margin-block: -16px; padding-block: 48px; } }
+
+/* Businesses: four types with a picture of their work, the smaller ones in a row under them */
+.kinds { display: grid; gap: 20px; }
+.kind.stand__panel--pic > :is(h2, ul) { margin-inline: 24px; }
+.kind.stand__panel--pic > h2 { margin-block-start: 18px; }
+.kind__points { margin-block-start: 10px; }
+.kind--small { display: flex; flex-direction: column; gap: 10px; padding-block: 28px 12px; border-block-start: 1px solid var(--line-strong); }
+.kind--small .h3 { font-size: 1.375rem; }
+@media (min-width: 1024px) {
+  .kinds { grid-template-columns: repeat(6, 1fr); }
+  .kind { grid-column: span 3; }
+  .kind--small { grid-column: span 2; margin-block-start: 44px; }
+  .kind.stand__panel--pic > :is(h2, ul) { margin-inline: 32px; }
+}
+
+/* Home, business types: a list beside one large picture (BusinessList.tsx) */
+.biz__head { margin-block-end: 40px; }
+.biz-show { display: grid; gap: 20px; }
+.biz-show__stage { position: relative; height: 300px; border-radius: var(--r-panel); overflow: hidden; background: var(--hs-purple-50); }
+.biz-show__shot { position: absolute; inset: 0; opacity: 0; transition: opacity 420ms var(--ease); }
+.biz-show__shot[data-on] { opacity: 1; }
+.biz-show__shot:not([data-on]) * { animation: none; }
+.biz-show__shot > div { height: 100%; }
+.biz-show__list { list-style: none; margin: 0; padding: 0; }
+.biz-show__list li { position: relative; border-block-start: 1px solid var(--line-strong); }
+.biz-show__line { position: absolute; inset: -1px 0 auto; height: 2px; background: var(--hs-purple-600); transform: scaleX(0); transform-origin: left; }
+.biz-show__list [data-on] .biz-show__line { transform: scaleX(1); }
+.biz-show__list a { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; align-items: center; padding-block: 20px; color: var(--ink); }
+.biz-show__list h3 { font-size: clamp(1.375rem, 1.1rem + 1.1vw, 2rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; }
+.biz-show__list p { grid-row: 2; margin-block-start: 6px; color: var(--muted); max-width: 38ch; }
+.biz-show__list svg {
+  grid-area: 1 / 2 / 3 / 3; width: 40px; height: 40px; padding: 9px; border-radius: 50%; background: var(--canvas); color: var(--ink);
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  transition: background-color 240ms var(--ease), color 240ms var(--ease);
+}
+.biz-show__list [data-on] svg { background: var(--hs-purple-600); color: #fff; }
+.biz-show__list a:focus-visible { outline: 2px solid var(--hs-purple-600); outline-offset: -2px; border-radius: 8px; }
+@media (min-width: 1024px) {
+  .biz__head { margin-block-end: 56px; }
+  .biz-show { grid-template-columns: 5fr 7fr; gap: 64px; }
+  .biz-show__stage { order: 1; height: auto; min-height: 540px; }
+  .biz-show__list { display: grid; }
+  .biz-show__list a { height: 100%; align-content: center; padding-block: 24px; }
+}
+@media (min-width: 1280px) { .biz-show__shot > div { zoom: 1.3; } }
+@media (prefers-reduced-motion: no-preference) {
+  .biz-show[data-run] [data-on] .biz-show__line { animation-name: biz-next; animation-duration: 6s; animation-timing-function: linear; animation-fill-mode: both; }
+}
+@keyframes biz-next { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (min-width: 1024px) { .stand__cards { grid-column: 1 / -1; } }

@@ -1,7 +1,10 @@
 import type { Copy, Locale } from "@/content/copy";
 import type { ScreenName } from "@/content/screens";
 import { Header } from "./Header";
+import { BusinessList } from "./BusinessList";
 import { Footer } from "./Footer";
+import { GuestPicture } from "./GuestPicture";
+import { LoyaltyCards } from "./LoyaltyCards";
 import { Motion } from "./Motion";
 import { SiteAssistant } from "./SiteAssistant";
 import { Shot } from "./Shot";
@@ -10,6 +13,16 @@ import { plans as planData, usd } from "@/content/plans";
 import { useId } from "react";
 
 // Shared building blocks for the homepage and the inner pages.
+
+/** The round arrow at the end of a main button. On hover one arrow leaves and the next arrives. */
+export function Go({ down = false }: { down?: boolean }) {
+  const arrow = (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d={down ? "M12 5v14M6 13l6 6 6-6" : "M5 12h14M13 6l6 6-6 6"} />
+    </svg>
+  );
+  return <span className={down ? "btn__go btn__go--down" : "btn__go"} aria-hidden="true">{arrow}{arrow}</span>;
+}
 
 export function Arrow() {
   return (
@@ -107,7 +120,7 @@ const POS_MOCKUP = "/screens/pos-mockup-43ab954e";
 const rowShot: Record<string, ScreenName> = { credit: "credit", crm: "crm", insights: "dashboard" };
 
 /** The till, edge to edge. The picture opens to the full width as it scrolls in (Motion.tsx). */
-export function TillBanner({ t, points = true }: { t: Copy; points?: boolean }) {
+export function TillBanner({ t, points = true, more }: { t: Copy; points?: boolean; more?: React.ReactNode }) {
   const i = t.features.rows.findIndex((r) => r.key === "sell");
   const r = t.features.rows[i];
   const set = (ext: string) => [960, 1600, 2400].map((x) => `${POS_MOCKUP}-${x}.${ext} ${x}w`).join(", ");
@@ -129,6 +142,7 @@ export function TillBanner({ t, points = true }: { t: Copy; points?: boolean }) 
               <li key={p}>{p}</li>
             ))}
           </ul>
+          {more}
         </div>
       )}
     </section>
@@ -200,7 +214,7 @@ export function MoreFeatures({ t, title }: { t: Copy; title?: string }) {
     <section className="section section--canvas" aria-labelledby="more-title">
       <div className="container">
         <Head id="more-title" title={title ?? t.more.title} />
-        <ul className="cards cards--four" data-stagger>
+        <ul className="cards" data-stagger>
           {t.more.items.map((m) => (
             <li key={m.title} className="card">
               <h3 className="h4">{m.title}</h3>
@@ -213,7 +227,7 @@ export function MoreFeatures({ t, title }: { t: Copy; title?: string }) {
   );
 }
 
-export function Businesses({ t, href, label }: { t: Copy; href: string; label: string }) {
+export function Businesses({ t, href, label, locale }: { t: Copy; href: string; label: string; locale: Locale }) {
   return (
     <section id="businesses" className="section" aria-labelledby="biz-title">
       <div className="container">
@@ -221,19 +235,7 @@ export function Businesses({ t, href, label }: { t: Copy; href: string; label: s
           <h2 id="biz-title" className="h2">{t.businesses.title}</h2>
           <More href={href} label={label} />
         </div>
-        <ul className="biz" data-stagger>
-          {t.businesses.items.map((b) => (
-            <li key={b.kind}>
-              <a className="biz__card" href={href + "#" + b.kind} aria-labelledby={"biz-" + b.kind}>
-                <div className="biz__copy">
-                  <h3 id={"biz-" + b.kind} className="h3">{b.title}</h3>
-                  <p>{b.body}</p>
-                </div>
-                <Arrow />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <BusinessList items={t.businesses.items} href={href} locale={locale} />
       </div>
     </section>
   );
@@ -436,9 +438,9 @@ export function Cta({ t }: { t: Copy }) {
             </h2>
             <p>{t.cta.body}</p>
           </div>
-          <a className="btn btn--primary btn--lg" href={t.links.demo}>
+          <a className="btn btn--primary btn--lg btn--go" href={t.links.demo}>
             {t.cta.button}
-            <Arrow />
+            <Go />
           </a>
         </div>
       </div>
@@ -447,46 +449,22 @@ export function Cta({ t }: { t: Copy }) {
 }
 
 /** The value proposition: what the business's own customers get. */
-export function Guests({ t }: { t: Copy }) {
+export function Guests({ t, locale }: { t: Copy; locale: Locale }) {
   const g = t.guests;
   return (
     <section id="guests" className="section" aria-labelledby="guests-title">
       <div className="container">
         <Head id="guests-title" title={g.title} lead={g.lead} />
         <div className="stand">
-          <article className="stand__panel stand__panel--table" data-reveal>
-            <h3 className="h3 h3--lg">{g.table.title}</h3>
-            <p className="stand__body">{g.table.body}</p>
-            <ul className="stand__items">
-              {g.table.items.map((x) => (
-                <li key={x.title}>
-                  <h4 className="h4">{x.title}</h4>
-                  <p>{x.body}</p>
-                </li>
-              ))}
-            </ul>
-          </article>
-          <article className="stand__panel" data-reveal>
-            <h3 className="h3 h3--lg">{g.ahead.title}</h3>
-            <p className="stand__body">{g.ahead.body}</p>
-          </article>
-          <article className="stand__panel" data-reveal>
-            <h3 className="h3 h3--lg">{g.delivery.title}</h3>
-            <p className="stand__body">{g.delivery.body}</p>
-          </article>
-          <article className="stand__panel stand__panel--points" data-reveal>
-            <div className="stand__intro">
-              <h3 className="h3 h3--lg">{g.points.title}</h3>
-              <p className="stand__body">{g.points.body}</p>
-            </div>
-            <ul className="stand__items stand__items--four">
-              {g.points.items.map((x) => (
-                <li key={x.title}>
-                  <h4 className="h4">{x.title}</h4>
-                  <p>{x.body}</p>
-                </li>
-              ))}
-            </ul>
+          {(["table", "ahead", "delivery"] as const).map((k) => (
+            <article key={k} className="stand__panel stand__panel--pic" data-reveal>
+              <GuestPicture name={k} locale={locale} />
+              <h3 className="h3 h3--lg">{g[k].title}</h3>
+              <p className="stand__body">{g[k].body}</p>
+            </article>
+          ))}
+          <article className="stand__cards" data-reveal>
+            <LoyaltyCards points={g.points} locale={locale} />
           </article>
         </div>
       </div>

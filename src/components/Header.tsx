@@ -59,6 +59,8 @@ export function Header({ t, locale, current }: { t: Copy; locale: Locale; curren
     { key: "about", href: pageHref(locale, "about"), label: t.nav.about },
     { key: "contact", href: pageHref(locale, "contact"), label: t.nav.contact },
   ];
+  // The bar keeps the five a visitor needs first; the menu on phones and the footer have them all.
+  const bar = links.filter((l) => l.key !== "faq" && l.key !== "about");
   const close = () => setOpen(false);
 
   return (
@@ -70,8 +72,8 @@ export function Header({ t, locale, current }: { t: Copy; locale: Locale; curren
         </a>
         <nav aria-label={t.nav.label} className="header__nav">
           <ul>
-            {links.map((l) => (
-              <li key={l.href} className={l.key === "contact" ? "header__nav-wide" : undefined}>
+            {bar.map((l) => (
+              <li key={l.href}>
                 <a href={l.href} aria-current={l.key === current ? "page" : undefined}>
                   {l.label}
                 </a>

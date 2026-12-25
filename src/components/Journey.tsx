@@ -12,13 +12,20 @@ import s from "./Journey.module.css";
 // moving slip flies between those marks, so the layout lives in the CSS alone.
 // Without scripts, with reduced motion or in a very short window the scenes are stacked.
 
-const LENGTH = 4.8; // timeline units; scene n is settled at time n
+// Timeline units; scene n is settled at time n. The same lengths are --length in the CSS.
+const LENGTH = 4.8;
+const LENGTH_TOUCH = 4.5;
+const SCROLL_TOUCH = 4.25; // --length on a touch screen, where the scroll only picks the place
 const own = (food: { shawarma: string; fries: string }) => ({ no: "0778", lines: [[`1 × ${food.shawarma}`, "$2.00"], [`1 × ${food.fries}`, "$0.50"], ["VAT 5%", "$0.13"]], total: "$2.63" });
 // Other tables' food. Drinks are not made in the kitchen, so none are listed here.
 const others = (food: { rice: string; fish: string; pasta: string; meat: string }) => [
   { no: "0777", lines: [[`2 × ${food.rice}`, "$6.00"], [`1 × ${food.fish}`, "$4.00"], ["VAT 5%", "$0.50"]], total: "$10.50" },
   { no: "0776", lines: [[`1 × ${food.pasta}`, "$2.50"], [`1 × ${food.meat}`, "$3.50"], ["VAT 5%", "$0.30"]], total: "$6.30" },
 ];
+
+// Under a finger the story goes one place at a time: a small swipe brings the next place at once,
+// and it always finishes. While a place is open it gives a little with the finger.
+const TOUCH = "(hover: none) and (pointer: coarse)";
 
 type Order = { no: string; lines: string[][]; total: string };
 
@@ -382,6 +389,9 @@ export function Journey({ t, locale }: { t: Copy; locale: Locale }) {
     if (!live) return;
     gsap.registerPlugin(ScrollTrigger);
     const section = root.current!;
+    const touch = matchMedia(TOUCH).matches;
+    const wide = touch ? 1.27 : 1; // how much of the way to the next place is spent moving
+    const ease = (name: string, kind: string) => (touch ? `sine.${kind}` : `${name}.${kind}`);
     const q = gsap.utils.selector(section);
     const stage = q<HTMLElement>("[data-stage]")[0];
     const slip = q<HTMLElement>("[data-slip]")[0];
@@ -595,7 +605,7 @@ export function Journey({ t, locale }: { t: Copy; locale: Locale }) {
 
       // The cook, the cashier and the guest move along with the scroll, and carry on by themselves when it stops.
       const drive = (action: gsap.core.Timeline, scene: number, now: number, speed: number) => {
-        const p = (now - scene - 0.04) / 0.32;
+        const p = (now - scene - 0.04) / (touch ? 0.14 : 0.32);
         if (now < scene - 0.03) {
           if (action.progress() > 0) action.timeScale(4).reverse();
           return;
@@ -608,65 +618,128 @@ export function Journey({ t, locale }: { t: Copy; locale: Locale }) {
 
       const tl = gsap.timeline({
         defaults: { ease: "none" },
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 0.9,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => void (fresh && self.getTween()?.progress(1)),
-        },
+        paused: touch,
+        scrollTrigger: touch
+          ? undefined
+          : {
+              trigger: section,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: 0.5,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => void (fresh && self.getTween()?.progress(1)),
+            },
       });
       // Follows the drawn position, not the raw scroll, so the label never lags behind the slip.
-      tl.eventCallback("onUpdate", () => {
+      const show = () => {
         const now = tl.time();
-        setActive(Math.min(4, Math.max(0, Math.floor(now + 0.25))));
+        setActive(Math.min(4, Math.max(0, Math.floor(now + (touch ? 0.42 : 0.25)))));
         setLanded(now > 4.32);
         drive(read, 1, now, 1.45);
         drive(check, 2, now, 1.1);
         drive(pay, 3, now, 1);
-        if (now > 0.36 && !hurried && scan.progress() < 1) {
+        if (now > (touch ? 0.16 : 0.36) && !hurried && scan.progress() < 1) {
           hurried = true;
           scan.scrollTrigger?.kill();
           if (fresh) scan.progress(1);
           else gsap.to(scan, { progress: 1, duration: 0.25, ease: "none", overwrite: true });
         }
-      });
+      };
+      tl.eventCallback("onUpdate", show);
       tl.fromTo(slip, at(marks[0]), { ...at(marks[0]), duration: 0.4 }, 0);
-      const closed = ["", "inset(0% 0% 0% 100%)", "inset(0% 0% 0% 100%)", "inset(100% 0% 0% 0%)", "inset(100% 0% 0% 0%)"];
       const scenes = q<HTMLElement>("[data-scene]");
       const views = scenes.map((x) => x.querySelector("[data-view]"));
       const words = scenes.map((x) => x.querySelectorAll("[data-text] > h3, [data-text] > p, [data-text] li"));
       const late = { immediateRender: false };
       words.slice(1).forEach((x) => gsap.set(x, { opacity: 0 })); // hidden until their turn, also after a refresh
       for (let i = 1; i < 5; i++) {
-        const sideways = i < 3;
-        const go = i - 0.62;
-        // The next place slides over the last one, which drifts away more slowly behind it.
-        tl.fromTo(scenes[i], { clipPath: closed[i] }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.56, ease: "power3.inOut" }, go);
-        tl.fromTo(views[i - 1], { x: 0, y: 0, scale: 1 }, { x: sideways ? -110 : 0, y: sideways ? 0 : -110, scale: 0.92, duration: 0.56, ease: "power2.in", ...late }, go);
-        tl.fromTo(views[i], { x: sideways ? 200 : 0, y: sideways ? 0 : 160, scale: 1.06 }, { x: 0, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, go + 0.12);
-        tl.fromTo(words[i - 1], { y: 0, opacity: 1 }, { y: -36, opacity: 0, duration: 0.22, ease: "power2.in", stagger: 0.015, ...late }, go);
+        const go = i - (touch ? 0.8 : 0.62);
+        if (i < 3) {
+          // An invisible cut: one place fades, the next is there in the same spot, and only the slip is seen moving.
+          tl.fromTo(views[i - 1], { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.985, duration: 0.24 * wide, ease: "sine.inOut", ...late }, go);
+          tl.fromTo(scenes[i], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.16 * wide, ease: "sine.inOut" }, go + 0.06 * wide);
+          tl.fromTo(views[i], { opacity: 0, scale: 1.02 }, { opacity: 1, scale: 1, duration: 0.3 * wide, ease: "sine.inOut" }, go + 0.15 * wide);
+        } else {
+          // The payment and the owner rise over the last place, which drifts away more slowly behind them.
+          // On a touch screen the place moves whole, like a card: far lighter to draw than uncovering it.
+          if (touch) tl.fromTo(scenes[i], { yPercent: 108 }, { yPercent: 0, duration: 0.56 * wide, ease: "sine.inOut" }, go);
+          else tl.fromTo(scenes[i], { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.56, ease: "power3.inOut" }, go);
+          tl.fromTo(views[i - 1], { y: 0, scale: 1, opacity: 1 }, { y: touch ? -56 : -110, scale: touch ? 0.94 : 0.92, opacity: touch ? 0.3 : 1, duration: 0.56 * wide, ease: ease("power2", "in"), ...late }, go);
+          tl.fromTo(views[i], { y: touch ? 40 : 160, scale: touch ? 1 : 1.06 }, { y: 0, scale: 1, duration: 0.5 * wide, ease: ease("power3", "out") }, go + 0.12 * wide);
+        }
+        tl.fromTo(words[i - 1], { y: 0, opacity: 1 }, { y: -36, opacity: 0, duration: 0.22 * wide, ease: ease("power2", "in"), stagger: 0.015, ...late }, go);
         // The heading rises from behind a clean edge, like every large heading on the site.
         const [title, ...rest] = words[i];
-        tl.fromTo(title, { y: 0, yPercent: 100, opacity: 1, clipPath: "inset(-10% -5% 100% -5%)" }, { yPercent: 0, clipPath: "inset(-10% -5% -10% -5%)", duration: 0.3, ease: "power3.out" }, go + 0.28);
-        tl.fromTo(rest, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.24, ease: "power3.out", stagger: 0.025 }, go + 0.36);
+        const soon = i < 3 ? 0.1 : 0; // no slide to wait for
+        if (touch) tl.fromTo(title, { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "sine.out" }, go + 0.2 - soon);
+        else tl.fromTo(title, { y: 0, yPercent: 100, opacity: 1, clipPath: "inset(-10% -5% 100% -5%)" }, { yPercent: 0, clipPath: "inset(-10% -5% -10% -5%)", duration: 0.3 * wide, ease: ease("power3", "out") }, go + (0.28 - soon) * wide);
+        tl.fromTo(rest, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.24, ease: ease("power3", "out"), stagger: 0.025 }, go + (0.36 - soon) * wide);
         // The slip is picked up, carried in a soft curve and put down.
-        tl.fromTo(slip, at(marks[i - 1]), { ...at(marks[i]), duration: 0.6, ease: "power3.inOut", ...late }, go);
+        tl.fromTo(slip, at(marks[i - 1]), { ...at(marks[i]), duration: 0.6 * wide, ease: ease(i < 3 ? "power2" : "power3", "inOut"), ...late }, go);
         const up = i === 1 ? -100 : -48; // it jumps into the kitchen
         const lean = [0, 4, 4, -4, 3][i];
-        tl.fromTo(lift, { y: 0, scale: 1, rotation: 0 }, { y: up, scale: 1.06, rotation: lean, duration: 0.28, ease: "sine.out", ...late }, go);
-        tl.fromTo(lift, { y: up, scale: 1.06, rotation: lean }, { y: 0, scale: 1, rotation: 0, duration: 0.32, ease: "sine.inOut", ...late }, go + 0.28);
+        tl.fromTo(lift, { y: 0, scale: 1, rotation: 0 }, { y: up, scale: 1.06, rotation: lean, duration: 0.28 * wide, ease: "sine.out", ...late }, go);
+        tl.fromTo(lift, { y: up, scale: 1.06, rotation: lean }, { y: 0, scale: 1, rotation: 0, duration: 0.32 * wide, ease: "sine.inOut", ...late }, go + 0.28 * wide);
         // The rail in the kitchen takes the slip's weight.
-        if (i === 1) tl.to(q("[data-rail]"), { y: 6, duration: 0.03, ease: "sine.out" }, go + 0.55).to(q("[data-rail]"), { y: 0, duration: 0.04, ease: "sine.inOut" }, go + 0.58);
+        if (i === 1) tl.to(q("[data-rail]"), { y: 6, duration: 0.03, ease: "sine.out" }, go + 0.55 * wide).to(q("[data-rail]"), { y: 0, duration: 0.04, ease: "sine.inOut" }, go + 0.58 * wide);
       }
       // The slip lands in the owner's phone and becomes a line in today's sales.
       tl.fromTo(slip, at(marks[4]), { ...at(row, 0.42), duration: 0.32, ease: "power3.in", ...late }, 4.08);
       tl.fromTo(slip, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.08, ...late }, 4.32);
       // The phone feels the sale arrive.
       tl.to(views[4], { y: 7, duration: 0.04, ease: "sine.out" }, 4.36).to(views[4], { y: 0, duration: 0.08, ease: "sine.inOut" }, 4.4);
-      tl.to({}, { duration: LENGTH - tl.duration() });
+      tl.to({}, { duration: (touch ? LENGTH_TOUCH : LENGTH) - tl.duration() });
       gsap.set(slip, { visibility: "visible" });
+      if (!touch) return undefined;
+
+      const loose = q<HTMLElement>("[data-text], [data-view], [data-slip]");
+      const give = { y: 0 };
+      const lean = gsap.quickTo(give, "y", { duration: 0.45, ease: "power3.out", onUpdate: () => loose.forEach((el) => el.style.setProperty("translate", `0 ${give.y.toFixed(1)}px`, "important")) });
+      let place = 0;
+      let heading = 1;
+      let far = 0; // the furthest point in that direction
+      // Only the open place holds the scroll, so a small swipe ends at the new place and a hard flick stops there too.
+      const holds = q<HTMLElement>("[data-hold]");
+      const hold = () => holds.forEach((el, i) => (el.style.scrollSnapAlign = i === place ? "start" : "none"));
+      hold();
+      const go = (to: number) => {
+        const from = place;
+        place = to;
+        hold();
+        const end = to === 4 ? LENGTH_TOUCH : to;
+        if (fresh) {
+          gsap.killTweensOf(tl);
+          tl.time(end);
+          return;
+        }
+        // Nothing moves right after a place has opened, so a step starts where its movement starts.
+        if (to > from) tl.time(Math.max(tl.time(), from + 0.18));
+        gsap.to(tl, { time: end, duration: (to === 4 ? 1.15 : 0.7) + 0.15 * (Math.abs(to - from) - 1), ease: "power2.out", overwrite: true });
+      };
+      const swipe = (self: ScrollTrigger) => {
+        const raw = self.progress * SCROLL_TOUCH;
+        // A tenth of a step is enough, in the direction the finger goes. Turning round takes as much.
+        if ((raw - far) * heading > 0) far = raw;
+        else if (Math.abs(raw - far) > 0.1) [heading, far] = [-heading, raw];
+        const next = Math.min(4, heading > 0 ? Math.max(place, Math.ceil(raw - 0.1)) : Math.min(place, Math.floor(raw + 0.1)));
+        if (next !== place) go(next);
+        lean(self.isActive ? gsap.utils.clamp(-24, 24, (place - raw) * 26) : 0);
+      };
+      ScrollTrigger.create({
+        trigger: section,
+        start: "top top",
+        end: "bottom bottom",
+        onUpdate: swipe,
+        onRefresh: (self) => {
+          const time = tl.time();
+          tl.time(0, true).invalidate().time(time, true);
+          swipe(self);
+          show();
+        },
+      });
+      const page = document.documentElement;
+      page.style.scrollSnapType = "y proximity";
+      return () => void (page.style.scrollSnapType = "");
     }, section);
     const refresh = () => ScrollTrigger.refresh();
     document.fonts?.ready.then(refresh);
@@ -731,7 +804,8 @@ export function Journey({ t, locale }: { t: Copy; locale: Locale }) {
     </div>
     <section id="story" ref={root} className={live ? `${s.journey} ${s.live}` : s.journey} data-wait={live === null || undefined} aria-labelledby="story-title">
       {/* 156px: the space the smooth scroll and the page keep free above a link's target */}
-      {live && j.scenes.map((_, i) => <span key={i} id={`story-${i + 1}`} className={s.stop} style={{ top: `calc(${i === 4 ? 4.6 : i} * 100svh + 156px)` }} />)}
+      {live && j.scenes.map((_, i) => <span key={i} id={`story-${i + 1}`} className={s.stop} style={{ top: `calc(${i === 4 ? "var(--last)" : i} * var(--step) + 156px)` }} />)}
+      {live && j.scenes.map((x, i) => <span key={x.place} className={s.snap} data-hold style={{ top: `calc(${i} * var(--step))` }} />)}
       <div className={s.stage} data-stage>
         <div className={`${s.scene} ${s.s1}`} data-scene>
           {text(0)}

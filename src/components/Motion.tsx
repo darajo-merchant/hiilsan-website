@@ -67,7 +67,7 @@ export function Motion() {
         gsap.fromTo(
           el,
           { clipPath: "inset(0% 8% round 28px)" },
-          { clipPath: "inset(0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: el, start: "top 90%", end: "top 25%", scrub: 0.3 } },
+          { clipPath: "inset(0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: el, start: "top 90%", end: "top 25%", scrub: matchMedia("(hover: none) and (pointer: coarse)").matches ? true : 0.3 } },
         );
       });
 

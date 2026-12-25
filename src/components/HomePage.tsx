@@ -4,7 +4,7 @@ import { pageHref, pages } from "@/content/pages";
 import { CustomerLogos } from "./CustomerLogos";
 import { HeroScene } from "./HeroScene";
 import { Journey } from "./Journey";
-import { Arrow, Businesses, Cta, Faq, More, Pricing, Shell } from "./Sections";
+import { Businesses, Cta, Faq, Go, More, Pricing, Shell } from "./Sections";
 
 // The homepage: the hero, one order followed through the business (Journey), then
 // business types, prices, questions and the demo.
@@ -22,14 +22,15 @@ export function HomePage({ locale }: { locale: Locale }) {
             <h1 className="display hero__title">{t.hero.title}</h1>
             <p className="lead hero__lead">{t.hero.lead}</p>
             <div className="actions hero__actions">
-              <a className="btn btn--primary btn--lg" href={t.links.demo}>
-                {t.hero.primary} <Arrow />
+              <a className="btn btn--primary btn--lg btn--go" href={t.links.demo}>
+                {t.hero.primary}
+                <Go />
               </a>
-              <a className="btn btn--secondary btn--lg" href="#story">
+              <a className="btn btn--secondary btn--lg btn--go" href="#story">
                 {t.hero.secondary}
+                <Go down />
               </a>
             </div>
-            <p className="hero__note">{t.hero.eyebrow}</p>
           </div>
 
           <HeroScene locale={locale} alt={t.hero.shotAlt} />
@@ -38,7 +39,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
       <CustomerLogos locale={locale} />
       <Journey t={t} locale={locale} />
-      <Businesses t={t} href={pageHref(locale, "businesses")} label={p.more.businesses} />
+      <Businesses t={t} locale={locale} href={pageHref(locale, "businesses")} label={p.more.businesses} />
       <Pricing t={t} more={<More href={pageHref(locale, "pricing")} label={p.more.pricing} />} />
       <Faq t={t} items={t.faq.items.slice(0, 3)} more={<More href={pageHref(locale, "faq")} label={p.more.faq} />} />
       <Cta t={t} />

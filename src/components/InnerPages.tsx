@@ -1,8 +1,8 @@
+import { BusinessPicture, pictured } from "./BusinessPicture";
 import { Showcase } from "./Showcase";
-import { RestaurantMenu } from "./RestaurantMenu";
 import type { Locale } from "@/content/copy";
 import { CONTACT_EMAIL, copy, WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/content/copy";
-import { pageHref, pages } from "@/content/pages";
+import { homeHref, pageHref, pages } from "@/content/pages";
 import { StoryIndex } from "./StoryIndex";
 import { Arrow, Check, Cta, Guests, Faq, FeatureRows, More, MoreFeatures, PageHero, Pricing, Shell, Steps, TillBanner } from "./Sections";
 
@@ -26,15 +26,13 @@ export function FeaturesPage({ locale }: { locale: Locale }) {
       <PageHero title={p.features.title} lead={p.features.lead} />
       <nav className="container feature-index" aria-label={p.features.metaTitle}>
         <a href="#sell">{t.hero.till}</a>
-        <a href="#restaurant-menu">{locale === "so" ? "Liiska cuntada" : "Restaurant menus"}</a>
         <a href="#guests">{t.guests.title}</a>
         <a href="#credit">{locale === "so" ? "Deynta" : "Customer credit"}</a>
         <a href="#insights">{locale === "so" ? "Warbixinnada" : "Sales reports"}</a>
       </nav>
-      <TillBanner t={t} />
+      <TillBanner t={t} more={<More href={homeHref(locale) + "#story"} label={t.hero.secondary} />} />
       <Showcase locale={locale} />
-      <RestaurantMenu locale={locale} />
-      <Guests t={t} />
+      <Guests t={t} locale={locale} />
       <FeatureRows t={t} title={p.features.ownTitle} />
       <MoreFeatures t={t} title={p.features.moreTitle} />
       <Cta t={t} />
@@ -50,22 +48,25 @@ export function BusinessesPage({ locale }: { locale: Locale }) {
       <PageHero title={p.businesses.title} lead={p.businesses.lead} />
       <section className="section section--tight" aria-label={p.businesses.metaTitle}>
         <div className="container">
-          <ul className="types" data-stagger>
-            {p.businesses.types.map((b) => (
-              <li key={b.title} id={b.id} className="type">
-                <h2 className="h3">{b.title}</h2>
-                <p className="type__body">{b.body}</p>
-                <ul className="checks type__points">
-                  {b.points.map((x) => (
-                    <li key={x}>
-                      <Check />
-                      {x}
-                    </li>
-                  ))}
-                </ul>
-                {b.id === "restaurants" && <More href={pageHref(locale, "features") + "#restaurant-menu"} label={locale === "so" ? "Eeg sida liiska cuntadu u shaqeeyo" : "Explore the restaurant menu"} />}
-              </li>
-            ))}
+          <ul className="kinds" data-stagger>
+            {p.businesses.types.map((b) => {
+              const picture = pictured.find((x) => x === b.id);
+              return (
+                <li key={b.title} id={b.id} className={picture ? "kind stand__panel stand__panel--pic" : "kind kind--small"}>
+                  {picture && <BusinessPicture name={picture} locale={locale} />}
+                  <h2 className={picture ? "h3 h3--lg" : "h3"}>{b.title}</h2>
+                  <p className="stand__body">{b.body}</p>
+                  <ul className="checks kind__points">
+                    {b.points.map((x) => (
+                      <li key={x}>
+                        <Check />
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              );
+            })}
           </ul>
           <More href={pageHref(locale, "features")} label={p.more.features} />
         </div>

@@ -41,9 +41,8 @@ const en = {
     close: "Close menu",
   },
   hero: {
-    eyebrow: "Built for Somali businesses",
     title: "Run your business from one place",
-    lead: "With Hiilsan, you can track sales and stock, follow up on customer credit and manage payroll. See what each branch earns and spends.",
+    lead: "Track sales and stock, follow up on customer credit and manage payroll. See what each branch earns and spends.",
     view: "Explore Hiilsan",
     till: "Cashier’s till",
     dashboard: "Owner’s dashboard",
@@ -94,16 +93,10 @@ body: "The cashier opens the bill for Table 5. Once the guests pay $2.63 by EVC 
   },
   guests: {
     title: "What your guests get",
-    lead: "Your customers don't need to install anything. They scan, order, play and pay in the browser on their own phone, at the table, on the way or at home.",
+    lead: "Nothing to install. It all opens in the browser on their own phone.",
     table: {
       title: "At the table",
-      body: "Every table has its own QR code. One scan opens your menu on the guest's phone.",
-      items: [
-        { title: "Order from the menu", body: "Photos, prices and options in Somali or English. The order reaches the counter the moment they send it." },
-        { title: "Play while they wait", body: "A five-question quiz or a spin of the lucky wheel while the food is made. Winners get a code for a prize from your menu, used once at the till. You set the prize, the odds and how many a day." },
-        { title: "Pay at the table", body: "No more waving for the bill. The guest pays from their own phone." },
-        { title: "Call, ask and rate", body: "Call the waiter with one tap, ask the menu helper what is in a dish, and rate the visit. A low rating reaches you while the guest is still there." },
-      ],
+      body: "Guests play a short quiz or spin a wheel for a prize you choose. They call the waiter with one tap, ask what is in a dish and rate the visit.",
     },
     ahead: {
       title: "Order ahead",
@@ -115,12 +108,12 @@ body: "The cashier opens the bill for Table 5. Once the guests pay $2.63 by EVC 
     },
     points: {
       title: "Points that bring them back",
-      body: "Turn on the loyalty card, and customers always know how close the next reward is.",
+      body: "Customers earn points for what they spend. The card stays on their phone and shows how close the next reward is.",
       items: [
-        { title: "Points on every visit", body: "A customer with their phone number on the sale earns points for what they spend. You set how many." },
-        { title: "A card on their phone", body: "The card opens from their order page and stays on their phone, with their points, their level and the next reward." },
-        { title: "Levels and rewards", body: "Bronze, Silver, Gold and Platinum by spend, and a reward you choose, such as a free tea every 100 points." },
-        { title: "Reasons to return", body: "Birthdays show in your customer list each month, ready for a message. If you like, points slowly fade when a guest stays away." },
+        { title: "Bronze", body: "Every customer starts here, with points from the first sale." },
+        { title: "Silver", body: "They move up when they spend the amount you set." },
+        { title: "Gold", body: "Each card can have its own rewards, such as a free tea." },
+        { title: "Platinum", body: "The last card. They keep it, and its rewards start again." },
       ],
     },
   },
@@ -206,6 +199,8 @@ body: "The cashier opens the bill for Table 5. Once the guests pay $2.63 by EVC 
       { title: "Several branches", body: "Run more than one location and switch between them from one account." },
       { title: "Stock and expiry", body: "Stock goes down with every sale. Low items and close expiry dates show up early." },
       { title: "Your own shop page", body: "Customers can order online from a page with your products." },
+      { title: "Meal times", body: "Serve a dish at breakfast only, or all day. The cashier can still sell it at the till at other hours." },
+      { title: "The cost of each dish", body: "Compare what the ingredients cost with the selling price. The report also counts waste and staff meals." },
     ],
   },
   businesses: {
@@ -375,7 +370,6 @@ const so: Copy = {
     close: "Xir liiska",
   },
   hero: {
-    eyebrow: "Loogu talagalay ganacsiyada Soomaaliyeed",
     title: "Hal meel ka maamul ganacsigaaga",
     lead: "Hiilsan kula soco iibka, kaydka alaabta iyo deynta macaamiisha. Maamul mushaharka shaqaalaha oo eeg dakhliga iyo kharashka laan kasta.",
     view: "Baro Hiilsan",
@@ -428,16 +422,10 @@ body: "Khasnajigu wuxuu furaa biilka miiska 5. Markay martidu $2.63 ku bixiyaan 
   },
   guests: {
     title: "Waxa macaamiishaadu helaan",
-    lead: "Hiilsan macaamiishaada ayuu u shaqeeyaa sidoo kale. Miiska, albaabka ama guriga, waxay ku dalbadaan kuna bixiyaan telefoonkooda, dalab kastana wuxuu yimaadaa khasnaddaada.",
+    lead: "Waxba uma baahna inay soo dejiyaan. Wax walba waxay ka furmaan telefoonkooda.",
     table: {
       title: "Miiska",
-      body: "Miis kasta wuxuu leeyahay QR code u gaar ah. Martidu way iskaan gareeyaan, inta kalena telefoonkooda ayay ku qabtaan.",
-      items: [
-        { title: "Ka dalbo menuga", body: "Sawirro, qiimayaal iyo doorashooyin, Af-Soomaali ama Ingiriis. Dalabku si toos ah ayuu khasnadda u gaaraa." },
-        { title: "Ciyaar inta ay sugayaan", body: "Su'aalo shan ah iyo giraanta nasiibka. Guushu waxay bixisaa koodh abaalmarin oo shay menugaaga ku jira ah, mar keliya ayaa khasnadda lagu isticmaalaa. Adiga ayaa dooranaya abaalmarinta, fursadda iyo inta maalintii." },
-        { title: "Ku bixi miiska", body: "Martidu waxay ku bixisaa telefoonkeeda, iyadoon biilka sugin." },
-        { title: "Wac, weydii oo qiimee", body: "U yeer adeegaha, weydii caawiyaha menuga cunto ku saabsan, oo qiimee booqashada. Qiimeyn hooseysa isla markiiba way ku soo gaartaa." },
-      ],
+      body: "Martidu waxay ciyaaraan su'aalo ama giraanta nasiibka, adiguna abaalmarinta ayaad dooranaysaa. Hal taabasho ayay adeegaha ugu yeeraan, cuntada wax ka weydiiyaan, booqashadana ku qiimeeyaan.",
     },
     ahead: {
       title: "Dalab hore",
@@ -449,12 +437,12 @@ body: "Khasnajigu wuxuu furaa biilka miiska 5. Markay martidu $2.63 ku bixiyaan 
     },
     points: {
       title: "Dhibcaha dib u soo celiya",
-      body: "Daar kaarka daacadnimada, macaamiishuna abaalmarinta ayay ugu soo noqdaan.",
+      body: "Macaamiishu waxay dhibco ku helaan inta ay bixiyaan. Kaarku telefoonkooda ayuu ku jiraa, wuxuuna muujiyaa inta ka harsan abaalmarinta xigta.",
       items: [
-        { title: "Dhibco booqasho kasta", body: "Macmiil lambarkiisa telefoonka iibka ku jiro wuxuu dhibco ku helaa inta uu bixiyo. Adiga ayaa go'aamiya inta." },
-        { title: "Kaar telefoonkiisa ku jira", body: "Kaarku wuxuu ka furmaa bogga dalabkiisa wuxuuna ku jiraa telefoonkiisa, isagoo muujinaya dhibcihiisa, heerkiisa iyo abaalmarinta xigta." },
-        { title: "Heerar iyo abaalmarinno", body: "Bronze, Silver, Gold iyo Platinum iyadoo loo eegayo kharashka, iyo abaalmarin aad doorato, sida shaah bilaash ah 100 dhibcood kasta." },
-        { title: "Sababo uu ku soo noqdo", body: "Dhalashada macaamiisha waxay ka muuqataa liiskaaga bil kasta. Haddii aad rabto, dhibcuhu si tartiib ah ayay u yaraadaan marka macmiilku joojiyo imaanshaha." },
+        { title: "Bronze", body: "Macmiil kasta halkan ayuu ka bilaabaa, dhibcana wuxuu ka helaa iibka ugu horreeya." },
+        { title: "Silver", body: "Wuxuu kor u kacaa marka uu bixiyo inta aad adigu go'aamiso." },
+        { title: "Gold", body: "Kaar kasta wuxuu yeelan karaa abaalmarinno u gaar ah, sida shaah bilaash ah." },
+        { title: "Platinum", body: "Waa kaarka ugu dambeeya. Wuu haystaa, abaalmarinnadiisuna mar kale ayay bilaabmaan." },
       ],
     },
   },
@@ -540,6 +528,8 @@ body: "Khasnajigu wuxuu furaa biilka miiska 5. Markay martidu $2.63 ku bixiyaan 
       { title: "Laamo badan", body: "Maamul hal goob wax ka badan, kana dhex beddel hal akoon." },
       { title: "Alaab iyo dhicitaan", body: "Alaabtu way yaraataa iib kasta. Alaabta yaraatay iyo tan dhowaan dhacaysa hore ayaa loo arkaa." },
       { title: "Boggaaga dukaanka", body: "Macaamiishu waxay online uga dalban karaan boggaaga dukaanka." },
+      { title: "Waqtiyada cuntada", body: "Saxanka u qoondee quraacda ama maalinta oo dhan bixi. Khasnajigu weli wuu iibin karaa waqtiyada kale." },
+      { title: "Kharashka saxanka", body: "Isbarbar dhig qiimaha saxanka iyo kharashka maaddooyinkiisa. Warbixintu waxay kaloo muujisaa cuntada khasaartay iyo cuntada shaqaalaha." },
     ],
   },
   businesses: {
