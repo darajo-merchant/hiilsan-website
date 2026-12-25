@@ -35,10 +35,9 @@ type Pages = {
   faq: Head & { extra: { q: string; a: string }[] };
   about: Head & {
     story: { title: string; chapters: { title: string; moment: string; body: string[] }[]; quote: string; quoteBy: string };
-    fixes: { title: string; lead: string; saw: string; does: string; items: { problem: string; answer: string }[] };
     name: { title: string; parts: { word: string; meaning: string }[]; body: string };
     values: { title: string; items: { title: string; body: string }[] };
-    founder: { title: string; body: string[]; ask: string };
+    founder: { title: string; body: string[] };
     next: { title: string; body: string };
   };
   contact: Head & {
@@ -53,9 +52,9 @@ type Pages = {
 const en: Pages = {
   how: {
     metaTitle: "How Hiilsan works",
-    metaDescription: "Follow one real order from the waiter's phone to the till to the owner's branch total, and see how to get started with Hiilsan.",
+    metaDescription: "How to get started with Hiilsan: book a demo, see it with your own products, set it up with our team and start selling.",
     title: "How Hiilsan works",
-    lead: "One order, followed from the table to the payment to your branch total, and what it takes to get your business started.",
+    lead: "Four steps from your first call to your first sale. We do the setup with you.",
   },
   features: {
     metaTitle: "Features: till, Deyn, customers, reports and receipts",
@@ -102,7 +101,6 @@ const en: Pages = {
         title: "Clothing and boutiques",
         body: "Every item can come in sizes and colours, and you know how many of each you have.",
         points: [
-          "Sizes and colours on every item",
           "Stock for each size and colour",
           "A till that filters by size and colour",
           "Returns, refunds and store credit",
@@ -117,12 +115,12 @@ const en: Pages = {
       {
         title: "Laundries",
         body: "Every bag gets a ticket at the counter and a place on the board until it is collected.",
-        points: ["Intake with a ticket for each order", "A board from received to ready to collected", "Payment when the customer collects"],
+        points: ["A board from received to ready to collected", "Payment when the customer collects"],
       },
       {
         title: "Phone and electronics repairs",
         body: "Each repair is a job with the customer's device, the fault and the price.",
-        points: ["Repair jobs with the device and the fault", "A board from received to ready", "Warranty on finished repairs"],
+        points: ["A board from received to ready", "Warranty on finished repairs"],
       },
       {
         title: "Travel agencies",
@@ -223,37 +221,13 @@ const en: Pages = {
       quote: "My idea wasn't a guess. I saw the problem myself, then we checked it with the people who deal with it every day.",
       quoteBy: "Shuceyb Ali Abdinor, founder",
     },
-    fixes: {
-      title: "What we saw, and what Hiilsan does about it",
-      lead: "Every part of Hiilsan answers something an owner or a cashier told us.",
-      saw: "What we saw",
-      does: "What Hiilsan does",
-      items: [
-        {
-          problem: "The network drops in the middle of a payment.",
-          answer: "The till keeps taking sales without internet and sends them when it is back. A bill left unpaid goes on the customer's account, with a name and phone number, not on a scrap of paper.",
-        },
-        {
-          problem: "A month of credit lives in one notebook.",
-          answer: "Deyn keeps every customer's balance, limit and due date, and your records are backed up every few minutes, so a fire or a lost book can't take them.",
-        },
-        {
-          problem: "Customers are checked by the last digits of a phone number.",
-          answer: "Each customer is saved with their full number, and Hiilsan shows which telecom it belongs to, so the next visit starts with their history.",
-        },
-        {
-          problem: "Software that needs a course before anyone can use it.",
-          answer: "Each screen does one job, in Somali and English. We show your team how it works and stay on hand after you go live.",
-        },
-      ],
-    },
     name: {
       title: "What the name means",
       parts: [
         { word: "Hiil", meaning: "support, help" },
         { word: "San", meaning: "good, well, better" },
       ],
-      body: "Together: good support. Helping the people who run a business work better is still the test for every screen we build.",
+      body: "Helping the people who run a business work better is still the test for every screen we build.",
     },
     values: {
       title: "What we hold to",
@@ -271,7 +245,6 @@ const en: Pages = {
         "We don't build it alone. The owners, supervisors and managers who gave us their time decided what each screen does. The businesses using Hiilsan tell us what slows them down, and we change it.",
         "Our size is an advantage for you. When you message Hiilsan on WhatsApp, you reach the people who build it, not a call centre, and what you tell us can be in the next update.",
       ],
-      ask: "Want to see it with your own menu or products? Book a demo and we'll show you.",
     },
     next: {
       title: "Where we're going",
@@ -300,9 +273,9 @@ const en: Pages = {
 const so: Pages = {
   how: {
     metaTitle: "Sida Hiilsan u shaqeeyo",
-    metaDescription: "La soco hal dalab oo dhab ah, telefoonka adeegaha ilaa khasnadda ilaa wadarta laanta milkiilaha, iyo sida aad ku bilaabi karto Hiilsan.",
+    metaDescription: "Sida aad ku bilaabi karto Hiilsan: ballanso tijaabo, ku arag alaabtaada, kooxdayada la deji, kadibna iibka bilow.",
     title: "Sida Hiilsan u shaqeeyo",
-    lead: "Hal dalab oo laga raacayo miiska ilaa lacag-bixinta ilaa wadarta laantaada, iyo waxa looga baahan yahay in ganacsigaagu bilaabo.",
+    lead: "Afar tallaabo, laga bilaabo wicitaanka ugu horreeya ilaa iibka ugu horreeya. Dejinta waan kula qabanaynaa.",
   },
   features: {
     metaTitle: "Waxa uu qabto: khasnad, deyn, macaamiil, warbixinno iyo rasiidyo",
@@ -349,7 +322,6 @@ const so: Pages = {
         title: "Dhar iyo bootiigyo",
         body: "Shay kasta wuxuu yeelan karaa cabbirro iyo midabyo, waxaadna ogtahay inta mid kasta kuu taal.",
         points: [
-          "Cabbirro iyo midabyo shay kasta",
           "Kayd cabbir iyo midab kasta",
           "Khasnad ku kala sooca cabbirka iyo midabka",
           "Soo celin, lacag celin iyo deyn dukaan",
@@ -364,12 +336,12 @@ const so: Pages = {
       {
         title: "Dhaqaalaha dharka (laundry)",
         body: "Bac kasta waxay khasnadda ka helaysaa tigidh iyo meel looxa ah ilaa laga qaado.",
-        points: ["Qaadasho tigidh leh dalab kasta", "Loox: la helay, diyaar, la qaaday", "Lacag-bixin marka macmiilku qaado"],
+        points: ["Loox: la helay, diyaar, la qaaday", "Lacag-bixin marka macmiilku qaado"],
       },
       {
         title: "Dayactirka telefoonada iyo qalabka elektaroonigga",
         body: "Dayactir kasta waa shaqo leh qalabka macmiilka, cilladda iyo qiimaha.",
-        points: ["Shaqooyin dayactir oo leh qalabka iyo cilladda", "Loox: la helay ilaa diyaar", "Dammaanad dayactirka la dhammeeyay"],
+        points: ["Loox: la helay ilaa diyaar", "Dammaanad dayactirka la dhammeeyay"],
       },
       {
         title: "Wakaaladaha safarka",
@@ -470,37 +442,13 @@ const so: Pages = {
       quote: "Fikradaydu male ma ahayn. Dhibaatada anigaa arkay, kadibna waxaan ku hubinnay dadka maalin kasta la kulma.",
       quoteBy: "Shuceyb Ali Abdinor, aasaasaha",
     },
-    fixes: {
-      title: "Waxa aan aragnay, iyo waxa Hiilsan ka qabto",
-      lead: "Qayb kasta oo Hiilsan ka mid ah waxay ka jawaabtaa wax milkiile ama khasnaji noo sheegay.",
-      saw: "Waxa aan aragnay",
-      does: "Waxa Hiilsan qabto",
-      items: [
-        {
-          problem: "Shabakaddu way go'daa iyadoo lacagta la bixinayo.",
-          answer: "Khasnaddu iibka way sii qaadaa internet la'aan, wayna dirtaa marka uu soo laabto. Biil aan la bixin wuxuu galaa xisaabta macmiilka oo leh magac iyo lambar telefoon, ee ma galo warqad.",
-        },
-        {
-          problem: "Deynta bisha oo dhan hal buug ayay ku jirtaa.",
-          answer: "Deyntu waxay haysaa haraaga, xadka iyo taariikhda bixinta macmiil kasta, xogtaadana dhowr daqiiqo kasta ayaa kayd laga sameeyaa, si dab ama buug lumay aanu u qaadin.",
-        },
-        {
-          problem: "Macaamiisha waxaa lagu hubiyaa lambarrada ugu dambeeya ee telefoonka.",
-          answer: "Macmiil kasta waxaa lagu kaydiyaa lambarkiisa oo dhan, Hiilsan-na wuxuu muujiyaa shirkadda isgaarsiinta uu ka tirsan yahay, si booqashada xigta ay taariikhdiisa ka bilaabato.",
-        },
-        {
-          problem: "Software u baahan koorso ka hor inta aan la isticmaalin.",
-          answer: "Shaashad kasta hal shaqo ayay qabataa, Af-Soomaali iyo Ingiriis. Kooxdaada waxaan tusnaa sida uu u shaqeeyo, waxaanan diyaar u nahay kadib markaad bilowdo.",
-        },
-      ],
-    },
     name: {
       title: "Waxa magacu macnihiisu yahay",
       parts: [
         { word: "Hiil", meaning: "taageero, caawimaad" },
         { word: "San", meaning: "wanaagsan, fiican" },
       ],
-      body: "Labadooduba: taageero wanaagsan. In la caawiyo dadka ganacsiga wada si ay si fiican u shaqeeyaan ayaa weli ah imtixaanka shaashad kasta oo aan dhisno.",
+      body: "In la caawiyo dadka ganacsiga wada si ay si fiican u shaqeeyaan ayaa weli ah imtixaanka shaashad kasta oo aan dhisno.",
     },
     values: {
       title: "Waxa aan ku taagan nahay",
@@ -518,7 +466,6 @@ const so: Pages = {
         "Keligeen ma dhisno. Milkiilayaasha, kormeerayaasha iyo maareeyayaasha waqtigooda na siiyay ayaa go'aamiyay waxa shaashad kastaa qabato. Ganacsiyada isticmaala Hiilsan ayaa noo sheega waxa hakiya, annaguna waan beddelnaa.",
         "Cabbirkayagu faa'iido ayuu kuu leeyahay. Markaad Hiilsan WhatsApp ugu qorto, waxaad la xiriirtaa dadka dhisa, ma aha xarun wicitaan, waxaad noo sheegtana waxay geli kartaa cusboonaysiinta xigta.",
       ],
-      ask: "Ma rabtaa inaad ku aragto liiskaaga cuntada ama alaabtaada? Codso bandhig, waan ku tusaynaa.",
     },
     next: {
       title: "Halka aan u socono",

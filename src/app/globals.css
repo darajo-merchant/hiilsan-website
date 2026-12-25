@@ -586,15 +586,10 @@ picture img { width: 100%; height: auto; }
 .plan__cycle { grid-area: 1 / 1; }
 .plan__go { display: grid; }
 .cyc__in--y:checked ~ .plans .plan__cycle--m, .cyc__in--m:checked ~ .plans .plan__cycle--y { visibility: hidden; }
-.demo-band {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px;
-  margin-block-start: 24px; padding: 20px 24px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface);
-}
-.demo-band p { margin-block-start: 4px; color: var(--muted); max-width: 60ch; }.included { margin-block-start: 40px; padding-block-start: 24px; border-block-start: 1px solid var(--line-strong); }
+.included { margin-block-start: 40px; padding-block-start: 24px; border-block-start: 1px solid var(--line-strong); }
 .included__list { display: grid; gap: 10px 32px; margin-block-start: 16px; }
 .included__list li { display: flex; gap: 10px; color: var(--ink); }
 .included__list svg { color: var(--hs-purple-600); flex: none; margin-block-start: 3px; }
-.included__note { margin-block-start: 20px; color: var(--muted); }
 @media (min-width: 768px) { .included__list { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1024px) {
   .plans { grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -2132,22 +2127,6 @@ a.sc-card:hover { background: var(--canvas); border-color: var(--line-strong); }
   .story__body { gap: 64px; }
 }
 
-/* What we saw and what Hiilsan does: one row per problem. */
-.fixes { display: grid; gap: 16px; list-style: none; padding: 0; margin: 0; }
-.fix { display: grid; gap: 20px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); transition: border-color 150ms var(--ease); }
-.fix:hover { border-color: var(--line-strong); }
-.fix__label { display: block; margin-block-end: 6px; font-size: 14px; color: var(--muted); }
-.fixes__head { display: none; }
-.fix__saw p { font-size: 19px; line-height: 1.4; letter-spacing: -0.01em; color: var(--ink); font-weight: 500; }
-.fix__does p { color: var(--ink-2); line-height: 1.65; }
-@media (min-width: 768px) {
-  .fix { grid-template-columns: 5fr 7fr; gap: 40px; padding: 28px 32px; }
-  .fix__does { padding-inline-start: 40px; border-inline-start: 1px solid var(--line); }
-  .fixes__head { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; padding-inline: 33px; margin-block-end: 12px; font-size: 14px; color: var(--muted); }
-  .fixes__head span:last-child { padding-inline-start: 40px; }
-  .fix__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
-
 /* The name: the word, then its two halves. */
 .name { display: grid; gap: 24px; }
 .name__body { display: grid; gap: 32px; }
@@ -2167,11 +2146,9 @@ a.sc-card:hover { background: var(--canvas); border-color: var(--line-strong); }
 .founder { margin-block-start: 28px; padding-block-start: 20px; border-block-start: 1px solid var(--line-strong); }
 .founder__name { font-size: 20px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
 .founder__role { margin-block-start: 4px; color: var(--muted); }
-.founder__ask { color: var(--ink); font-weight: 500; }
 
 /* Pricing: compare plans. */
 .compare { margin-block-start: 56px; }
-.compare__lead { margin-block-start: 8px; color: var(--muted); }
 .compare__scroll { margin-block-start: 24px; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
 .compare__table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; }
 .compare__table th, .compare__table td { padding: 16px 20px; border-block-end: 1px solid var(--line); text-align: center; }
@@ -2197,3 +2174,178 @@ a.sc-card:hover { background: var(--canvas); border-color: var(--line-strong); }
 .compare__group tr:hover { background: transparent; }
 .compare__table tbody + tbody tr:first-child th { border-block-start: 1px solid var(--line); }
 .included--short { display: none; }
+
+/* ===== Premium pass (2026-12-25): DESIGN.md section 8 =====
+   Large type, wide space, one full-width picture, no boxes around text.
+   The hero is left exactly as it was. */
+:root { --r-panel: 28px; }
+
+/* Type */
+.h2 { font-size: clamp(2.25rem, 1.35rem + 3.6vw, 4.5rem); line-height: 1.03; letter-spacing: -0.035em; max-width: 15em; }
+.page-hero__title { font-size: clamp(2.75rem, 1.4rem + 5.4vw, 6rem); line-height: 1; letter-spacing: -0.045em; max-width: 12em; }
+.page-hero__lead { margin-block-start: 24px; }
+.lead.page-hero__lead, .section__lead, .sale__note { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem); line-height: 1.45; letter-spacing: -0.01em; max-width: 32em; color: var(--muted); text-wrap: pretty; }
+.section__lead, .sale__note { margin-block-start: 20px; }
+.h3--lg { font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.75rem); line-height: 1.08; letter-spacing: -0.03em; }
+/* The first section under an inner page title belongs to it */
+.page-hero + .section { padding-block-start: 48px; }
+.h3--lg, .type .h3 { text-wrap: balance; }
+/* Headings that share a row with text stay one step smaller */
+.split .h2, .name > .h2, .story__aside .h2, .faq .h2 { font-size: clamp(2.125rem, 1.5rem + 2.2vw, 3.5rem); }
+.entry .h2, main form .h2 { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem); }
+
+/* Buttons are pills */
+.btn { border-radius: 999px; }
+.btn--lg { padding-inline: 28px; }
+.ask__launch { border-radius: 999px; }
+
+/* Space */
+.section, .sale { padding-block: 80px; }
+.section__head { margin-block-end: 40px; }
+@media (min-width: 1024px) {
+  .section, .sale { padding-block: 144px; }
+  .section__head { margin-block-end: 72px; }
+  .page-hero { padding-block: 128px 32px; }
+  .section--tight { padding-block-start: 48px; }
+}
+
+/* The till, edge to edge */
+.showpiece { padding-block-start: 64px; overflow: hidden; }
+.showpiece__pic img { aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 55%; }
+.showpiece__points { display: grid; gap: 14px; margin-block-start: 32px; }
+.showpiece__points li { color: var(--ink); font-size: 17px; line-height: 1.4; font-weight: 500; text-wrap: pretty; }
+@media (min-width: 640px) { .showpiece__points { grid-template-columns: 1fr 1fr; gap: 24px 40px; } }
+@media (min-width: 768px) { .showpiece__pic img { aspect-ratio: 16 / 9; } }
+@media (min-width: 1024px) {
+  .showpiece { padding-block-start: 96px; }
+  .showpiece__points { grid-template-columns: repeat(4, 1fr); margin-block-start: 48px; }
+}
+
+/* Every way to pay */
+.pays { background: var(--hs-night); color: var(--hs-on-night-muted); padding-block: 88px; }
+.pays__title { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem); font-weight: 500; letter-spacing: -0.015em; line-height: 1.25; color: var(--hs-on-night-muted); }
+.pays__names { display: flex; flex-wrap: wrap; gap: 0 0.34em; margin-block: 28px 32px; font-size: clamp(3.25rem, 1rem + 9.4vw, 9.5rem); line-height: 1; letter-spacing: -0.05em; font-weight: 600; color: var(--hs-on-night); }
+.pays__names li { white-space: nowrap; }
+.pays__names .pays__more { color: var(--hs-teal); }
+.pays__lead { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem); line-height: 1.45; max-width: 30em; }
+@media (min-width: 1024px) { .pays { padding-block: 160px; } .pays__names { margin-block: 40px 48px; } }
+
+/* The notebook and Hiilsan, side by side in plain type */
+.pairs { gap: 0; }
+@media (min-width: 1024px) { .pairs { grid-template-columns: 1fr; gap: 0; } }
+.pair, .pair:hover { background: none; border: 0; border-block-start: 1px solid var(--line-strong); border-radius: 0; }
+.pair { display: grid; gap: 20px; padding-block: 28px; }
+.pair__before, .pair__after, .pair__before:is(*), .pair__after:is(*) { padding: 0; border: 0; min-height: 0; }
+.pair p { font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem); line-height: 1.28; letter-spacing: -0.02em; text-wrap: pretty; }
+.pair__label, .pair__label--brand { font-size: 14px; margin-block-end: 8px; }
+@media (min-width: 768px) { .pair { grid-template-columns: 1fr 1fr; gap: 64px; padding-block: 44px; } }
+
+/* Panels: a plain surface, no outline */
+.sc-card, .stand__panel, .plan, .way, .stage, .row__visual, .sale__fig { border-color: transparent; border-radius: var(--r-panel); }
+a.sc-card:hover, .stand__panel:hover, .plan:hover, .way:hover { border-color: transparent; }
+a.sc-card:hover { background: var(--wash); }
+.way { background: var(--canvas); }
+.stand__panel { padding: 28px 24px; }
+.stand { gap: 20px; }
+@media (min-width: 1024px) { .stand__panel, .way { padding: 44px; } .sc-card__head { padding: 40px 40px 8px; } .sc-card__body { margin-inline-start: 40px; } }
+.sc-card__title { font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem); letter-spacing: -0.025em; }
+
+/* One feature at full width */
+.rows--wide .row { grid-template-columns: 1fr; gap: 40px; }
+.rows--wide .row__visual { padding: 24px 0 72px 24px; }
+.rows--wide .row__text > p { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem); line-height: 1.45; letter-spacing: -0.01em; color: var(--muted); max-width: 32em; margin-block: 20px 0; }
+@media (min-width: 1024px) {
+  .rows--wide .row { gap: 64px; }
+  .rows--wide .row__visual { padding: 72px 0 96px 72px; }
+  .rows--wide .row__receipt { width: 27.5%; max-width: none; inset-inline-end: 0; bottom: 48px; border-start-end-radius: 0; border-end-end-radius: 0; border-inline-end: 0; }
+  .rows { gap: 160px; }
+}
+
+/* Business types: a list you can read across the room */
+.biz { display: block; background: none; padding: 0; border-radius: 0; overflow: visible; }
+.biz li { border-block-start: 1px solid var(--line-strong); }
+.biz li:last-child { border-block-end: 1px solid var(--line-strong); }
+.biz__card { align-items: center; padding: 26px 0; background: none; }
+.biz__card:hover, .biz__card:focus-visible { background: none; }
+.biz__card .h3 { font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.75rem); line-height: 1.08; letter-spacing: -0.035em; transition: color 200ms var(--ease); }
+.biz__card:hover .h3 { color: var(--hs-purple-600); }
+.biz__card > svg { width: 24px; height: 24px; }
+.biz__copy p { margin-block-start: 8px; }
+.biz__head { margin-block-end: 40px; }
+@media (min-width: 1024px) {
+  .biz__card { padding: 36px 0; }
+  .biz__copy { flex: 1; display: grid; grid-template-columns: 7fr 5fr; gap: 40px; align-items: center; }
+  .biz__copy p { margin: 0; font-size: 18px; }
+  .biz__head { margin-block-end: 64px; }
+}
+.type .h3 { font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem); line-height: 1.1; letter-spacing: -0.03em; }
+
+/* Pricing */
+.plan__price strong { font-size: clamp(3.25rem, 2.6rem + 1.6vw, 4.25rem); letter-spacing: -0.05em; }
+.plan, .plan--popular, .plan--popular:hover { padding: 32px 28px; }
+.plan--popular, .plan--popular:hover { border-color: var(--ink); }
+
+/* Steps */
+.steps__num { font-size: clamp(3.5rem, 2.6rem + 2.6vw, 5rem); line-height: 1; letter-spacing: -0.05em; font-weight: 600; color: var(--ink); margin-block-end: 20px; }
+
+/* Questions */
+.faq__item summary { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); letter-spacing: -0.015em; padding-block: 24px; }
+
+/* Closing: one line, one button, no box */
+.cta, .section--canvas + .cta { padding-block: 96px; background: var(--canvas); }
+.section--canvas + .cta { background: var(--surface); }
+.cta__box, .cta__box:is(*) { display: grid; grid-template-columns: 1fr; justify-items: start; gap: 32px; padding: 0; border: 0; border-radius: 0; background: none; }
+.cta__text { max-width: none; }
+.cta__box .h2 { font-size: clamp(2.5rem, 1.4rem + 4.6vw, 5.5rem); letter-spacing: -0.045em; line-height: 1; max-width: 12em; margin-block-end: 20px; }
+.cta__box p { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem); line-height: 1.45; max-width: 32em; }
+@media (min-width: 1024px) { .cta { padding-block: 160px; } .section--canvas + .cta { padding-block: 160px; } }
+
+/* Header: the logo keeps its width. Somali labels are longer, so its menu is
+   tighter, and small laptops get the menu button instead. */
+.header__logo { flex: none; }
+@media (min-width: 1024px) {
+  html[lang="so"] .header__in { gap: 20px; }
+  html[lang="so"] .header__nav ul { gap: 14px; }
+  html[lang="so"] .header__nav a { font-size: 14px; }
+  html[lang="so"] .header__end { gap: 4px; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  html[lang="so"] .header__nav { display: none; }
+  html[lang="so"] .header__menu { display: grid; }
+  html[lang="so"] .sheet:not([hidden]) { display: block !important; }
+}
+
+/* Text hover, the same on every page: a heading fills with colour from left to right,
+   body text goes from grey to ink, a list point turns purple. Mouse only. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  main :is(h1, h2, h3, h4):not(.hero__title, .sr-only) {
+    width: fit-content;
+    padding-block-end: 0.08em;
+    padding-inline-end: 0.05em;
+    background: linear-gradient(90deg, var(--sweep, var(--hs-purple-600)) 50%, currentColor 50%) 100% 0 / 200% 100% no-repeat;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: background-position 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  main :is(h1, h2, h3, h4):not(.hero__title, .sr-only):hover,
+  main :is(a, .plan, .card, .way, .type, .stand__items li):hover :is(h2, h3, h4) { background-position: 0 0; }
+  main [class*="_menu"] :is(h3, h4) { --sweep: var(--hs-teal); }
+  .biz__card:hover .h3 { color: var(--ink); }
+  main :is(.section__lead, .page-hero__lead, .cta__text p, .sc-card__desc, .stand__body, .stand__items p, .row__text p, .card p, .plan__blurb, .type__body, .way__body, .story__chapter p, .split__body p, .name__text, .name__part dd, .biz__copy p),
+  main :is(.checks, .included__list, .showpiece__points) li { transition: color 300ms; }
+  main :is(.section__lead, .page-hero__lead, .cta__text p, .sc-card__desc, .stand__body, .stand__items p, .row__text p, .card p, .plan__blurb, .type__body, .way__body, .story__chapter p, .split__body p, .name__text, .name__part dd, .biz__copy p):hover { color: var(--ink); }
+  main :is(.checks, .included__list, .showpiece__points) li:hover { color: var(--hs-purple-600); }
+}
+@media (prefers-reduced-motion: reduce) {
+  main :is(h1, h2, h3, h4) { transition: none !important; }
+}
+
+/* Inner page titles rise from behind a clean edge, like the H2s in Motion.tsx. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-hero__title { animation: title-rise 1s cubic-bezier(0.16, 1, 0.3, 1); }
+}
+@keyframes title-rise {
+  from { transform: translateY(100%); clip-path: inset(-10% -5% 100% -5%); }
+  to { transform: none; clip-path: inset(-10% -5% 0% -5%); }
+}

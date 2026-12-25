@@ -3,9 +3,8 @@ import { RestaurantMenu } from "./RestaurantMenu";
 import type { Locale } from "@/content/copy";
 import { CONTACT_EMAIL, copy, WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/content/copy";
 import { pageHref, pages } from "@/content/pages";
-import { FollowSale } from "./FollowSale";
 import { StoryIndex } from "./StoryIndex";
-import { Arrow, Check, Cta, Guests, Faq, FeatureRows, More, MoreFeatures, PageHero, Pricing, Shell, Steps } from "./Sections";
+import { Arrow, Check, Cta, Guests, Faq, FeatureRows, More, MoreFeatures, PageHero, Pricing, Shell, Steps, TillBanner } from "./Sections";
 
 export function HowPage({ locale }: { locale: Locale }) {
   const t = copy[locale];
@@ -13,9 +12,7 @@ export function HowPage({ locale }: { locale: Locale }) {
   return (
     <Shell t={t} locale={locale} current="how">
       <PageHero title={p.how.title} lead={p.how.lead} />
-      <FollowSale t={t.story} locale={locale} />
       <Steps t={t} />
-      <Faq t={t} items={t.faq.items.slice(0, 3)} more={<More href={pageHref(locale, "faq")} label={p.more.faq} />} />
       <Cta t={t} />
     </Shell>
   );
@@ -28,12 +25,13 @@ export function FeaturesPage({ locale }: { locale: Locale }) {
     <Shell t={t} locale={locale} current="features">
       <PageHero title={p.features.title} lead={p.features.lead} />
       <nav className="container feature-index" aria-label={p.features.metaTitle}>
-        <a href="#demo-order">{t.hero.till}</a>
+        <a href="#sell">{t.hero.till}</a>
         <a href="#restaurant-menu">{locale === "so" ? "Liiska cuntada" : "Restaurant menus"}</a>
         <a href="#guests">{t.guests.title}</a>
         <a href="#credit">{locale === "so" ? "Deynta" : "Customer credit"}</a>
         <a href="#insights">{locale === "so" ? "Warbixinnada" : "Sales reports"}</a>
       </nav>
+      <TillBanner t={t} />
       <Showcase locale={locale} />
       <RestaurantMenu locale={locale} />
       <Guests t={t} />
@@ -84,7 +82,6 @@ export function PricingPage({ locale }: { locale: Locale }) {
     <Shell t={t} locale={locale} current="pricing">
       <PageHero title={p.pricing.title} lead={p.pricing.lead} />
       <Pricing t={t} head={false} compare />
-      <Steps t={t} />
       <Cta t={t} />
     </Shell>
   );
@@ -138,36 +135,6 @@ export function AboutPage({ locale }: { locale: Locale }) {
               <figcaption>{a.story.quoteBy}</figcaption>
             </figure>
           </div>
-        </div>
-      </section>
-
-      {/* What was seen at the counter, and the part of Hiilsan that answers it. */}
-      <section className="section section--canvas" aria-labelledby="fixes-title">
-        <div className="container">
-          <div className="section__head" data-reveal>
-            <h2 id="fixes-title" className="h2">
-              {a.fixes.title}
-            </h2>
-            <p className="section__lead">{a.fixes.lead}</p>
-          </div>
-          <div className="fixes__head" aria-hidden="true">
-            <span>{a.fixes.saw}</span>
-            <span>{a.fixes.does}</span>
-          </div>
-          <ul className="fixes" data-stagger>
-            {a.fixes.items.map((f) => (
-              <li key={f.problem} className="fix">
-                <div className="fix__saw">
-                  <span className="fix__label">{a.fixes.saw}</span>
-                  <p>{f.problem}</p>
-                </div>
-                <div className="fix__does">
-                  <span className="fix__label">{a.fixes.does}</span>
-                  <p>{f.answer}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -228,12 +195,6 @@ export function AboutPage({ locale }: { locale: Locale }) {
             {a.founder.body.map((x) => (
               <p key={x}>{x}</p>
             ))}
-            <p className="founder__ask">{a.founder.ask}</p>
-            <div>
-              <a className="btn btn--primary" href={t.links.demo}>
-                {t.pricing.cta}
-              </a>
-            </div>
           </div>
         </div>
       </section>

@@ -80,7 +80,7 @@ function Head({ id, title, lead, as = "h2" }: { id: string; title: string; lead?
 
 export function Problems({ t }: { t: Copy }) {
   return (
-    <section className="section section--canvas" aria-labelledby="problems-title">
+    <section className="section" aria-labelledby="problems-title">
       <div className="container">
         <Head id="problems-title" title={t.problems.title} />
         <ul className="pairs" data-stagger>
@@ -103,54 +103,89 @@ export function Problems({ t }: { t: Copy }) {
 }
 
 // Till on a countertop terminal, mirrored (scripts/mockups/pos-composite.mjs with "236,33,1669,985" flip). New picture, new hash.
-const POS_MOCKUP = "/screens/pos-mockup-9e92e241";
-const rowShot: Record<string, ScreenName> = { sell: "pos", credit: "credit", crm: "crm", insights: "dashboard", tables: "tables" };
+const POS_MOCKUP = "/screens/pos-mockup-43ab954e";
+const rowShot: Record<string, ScreenName> = { credit: "credit", crm: "crm", insights: "dashboard" };
 
-export function FeatureRows({ t, only, title, more }: { t: Copy; only?: string[]; title?: string; more?: React.ReactNode }) {
-  const rows = t.features.rows.map((r, i) => ({ r, i })).filter(({ r }) => !only || only.includes(r.key));
+/** The till, edge to edge. The picture opens to the full width as it scrolls in (Motion.tsx). */
+export function TillBanner({ t, points = true }: { t: Copy; points?: boolean }) {
+  const i = t.features.rows.findIndex((r) => r.key === "sell");
+  const r = t.features.rows[i];
+  const set = (ext: string) => [960, 1600, 2400].map((x) => `${POS_MOCKUP}-${x}.${ext} ${x}w`).join(", ");
   return (
-    <section id="features" className="section" aria-labelledby="features-title">
+    <section id="sell" className="section showpiece" aria-labelledby="sell-title">
+      <div className="container">
+        <Head id="sell-title" title={r.title} lead={r.body} />
+      </div>
+      <div className="showpiece__pic" data-open>
+        <picture>
+          <source type="image/avif" srcSet={set("avif")} sizes="100vw" />
+          <img src={`${POS_MOCKUP}-1600.webp`} srcSet={set("webp")} sizes="100vw" width={3000} height={2000} alt={t.features.alt[i]} loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      {points && (
+        <div className="container">
+          <ul className="showpiece__points">
+            {r.points.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  );
+}
+
+/** Every way to pay, by name, on the one dark band of the page. */
+export function Payments({ t }: { t: Copy }) {
+  return (
+    <section className="pays" aria-labelledby="pays-title">
+      <div className="container">
+        <h2 id="pays-title" className="pays__title">
+          {t.payments.title}
+        </h2>
+        <ul className="pays__names">
+          {t.hero.methods.map((m) => (
+            <li key={m}>{m}</li>
+          ))}
+          <li className="pays__more">{t.hero.more}</li>
+        </ul>
+        <p className="pays__lead">{t.payments.lead}</p>
+      </div>
+    </section>
+  );
+}
+
+/** `wide`: one feature at full container width, text above the picture, without the points (homepage). */
+export function FeatureRows({ t, only, title, more, wide = false }: { t: Copy; only?: string[]; title?: string; more?: React.ReactNode; wide?: boolean }) {
+  // The till has its own full-width section (TillBanner).
+  const rows = t.features.rows.map((r, i) => ({ r, i })).filter(({ r }) => (only ? only.includes(r.key) : r.key !== "sell"));
+  return (
+    <section id="features" className={wide ? "section rows--wide" : "section"} aria-label={title === "" ? rows[0].r.title : undefined} aria-labelledby={title === "" ? undefined : "features-title"}>
       <div className="container">
         {title !== "" && <Head id="features-title" title={title ?? t.features.title} />}
         <div className="rows">
           {rows.map(({ r, i }, n) => (
             <article key={r.key} className={n % 2 ? "row row--flip" : "row"} id={r.key}>
               <div className="row__text" data-reveal>
-                <h3 className="h3 h3--lg">{r.title}</h3>
+                {wide ? <h2 className="h2">{r.title}</h2> : <h3 className="h3 h3--lg">{r.title}</h3>}
                 <p>{r.body}</p>
-                <ul className="checks">
-                  {r.points.map((p) => (
-                    <li key={p}>
-                      <Check />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
+                {!wide && (
+                  <ul className="checks">
+                    {r.points.map((p) => (
+                      <li key={p}>
+                        <Check />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
-              {r.key === "sell" ? (
-              <div className="row__visual row__visual--photo" data-reveal>
-                <picture>
-                  <source type="image/avif" srcSet={`${POS_MOCKUP}-960.avif 960w, ${POS_MOCKUP}-1600.avif 1600w, ${POS_MOCKUP}-2400.avif 2400w`} sizes="(min-width: 1024px) 680px, calc(100vw - 32px)" />
-                  <img
-                    src={`${POS_MOCKUP}-1600.webp`}
-                    srcSet={`${POS_MOCKUP}-960.webp 960w, ${POS_MOCKUP}-1600.webp 1600w, ${POS_MOCKUP}-2400.webp 2400w`}
-                    sizes="(min-width: 1024px) 680px, calc(100vw - 32px)"
-                    width={3000}
-                    height={2000}
-                    alt={t.features.alt[i]}
-                    loading="lazy"
-                  />
-                </picture>
-              </div>
-              ) : (
               <div className={`row__visual row__visual--${r.key}`} data-reveal>
                 <div className="frame">
-                  <Shot name={rowShot[r.key]} alt={t.features.alt[i]} sizes="(min-width: 1024px) 680px, calc(100vw - 32px)" />
+                  <Shot name={rowShot[r.key]} alt={t.features.alt[i]} sizes={wide ? "(min-width: 1248px) 1200px, calc(100vw - 32px)" : "(min-width: 1024px) 680px, calc(100vw - 32px)"} />
                 </div>
-                {r.key === "credit" && <Shot name="statement" alt={t.features.statementAlt} sizes="(min-width: 1024px) 220px, 34vw" className="shot-card row__receipt" />}
-                {r.key === "tables" && <Shot name="receipt" alt={t.features.receiptAlt} sizes="(min-width: 1024px) 220px, 34vw" className="shot-card row__receipt" />}
+                {r.key === "credit" && <Shot name="statement" alt={t.features.statementAlt} sizes="(min-width: 1024px) 344px, 34vw" className="shot-card row__receipt" />}
               </div>
-              )}
             </article>
           ))}
         </div>
@@ -165,7 +200,7 @@ export function MoreFeatures({ t, title }: { t: Copy; title?: string }) {
     <section className="section section--canvas" aria-labelledby="more-title">
       <div className="container">
         <Head id="more-title" title={title ?? t.more.title} />
-        <ul className="cards" data-stagger>
+        <ul className="cards cards--four" data-stagger>
           {t.more.items.map((m) => (
             <li key={m.title} className="card">
               <h3 className="h4">{m.title}</h3>
@@ -209,6 +244,7 @@ const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w
 // Plans and prices come from the app (src/content/plans.json). Both cycles are in
 // the page; two radio buttons show one or the other with CSS, so it works without
 // JavaScript, and the platform's chosen cycle is the one checked when the page is built.
+// `compare` is the full version for the Pricing page; without it the cards show only the limits.
 export function Pricing({ t, head = true, more, compare = false }: { t: Copy; head?: boolean; more?: React.ReactNode; compare?: boolean }) {
   const p = t.pricing;
   const id = useId().replace(/:/g, "");
@@ -263,7 +299,7 @@ export function Pricing({ t, head = true, more, compare = false }: { t: Copy; he
                     ))}
                   </div>
                   <ul className="checks plan__points">
-                    {[fill(p.seats, { n: plan.seats }), ...(extra?.points ?? [])].map((pt) => (
+                    {[fill(p.seats, { n: plan.seats }), ...(extra?.points ?? []).slice(0, compare ? undefined : 1)].map((pt) => (
                       <li key={pt}>
                         <Check />
                         {pt}
@@ -278,7 +314,6 @@ export function Pricing({ t, head = true, more, compare = false }: { t: Copy; he
         {compare && (
           <div className="compare" data-reveal>
             <h3 className="h3">{p.compare.title}</h3>
-            <p className="compare__lead">{p.compare.lead}</p>
             <div className="compare__scroll">
               <table className="compare__table">
                 <thead>
@@ -324,27 +359,19 @@ export function Pricing({ t, head = true, more, compare = false }: { t: Copy; he
             </div>
           </div>
         )}
-        <div className="demo-band" data-reveal>
-          <div>
-            <h3 className="h4">{p.demo.name}</h3>
-            <p>{p.demo.text}</p>
+        {compare && (
+          <div className="included" data-reveal>
+            <h3 className="h4">{p.includedTitle}</h3>
+            <ul className="included__list">
+              {p.included.map((x) => (
+                <li key={x}>
+                  <Check />
+                  {x}
+                </li>
+              ))}
+            </ul>
           </div>
-          <a className="btn btn--secondary" href={t.links.demo}>
-            {p.demo.cta}
-          </a>
-        </div>
-        <div className="included" data-reveal>
-          <h3 className="h4">{p.includedTitle}</h3>
-          <ul className="included__list">
-            {p.included.map((x) => (
-              <li key={x}>
-                <Check />
-                {x}
-              </li>
-            ))}
-          </ul>
-          {saving > 0 && <p className="included__note">{fill(p.yearlyNote, { n: saving })}</p>}
-        </div>
+        )}
         {more}
       </div>
     </section>
@@ -359,7 +386,8 @@ export function Steps({ t }: { t: Copy }) {
           {t.steps.items.map((s, i) => (
             <li key={s.title} className="steps__item">
               <span className="steps__num">
-                {t.steps.label} {i + 1}
+                <span className="sr-only">{t.steps.label} </span>
+                {i + 1}
               </span>
               <h3 className="h4">{s.title}</h3>
               <p>{s.body}</p>

@@ -10,8 +10,9 @@ fs.mkdirSync(OUT, { recursive: true });
 
 // name: [source, crop in source pixels or null, output widths, optional white boxes to hide text]
 const jobs = {
-  // Owner dashboard (user capture), without the window title bar and the sidebar (business and owner name).
-  hero: ['c-owner-dashboard.png', { left: 335, top: 40, width: 1545, height: 977 }, [960, 1545]],
+  // Owner dashboard of the sample cafe, without the sidebar: $246.50 from 42 orders, so the figures
+  // are believable next to the story. A new picture needs new widths: /screens is cached for 30 days.
+  hero: ['c-owner-hero.png', { left: 512, top: 20, width: 2368, height: 1497 }, [1000, 1600]],
   'waiter-cart': ['c-waiter-phone-cart.png', null, [390, 780]],
   'waiter-sent': ['c-waiter-phone-sent.png', null, [390, 780]],
   'cashier-evc': ['c-cashier-evc.png', null, [460, 920]],
@@ -30,11 +31,9 @@ const jobs = {
   'u-receipt': ['c-u-receipt.jpg', { left: 139, top: 425, width: 645, height: 1336 }, [323, 645], [{ left: 20, top: 120, width: 605, height: 42 }, { left: 20, top: 738, width: 605, height: 44 }]],
   'u-branch': ['c-u-branch.png', { left: 14, top: 16, width: 760, height: 248 }, [760, 1520]],
   'u-recent': ['c-u-recent.png', { left: 8, top: 8, width: 954, height: 218 }, [477, 954]],
-  pos: ['c-pos-photos.webp', { left: 0, top: 78, width: 1898, height: 828 }, [960, 1600]],
+  till: ['c-pos-fixed.png', { left: 0, top: 78, width: 1898, height: 828 }, [960, 1600]],
   // Table picker from the till, cropped to the dialog without its Cancel button.
   tables: ['c-table-picker.png', { left: 534, top: 82, width: 838, height: 664 }, [560, 838]],
-  // Phone receipt, cropped to start below the 'Served by' line so no staff name shows.
-  receipt: ['c-phone-receipt.jpg', { left: 76, top: 286, width: 346, height: 714 }, [346]],
   // Phone payment sheet, cropped to the sheet (the blurred page behind it shows a staff name).
   'phone-pay': ['c-phone-pay.jpg', { left: 0, top: 462, width: 498, height: 618 }, [498]],
   // Owner dashboard, without the sidebar (business and owner name). The demo's month-on-month

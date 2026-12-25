@@ -249,7 +249,7 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
         <aside className={styles.visual}>
           <h2 className="h2">{demo ? t.demoHeading : t.heading}</h2>
           <p>{demo ? t.demoCaption : t.caption}</p>
-          <Shot name={demo ? "pos" : "hero"} alt="" sizes="(min-width: 900px) 46vw, 1px" className={demo ? styles.shotPos : styles.shotHero} />
+          <Shot name={demo ? "till" : "hero"} alt="" sizes="(min-width: 900px) 46vw, 1px" className={demo ? styles.shotPos : styles.shotHero} />
         </aside>
       </main>
     </div>

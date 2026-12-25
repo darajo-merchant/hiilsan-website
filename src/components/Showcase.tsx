@@ -227,7 +227,7 @@ function Pay({ m }: { m: M }) {
           <small>
             {m.business}, {m.table}
           </small>
-          <b className="sc-num">$2.80</b>
+          <b className="sc-num">$2.63</b>
         </div>
         <small className="sc-sheet__label">{m.payWith}</small>
         <ul className="sc-methods">
@@ -281,7 +281,7 @@ function Pay({ m }: { m: M }) {
 /* ---------- The invoice page, as the app prints it ---------- */
 function InvoiceDoc({ m, quote, sign }: { m: M; quote?: boolean; sign?: boolean }) {
   const title = quote ? <Swap from={m.quotation} to={m.invoice} d={1.35} /> : m.invoice;
-  const num = quote ? <Swap from="QT-0042" to="INV-0108" d={1.35} /> : "INV-0108";
+  const num = quote ? <Swap from="QT-0042" to="INV-0112" d={1.35} /> : "INV-0112";
   const pill = quote ? (
     <Swap from={<span className="sc-pill sc-pill--sent">{m.sent}</span>} to={<span className="sc-pill">{m.unpaid}</span>} d={1.45} />
   ) : (
@@ -692,7 +692,7 @@ function QrOrder({ m, q }: { m: M; q: ShowcaseCopy["qr"] }) {
           </div>
           <div className="sc-lo sc-lo--old">
             <div className="sc-kt__head">
-              <b>0778, {m.table2}</b>
+              <b>0780, {m.table2}</b>
               <span className="sc-lo__ok">{q.inKitchen}</span>
             </div>
             <div className="sc-kt__who">{m.walkIn}</div>
@@ -744,7 +744,7 @@ function QrOrder({ m, q }: { m: M; q: ShowcaseCopy["qr"] }) {
           </div>
           <div className="sc-kt sc-kt--old">
             <div className="sc-kt__head">
-              <b>0778, {m.table2}</b>
+              <b>0780, {m.table2}</b>
               <span className="sc-kt__prep">{m.preparing}</span>
             </div>
             <ul>
@@ -1099,7 +1099,10 @@ const Lock = () => (
   </svg>
 );
 
-export function Showcase({ locale, link }: { locale: Locale; link?: string }) {
+type Teaser = { card: keyof ShowcaseCopy["cards"]; id: string; title: string; lead: string; href: string };
+
+/** Every card on the Features page, or one card with its own heading on the homepage. */
+export function Showcase({ locale, teaser }: { locale: Locale; teaser?: Teaser }) {
   const s = showcase[locale];
   const cards: [keyof ShowcaseCopy["cards"], ReactNode][] = [
     ["order", <Order key="o" m={s.m} />],
@@ -1112,16 +1115,16 @@ export function Showcase({ locale, link }: { locale: Locale; link?: string }) {
     ["ai", <Assistant key="a" a={{ ...s.ai, totalLabel: s.m.total }} />],
   ];
   return (
-    <section className="section sc" aria-labelledby="sc-title">
+    <section id={teaser?.id} className="section sc" aria-labelledby="sc-title">
       <div className="container">
         <div className="section__head" data-reveal>
           <h2 id="sc-title" className="h2">
-            {link ? s.title : s.fullTitle}
+            {teaser ? teaser.title : s.fullTitle}
           </h2>
-          {link && <p className="section__lead">{s.lead}</p>}
+          {teaser && <p className="section__lead">{teaser.lead}</p>}
         </div>
         <div className="sc-grid">
-          {cards.filter(([key]) => !link || ["order", "pay", "receipt", "qr"].includes(key)).map(([key, stage]) => {
+          {cards.filter(([key]) => !teaser || key === teaser.card).map(([key, stage]) => {
             const c = s.cards[key];
             const wide = false;
             const full = key === "order" || key === "qr" || key === "hire" || key === "ai";
@@ -1151,8 +1154,8 @@ export function Showcase({ locale, link }: { locale: Locale; link?: string }) {
               </>
             );
             const cls = full ? "sc-card sc-card--full" : "sc-card";
-            return link ? (
-              <a key={key} className={cls} href={link + "#demo-" + key}>
+            return teaser ? (
+              <a key={key} className={cls} href={teaser.href + "#demo-" + key}>
                 {inner}
               </a>
             ) : (

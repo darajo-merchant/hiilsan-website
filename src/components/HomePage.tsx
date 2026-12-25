@@ -1,13 +1,13 @@
 import type { Locale } from "@/content/copy";
 import { copy } from "@/content/copy";
 import { pageHref, pages } from "@/content/pages";
-import { FollowSale } from "./FollowSale";
 import { CustomerLogos } from "./CustomerLogos";
-import { Showcase } from "./Showcase";
 import { HeroScene } from "./HeroScene";
-import { Arrow, Businesses, Cta, Faq, FeatureRows, More, Pricing, Problems, Shell, Steps } from "./Sections";
+import { Journey } from "./Journey";
+import { Arrow, Businesses, Cta, Faq, More, Pricing, Shell } from "./Sections";
 
-// The homepage: a short version of every inner page, each with a link to the full one.
+// The homepage: the hero, one order followed through the business (Journey), then
+// business types, prices, questions and the demo.
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = copy[locale];
@@ -37,18 +37,9 @@ export function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       <CustomerLogos locale={locale} />
-      <FollowSale t={t.story} locale={locale} />
-      <Showcase locale={locale} link={pageHref(locale, "features")} />
-      <nav className="container feature-index" aria-label={t.nav.features}>
-        <a id="sell" href={pageHref(locale, "features") + "#sell"}>{t.hero.till}</a>
-        <a id="guests" href={pageHref(locale, "features") + "#guests"}>{t.guests.title}</a>
-        <a href={pageHref(locale, "features") + "#restaurant-menu"}>{locale === "so" ? "Liiska cuntada" : "Restaurant menus"}</a>
-      </nav>
-      <Problems t={t} />
-      <FeatureRows t={t} only={["credit", "tables"]} more={<More href={pageHref(locale, "features")} label={p.more.features} />} />
+      <Journey t={t} locale={locale} />
       <Businesses t={t} href={pageHref(locale, "businesses")} label={p.more.businesses} />
       <Pricing t={t} more={<More href={pageHref(locale, "pricing")} label={p.more.pricing} />} />
-      <Steps t={t} />
       <Faq t={t} items={t.faq.items.slice(0, 3)} more={<More href={pageHref(locale, "faq")} label={p.more.faq} />} />
       <Cta t={t} />
     </Shell>

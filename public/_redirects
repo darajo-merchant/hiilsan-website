@@ -1,0 +1,5 @@
+# Sign-in lives in the app. The website keeps no login page of its own.
+/login https://www.hiilsans.com/login 302
+/login/ https://www.hiilsans.com/login 302
+/so/login https://www.hiilsans.com/login 302
+/so/login/ https://www.hiilsans.com/login 302

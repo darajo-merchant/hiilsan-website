@@ -9,7 +9,6 @@ export function FollowSale({ t, locale }: { t: Copy["story"]; locale: Locale }) 
           <h2 id="sale-title" className="h2">
             {t.title}
           </h2>
-          <p className="sale__note">{t.note}</p>
         </div>
 
         <div className="sale__grid">

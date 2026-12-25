@@ -2,11 +2,11 @@
 export type Screen = { w: number; h: number; widths: number[] };
 export const screens = {
   "hero": {
-    "w": 1545,
-    "h": 977,
+    "w": 2368,
+    "h": 1497,
     "widths": [
-      960,
-      1545
+      1000,
+      1600
     ]
   },
   "waiter-cart": {
@@ -110,7 +110,7 @@ export const screens = {
       954
     ]
   },
-  "pos": {
+  "till": {
     "w": 1898,
     "h": 828,
     "widths": [
@@ -124,13 +124,6 @@ export const screens = {
     "widths": [
       560,
       838
-    ]
-  },
-  "receipt": {
-    "w": 346,
-    "h": 714,
-    "widths": [
-      346
     ]
   },
   "phone-pay": {

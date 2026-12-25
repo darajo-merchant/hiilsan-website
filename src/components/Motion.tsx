@@ -24,13 +24,14 @@ export function Motion() {
       gsap.ticker.lagSmoothing(0);
 
       // Below the fold: each block rises once as it enters.
-      // One entrance for the whole site: fade and a 20px rise, 0.7 s, power3.out.
+      // One entrance for the whole site: fade, a 20px rise and a small step forward, 0.7 s, power3.out.
       gsap.utils.toArray<HTMLElement>("[data-reveal], .sc-card").forEach((el) => {
         // Already on screen when the page opens: leave it as it is, so nothing flashes.
         if (el.getBoundingClientRect().top < window.innerHeight) return;
         gsap.from(el, {
           opacity: 0,
           y: 20,
+          scale: 0.97,
           duration: 0.7,
           ease: "power3.out",
           scrollTrigger: { trigger: el, start: "top 88%", once: true },
@@ -41,11 +42,33 @@ export function Motion() {
         gsap.from(group.children, {
           opacity: 0,
           y: 20,
+          scale: 0.97,
           duration: 0.7,
           ease: "power3.out",
           stagger: 0.08,
           scrollTrigger: { trigger: group, start: "top 85%", once: true },
         });
+      });
+
+      // Large headings rise from behind a clean edge. The clip is taken off afterwards.
+      gsap.utils.toArray<HTMLElement>("main h2:not(.sr-only, .h3, .h4)").forEach((el) => {
+        const block = el.parentElement!;
+        if (el.closest("#story") || block.getBoundingClientRect().top < window.innerHeight) return;
+        gsap.fromTo(
+          el,
+          { yPercent: 100, clipPath: "inset(-10% -5% 100% -5%)" },
+          { yPercent: 0, clipPath: "inset(-10% -5% 0% -5%)", duration: 1, ease: "expo.out", clearProps: "transform,clipPath", scrollTrigger: { trigger: block, start: "top 86%", once: true } },
+        );
+      });
+
+      // The till picture opens from a framed picture to the full width of the
+      // window while it scrolls in. It is tied to the scroll and never replays.
+      gsap.utils.toArray<HTMLElement>("[data-open]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { clipPath: "inset(0% 8% round 28px)" },
+          { clipPath: "inset(0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: el, start: "top 90%", end: "top 25%", scrub: 0.3 } },
+        );
       });
 
       // Feature screenshots: the main screen rises with its panel, then the

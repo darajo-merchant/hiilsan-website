@@ -212,7 +212,7 @@ const en: AssistantCopy = {
     payments: {
       q: "Which payments can I take?",
       a: [
-        "Cash, EVC Plus, eDahab, ZAAD, SAHAL, JEEB, MyCash, Premier Wallet, bank transfer and card, as well as methods you add yourself.",
+        "Cash, EVC Plus, eDahab, ZAAD, SAHAL, WAAFI, JEEB, MyCash, Premier Wallet, bank transfer and card, as well as methods you add yourself.",
         "You can also take part-payments, split a payment, or put it on Deyn for customers you trust. Every payment lands in your branch total.",
       ],
       actions: ["features"],
@@ -549,7 +549,7 @@ const so: AssistantCopy = {
     payments: {
       q: "Lacag-bixinnadee ayaan qaadan karaa?",
       a: [
-        "Caddaan, EVC Plus, eDahab, ZAAD, SAHAL, JEEB, MyCash, Premier Wallet, xawilaad bangi iyo kaar, iyo habab aad adigu ku darto.",
+        "Caddaan, EVC Plus, eDahab, ZAAD, SAHAL, WAAFI, JEEB, MyCash, Premier Wallet, xawilaad bangi iyo kaar, iyo habab aad adigu ku darto.",
         "Waxaad sidoo kale qaadan kartaa qayb lacag ah, kala qaybin kartaa lacagta, ama deyn ku qori kartaa macaamiisha aad aaminto. Lacag kasta waxay gashaa wadarta laantaada.",
       ],
       actions: ["features"],

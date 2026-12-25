@@ -58,13 +58,12 @@ const en = {
     primary: "Book a demo",
     secondary: "Follow a sale",
     note: "Records cash, EVC Plus, eDahab, ZAAD, SAHAL and more. Available in English and Somali.",
-    shotAlt: "The Hiilsan owner dashboard: branch performance today, sales, orders paid, average bill, food cost and profit, busy times and sales by hour.",
+    shotAlt: "The Hiilsan owner dashboard: branch performance today, sales, orders paid, average bill and profit, sales by hour and the tables in use.",
     phoneAlt: "The waiter app on a phone, showing order 0042 for Table 4 sent to the counter.",
   },
   story: {
     eyebrow: "Follow one sale",
     title: "From Table 5 to the day’s takings",
-    note: "Follow a $2.63 lunch order through the Hiilsan demo café, from the waiter’s phone to the owner’s dashboard.",
     order: "Order #0778",
     status: ["New order", "Sent to kitchen", "Paid by EVC Plus", "In the branch total"],
     steps: [
@@ -102,7 +101,7 @@ body: "The cashier opens the bill for Table 5. Once the guests pay $2.63 by EVC 
       items: [
         { title: "Order from the menu", body: "Photos, prices and options in Somali or English. The order reaches the counter the moment they send it." },
         { title: "Play while they wait", body: "A five-question quiz or a spin of the lucky wheel while the food is made. Winners get a code for a prize from your menu, used once at the till. You set the prize, the odds and how many a day." },
-        { title: "Pay at the table", body: "No more waving for the bill. The guest pays with EVC Plus, ZAAD, SAHAL, WAAFI or eDahab from their own phone." },
+        { title: "Pay at the table", body: "No more waving for the bill. The guest pays from their own phone." },
         { title: "Call, ask and rate", body: "Call the waiter with one tap, ask the menu helper what is in a dish, and rate the visit. A low rating reaches you while the guest is still there." },
       ],
     },
@@ -116,7 +115,7 @@ body: "The cashier opens the bill for Table 5. Once the guests pay $2.63 by EVC 
     },
     points: {
       title: "Points that bring them back",
-      body: "Turn on the loyalty card and every paid visit earns points. The card stays on the customer's phone, so they always know how close the next reward is.",
+      body: "Turn on the loyalty card, and customers always know how close the next reward is.",
       items: [
         { title: "Points on every visit", body: "A customer with their phone number on the sale earns points for what they spend. You set how many." },
         { title: "A card on their phone", body: "The card opens from their order page and stays on their phone, with their points, their level and the next reward." },
@@ -125,6 +124,10 @@ body: "The cashier opens the bill for Table 5. Once the guests pay $2.63 by EVC 
       ],
     },
   },
+  payments: {
+    title: "However your customers pay",
+    lead: "Record it on the sale, split it between two methods, or put it on Deyn for customers you trust.",
+  },
   problems: {
     eyebrow: "Why businesses switch",
     title: "The notebook costs more than you think",
@@ -132,10 +135,6 @@ body: "The cashier opens the bill for Table 5. Once the guests pay $2.63 by EVC 
       {
         before: "Sales live in a notebook and in someone's memory.",
         after: "Every sale is recorded at the till, with who sold it and how it was paid.",
-      },
-      {
-        before: "It is hard to know who owes you, and how much.",
-        after: "Deyn is tracked per customer, with limits, reminders and a statement you can send.",
       },
       {
         before: "At closing, the cash rarely matches and the difference is hard to trace.",
@@ -154,7 +153,7 @@ body: "The cashier opens the bill for Table 5. Once the guests pay $2.63 by EVC 
         title: "Serve customers faster",
         body: "Made for the lunch rush. Scan a barcode or tap an item, add a note, take the payment and serve the next person.",
         points: [
-          "Cash, EVC Plus, eDahab, ZAAD, SAHAL, JEEB and more",
+          "Cash, EVC Plus, eDahab, ZAAD, SAHAL, WAAFI and more",
           "Barcode scanning, part-payments and split payments",
           "Tables, waiters and a kitchen screen for restaurants",
           "Keeps selling offline and syncs when you are back online",
@@ -163,9 +162,9 @@ body: "The cashier opens the bill for Table 5. Once the guests pay $2.63 by EVC 
       {
         key: "credit",
         title: "Deyn without the notebook",
-        body: "Every customer's Deyn has a limit, a due date and the full history of what they took and paid back, so you know who to trust before you lend again.",
+        body: "Every customer's Deyn has a limit, a due date and the full history of what they took and paid back.",
         points: [
-          "A credit limit and a due date for each customer",
+          "Unpaid invoice balances kept on Deyn",
           "A trust score before you lend again",
           "Statements you can print or send",
         ],
@@ -173,7 +172,7 @@ body: "The cashier opens the bill for Table 5. Once the guests pay $2.63 by EVC 
       {
         key: "crm",
         title: "Know your regulars",
-        body: "See who is active, what they spend each month and which regulars have stopped coming. Then send them a message from the same screen.",
+        body: "See who comes back, and send them a message from the same screen.",
         points: [
           "Active customers and spending by month",
           "A list of regulars who have gone quiet",
@@ -183,33 +182,21 @@ body: "The cashier opens the bill for Table 5. Once the guests pay $2.63 by EVC 
       {
         key: "insights",
         title: "See how the month is going",
-        body: "Your sales over 30 days or 12 months, how many customers come back and how they order, with a short note in plain words on what the numbers mean.",
+        body: "A short note in plain words tells you what the numbers mean.",
         points: [
           "Sales trend by day and by month",
           "Come-back rate and customer groups",
           "Dine-in, delivery and takeaway compared",
         ],
       },
-      {
-        key: "tables",
-        title: "From the table to the receipt",
-        body: "Choose the table and the number of guests before the order goes out. When the table is ready to pay, print an itemised bill with VAT on an 80 mm or 58 mm receipt printer.",
-        points: [
-          "Tables and rooms, with seats and availability",
-          "Itemised bills with VAT and a QR code for a digital copy",
-          "Prints on 80 mm and 58 mm receipt printers",
-        ],
-      },
     ],
     alt: [
-      "The Hiilsan till, with the menu and product photos on the left and a four-item order, total $8.93, with EVC Plus selected on the right.",
+      "The Hiilsan till on a counter terminal, with the menu on the left and a five-item order, total $6.75, on the right.",
       "A customer's Deyn page: nothing owed, a $715.00 limit, $3,549.88 borrowed and paid back, a trust score of 89, and the repayment history.",
       "The CRM: 148 customers, 23 active in the last 30 days, 129 regulars who have gone quiet, spending over 30 days and a come-back rate of 26%.",
       "The owner dashboard: a 30-day sales trend, a come-back rate of 26%, 148 customers grouped by how they buy, and 95% of sales from dine-in.",
-      "The table picker, showing eight tables with their seats, all available, for an order of two guests.",
     ],
     statementAlt: "A printed account statement marked fully paid, with every purchase on credit and every payment, and the balance after each one.",
-    receiptAlt: "A bill with five items, VAT 5%, a total of $12.34 paid by EVC Plus, and a QR code for a digital copy.",
     payAlt: "Choosing the payment method on a phone: cash, EVC Plus, eDahab, JEEB, MyCash, ZAAD, SAHAL, bank transfer, card and Premier Wallet.",
   },
   more: {
@@ -217,10 +204,8 @@ body: "The cashier opens the bill for Table 5. Once the guests pay $2.63 by EVC 
     items: [
       { title: "A cashier’s shift", body: "At the start of a shift, the cashier checks the drawer against the last shift’s count. At the till, they can save a draft, print a bill or put a sale on Deyn." },
       { title: "Several branches", body: "Run more than one location and switch between them from one account." },
-      { title: "Customer follow-ups", body: "See who comes back, which regulars you could win back and whose birthday is coming up. Keep track of your follow-ups in the CRM." },
-      { title: "Invoices and quotations", body: "Turn a quotation into an invoice, take returns and keep the balance on Deyn." },
       { title: "Stock and expiry", body: "Stock goes down with every sale. Low items and close expiry dates show up early." },
-      { title: "Online orders", body: "Customers order from a QR code at the table or from your own shop page." },
+      { title: "Your own shop page", body: "Customers can order online from a page with your products." },
     ],
   },
   businesses: {
@@ -245,20 +230,18 @@ body: "The cashier opens the bill for Table 5. Once the guests pay $2.63 by EVC 
     popular: "Most popular",
     cta: "Book a demo",
     seats: "Up to {n} team members",
-    demo: { name: "Free demo", text: "See Hiilsan set up for your business, with your own menu or products. No payment needed.", cta: "Book a demo" },
     extras: {
-      basic: { blurb: "For a cafe or shop getting started.", points: ["Up to 2 branches", "QR table ordering and order ahead", "Custom quotations and invoices", "Customer loyalty card", "Support by chat and phone"] },
+      basic: { blurb: "For a cafe or shop getting started.", points: ["Up to 2 branches", "QR table ordering and order ahead", "Custom quotations and invoices", "Customer loyalty card", "Win-back reminders by phone notification and email", "Support by chat and phone"] },
       premium: { blurb: "For a busy restaurant or a growing team.", points: ["Up to 10 branches", "Everything in Basic", "AI assistant", "Meeting room", "SMS and WhatsApp messages to customers", "Priority support"] },
-      pro: { blurb: "For larger teams and businesses with many branches.", points: ["Unlimited branches", "Everything in Premium", "Recruitment", "Priority support", "Help setting up and moving your data"] },
+      pro: { blurb: "For larger teams and businesses with many branches.", points: ["Unlimited branches", "Everything in Premium", "Recruitment", "Help setting up and moving your data"] },
     } as Record<string, { blurb: string; points: string[] }>,
     compare: {
       title: "Compare plans",
-      lead: "What each plan gives you, side by side.",
       feature: "What you get",
       yes: "Included",
       no: "Not included",
       seats: "Team members who can sign in",
-      branches: { label: "Branches", values: { basic: "2", premium: "Up to 10", pro: "Unlimited" } as Record<string, string> },
+      branches: { label: "Branches", values: { basic: "Up to 2", premium: "Up to 10", pro: "Unlimited" } as Record<string, string> },
       rows: [
         { label: "QR table ordering: guests scan, order and pay", on: ["basic", "premium", "pro"] },
         { label: "Order ahead, with \"I'm here\" on arrival", on: ["basic", "premium", "pro"] },
@@ -271,10 +254,10 @@ body: "The cashier opens the bill for Table 5. Once the guests pay $2.63 by EVC 
         { label: "Support by chat and phone", on: ["basic", "premium", "pro"] },
         { label: "Priority support", on: ["premium", "pro"] },
         { label: "Help setting up and moving your data", on: ["pro"] },
-        { label: "Free demo before you pay", on: ["basic", "premium", "pro"] },
+        { label: "30-day free trial", on: ["basic", "premium", "pro"] },
       ],
     },
-    yearlyNote: "Pay yearly and save up to {n}%.",    includedTitle: "Every plan includes",
+    includedTitle: "Every plan includes",
     included: [
       "Point of sale that keeps selling when the internet drops",
       "Orders, kitchen tickets, invoices and receipts",
@@ -313,7 +296,7 @@ body: "The cashier opens the bill for Table 5. Once the guests pay $2.63 by EVC 
       },
       {
         q: "Which payments can I record?",
-        a: "Cash, EVC Plus, eDahab, ZAAD, SAHAL, JEEB, MyCash, Premier Wallet, bank transfer and card, as well as methods you add yourself. You can also split a payment or put it on Deyn for customers you trust.",
+        a: "Cash, EVC Plus, eDahab, ZAAD, SAHAL, WAAFI, JEEB, MyCash, Premier Wallet, bank transfer and card, as well as methods you add yourself. You can also split a payment or put it on Deyn for customers you trust.",
       },
       {
         q: "Who can see my business data?",
@@ -323,7 +306,7 @@ body: "The cashier opens the bill for Table 5. Once the guests pay $2.63 by EVC 
   },
   cta: {
     title: "See Hiilsan set up for your business",
-    body: "Book a short demo. We set it up with your own menu or products and show you the till, the QR menu and your daily numbers.",
+    body: "Book a short, free demo. We set it up with your own menu or products and show you the till, the QR menu and your daily numbers.",
     button: "Book a demo",
   },
   footer: {
@@ -409,13 +392,12 @@ const so: Copy = {
     primary: "Ballanso tijaabo",
     secondary: "Raac hal iib",
     note: "Wuxuu diiwaangeliyaa caddaan, EVC Plus, eDahab, ZAAD, SAHAL iyo kuwo kale. Af Ingiriis iyo af Soomaali.",
-    shotAlt: "Shaashadda milkiilaha ee Hiilsan: waxqabadka laamaha maanta, iibka, dalabyada la bixiyay, celceliska biilka, kharashka cuntada iyo faa'iidada, waqtiyada mashquulka iyo iibka saacad kasta.",
+    shotAlt: "Shaashadda milkiilaha ee Hiilsan: waxqabadka laamaha maanta, iibka, dalabyada la bixiyay, celceliska biilka iyo faa'iidada, iibka saacad kasta iyo miisaska la isticmaalayo.",
     phoneAlt: "App-ka adeegaha oo telefoon ku jira, dalabka 0042 ee Miiska 4 oo khasnadda loo diray.",
   },
   story: {
     eyebrow: "Raac hal iib",
     title: "Miiska 5 ilaa wadarta iibka maanta",
-    note: "Raac dalab qado oo ah $2.63, laga bilaabo telefoonka adeegaha ilaa shaashadda milkiilaha.",
     order: "Dalab #0778",
     status: ["Dalab cusub", "Jikada loo diray", "Lagu bixiyay EVC Plus", "Ku jira wadarta laanta"],
     steps: [
@@ -453,7 +435,7 @@ body: "Khasnajigu wuxuu furaa biilka miiska 5. Markay martidu $2.63 ku bixiyaan 
       items: [
         { title: "Ka dalbo menuga", body: "Sawirro, qiimayaal iyo doorashooyin, Af-Soomaali ama Ingiriis. Dalabku si toos ah ayuu khasnadda u gaaraa." },
         { title: "Ciyaar inta ay sugayaan", body: "Su'aalo shan ah iyo giraanta nasiibka. Guushu waxay bixisaa koodh abaalmarin oo shay menugaaga ku jira ah, mar keliya ayaa khasnadda lagu isticmaalaa. Adiga ayaa dooranaya abaalmarinta, fursadda iyo inta maalintii." },
-        { title: "Ku bixi miiska", body: "Martidu waxay ku bixisaa EVC Plus, ZAAD, SAHAL, WAAFI ama eDahab telefoonkeeda, iyadoon biilka sugin." },
+        { title: "Ku bixi miiska", body: "Martidu waxay ku bixisaa telefoonkeeda, iyadoon biilka sugin." },
         { title: "Wac, weydii oo qiimee", body: "U yeer adeegaha, weydii caawiyaha menuga cunto ku saabsan, oo qiimee booqashada. Qiimeyn hooseysa isla markiiba way ku soo gaartaa." },
       ],
     },
@@ -467,7 +449,7 @@ body: "Khasnajigu wuxuu furaa biilka miiska 5. Markay martidu $2.63 ku bixiyaan 
     },
     points: {
       title: "Dhibcaha dib u soo celiya",
-      body: "Daar kaarka daacadnimada, booqasho kasta oo la bixiyay dhibco ayay keentaa. Macaamiishu kaarka telefoonkooda ayay ku hayaan, abaalmarintana dib ayay ugu soo noqdaan.",
+      body: "Daar kaarka daacadnimada, macaamiishuna abaalmarinta ayay ugu soo noqdaan.",
       items: [
         { title: "Dhibco booqasho kasta", body: "Macmiil lambarkiisa telefoonka iibka ku jiro wuxuu dhibco ku helaa inta uu bixiyo. Adiga ayaa go'aamiya inta." },
         { title: "Kaar telefoonkiisa ku jira", body: "Kaarku wuxuu ka furmaa bogga dalabkiisa wuxuuna ku jiraa telefoonkiisa, isagoo muujinaya dhibcihiisa, heerkiisa iyo abaalmarinta xigta." },
@@ -476,6 +458,10 @@ body: "Khasnajigu wuxuu furaa biilka miiska 5. Markay martidu $2.63 ku bixiyaan 
       ],
     },
   },
+  payments: {
+    title: "Si kasta oo macaamiishaadu wax u bixiyaan",
+    lead: "Iibka ku diiwaangeli, laba hab u kala qaybi, ama deyn ku qor macaamiisha aad aaminto.",
+  },
   problems: {
     eyebrow: "Sababta milkiilayaashu u beddelaan",
     title: "Habka hore wuxuu kaa qaadaa lacag aadan arag",
@@ -483,10 +469,6 @@ body: "Khasnajigu wuxuu furaa biilka miiska 5. Markay martidu $2.63 ku bixiyaan 
       {
         before: "Iibku wuxuu ku jiraa buug iyo qof xasuustiis.",
         after: "Iib kasta waxaa lagu diiwaangeliyaa khasnadda, cidda iibisay iyo sida lacagta loo bixiyay.",
-      },
-      {
-        before: "Marna ma hubtid cidda ku leh deynta iyo inta ay tahay.",
-        after: "Deynta macmiil kasta waa la raacaa, xad, xusuusin iyo warbixin aad diri karto.",
       },
       {
         before: "Xiritaanka, lacagtu marna isma waafaqdo, cidna ma garato sababta.",
@@ -505,7 +487,7 @@ body: "Khasnajigu wuxuu furaa biilka miiska 5. Markay martidu $2.63 ku bixiyaan 
         title: "Si dhakhso ah ugu adeeg macaamiisha",
         body: "Khasnad loo dhisay saacadaha mashquulka ah. Sawir barkoodhka ama taabo sawirka, ku dar faallo, qaado lacagta, una gudub macmiilka xiga.",
         points: [
-          "Caddaan, EVC Plus, eDahab, ZAAD, SAHAL, JEEB iyo kuwo kale",
+          "Caddaan, EVC Plus, eDahab, ZAAD, SAHAL, WAAFI iyo kuwo kale",
           "Sawirista barkoodhka, lacag qayb ah iyo lacag la kala qaybiyay",
           "Miisas, adeegayaal iyo shaashad jiko ee makhaayadaha",
           "Iibku wuu socdaa internet la'aan, wuuna is waafajiyaa marka uu soo laabto",
@@ -514,9 +496,9 @@ body: "Khasnajigu wuxuu furaa biilka miiska 5. Markay martidu $2.63 ku bixiyaan 
       {
         key: "credit",
         title: "Maamul deynta macaamiisha",
-        body: "Deynta macmiil kasta waa la hayaa: xad, taariikhda la bixinayo iyo inta uu dib u bixiyay. Waxaad aragtaa cidda ammaan u ah in mar kale la siiyo intaadan haa odhan.",
+        body: "Deynta macmiil kasta waa la hayaa: xad, taariikhda la bixinayo iyo inta uu dib u bixiyay.",
         points: [
-          "Xad deyn iyo taariikh bixin macmiil kasta",
+          "Haraaga qaansheegyada oo deyn lagu hayo",
           "Dhibcaha kalsoonida ka hor intaadan mar kale deynin",
           "Warbixin aad daabici karto ama diri karto",
         ],
@@ -524,7 +506,7 @@ body: "Khasnajigu wuxuu furaa biilka miiska 5. Markay martidu $2.63 ku bixiyaan 
       {
         key: "crm",
         title: "Macaamiisha ka dhig kuwo soo noqda",
-        body: "Arag inta macmiil ee firfircoon, inta ay bil kasta ku bixiyaan iyo macaamiishii joogtada ahaa ee aamusay. Fariin ugu dir si toos ah CRM-ka.",
+        body: "Arag macaamiisha soo noqota, fariinna ugu dir si toos ah CRM-ka.",
         points: [
           "Macaamiisha firfircoon iyo kharashkooda bil kasta",
           "Liiska macaamiishii joogtada ahaa ee aamusay",
@@ -534,33 +516,21 @@ body: "Khasnajigu wuxuu furaa biilka miiska 5. Markay martidu $2.63 ku bixiyaan 
       {
         key: "insights",
         title: "Faham iibkaaga",
-        body: "La soco iibkaaga 30 maalmood ama 12 bilood, arag inta macmiil ee soo noqota iyo sida martidu u dalbato, iyo qoraal gaaban oo sharxaya tirooyinka.",
+        body: "Qoraal gaaban ayaa kuu sharxaya macnaha tirooyinka.",
         points: [
           "Isbeddelka iibka maalin iyo bil kasta",
           "Heerka soo noqoshada iyo kooxaha macaamiisha",
           "Gudaha, gaarsiinta iyo qaadashada oo la isbarbardhigay",
         ],
       },
-      {
-        key: "tables",
-        title: "Miiska ilaa rasiidka",
-        body: "Dooro miiska iyo tirada martida ka hor intaan dalabka la dirin. Marka miisku diyaar u yahay inuu bixiyo, daabac biil faahfaahsan oo leh VAT, daabace rasiid 80 mm ama 58 mm ah.",
-        points: [
-          "Miisas iyo qolal, kuraastooda iyo inay bannaan yihiin",
-          "Biilal faahfaahsan oo leh VAT iyo koodh QR oo nuqul dijitaal ah",
-          "Wuxuu ku daabacaa daabacayaasha rasiidka 80 mm iyo 58 mm",
-        ],
-      },
     ],
     alt: [
-      "Khasnadda Hiilsan, menu-ga iyo sawirrada alaabta bidixda, dalab afar shay ah oo $8.93 ah, EVC Plus oo la doortay dhinaca midig.",
+      "Khasnadda Hiilsan oo ku jirta shaashadda miiska iibka, menu-ga bidixda, dalab shan shay ah oo $6.75 ah dhinaca midig.",
       "Bogga deynta macmiil: waxba laguma leh, xad $715.00, $3,549.88 la deystay oo dib loo bixiyay, dhibcaha kalsoonida 89, iyo taariikhda bixinta.",
       "CRM-ka: 148 macmiil, 23 firfircoon 30-kii maalmood ee la soo dhaafay, 129 macmiil oo joogto ahaa oo aamusay, kharashka 30 maalmood iyo heerka soo noqoshada 26%.",
       "Shaashadda milkiilaha: iibka 30 maalmood, heerka soo noqoshada 26%, 148 macmiil oo loo kala qaybiyay sida ay u iibsadaan, iyo 95% iibka oo gudaha ah.",
-      "Doorashada miiska: siddeed miis iyo kuraastooda, dhammaan bannaan, dalab laba marti ah.",
     ],
     statementAlt: "Warbixin xisaabeed la daabacay oo leh Si buuxda loo bixiyay, iib kasta oo deyn ah iyo lacag-bixin kasta, iyo haraaga mid kasta kadib.",
-    receiptAlt: "Biil shan shay ah, VAT 5%, wadar $12.34 oo lagu bixiyay EVC Plus, iyo koodh QR oo nuqul dijitaal ah.",
     payAlt: "Doorashada habka lacag-bixinta ee telefoonka: caddaan, EVC Plus, eDahab, JEEB, MyCash, ZAAD, SAHAL, xawilaad bangi, kaar iyo Premier Wallet.",
   },
   more: {
@@ -568,10 +538,8 @@ body: "Khasnajigu wuxuu furaa biilka miiska 5. Markay martidu $2.63 ku bixiyaan 
     items: [
       { title: "Shaqada khasnajiga", body: "Marka shaqadu bilaabato, khasnajigu wuxuu lacagta khasnadda ku jirta barbar dhigaa tirintii shaqaalihii ka horreeyay. Wuxuu dalab kaydin karaa si uu mar dambe u dhammaystiro, biil daabici karaa ama iib deyn ah diiwaangelin karaa." },
       { title: "Laamo badan", body: "Maamul hal goob wax ka badan, kana dhex beddel hal akoon." },
-      { title: "La socodka macaamiisha", body: "Arag macaamiisha soo noqota, kuwii joogtada ahaa ee muddo kaa maqnaa iyo kuwa ay dhalashadoodu soo dhowdahay. CRM-ka kala soco cidda aad la xiriiri doonto." },
-      { title: "Qaansheegyo iyo qiimeyn", body: "Qiimeyn u beddel qaansheeg, qaado celin, haraaga deyn ku hay." },
       { title: "Alaab iyo dhicitaan", body: "Alaabtu way yaraataa iib kasta. Alaabta yaraatay iyo tan dhowaan dhacaysa hore ayaa loo arkaa." },
-      { title: "Dalabyo online ah", body: "Macaamiishu waxay ka dalbadaan koodh QR miiska ama boggaaga dukaanka." },
+      { title: "Boggaaga dukaanka", body: "Macaamiishu waxay online uga dalban karaan boggaaga dukaanka." },
     ],
   },
   businesses: {
@@ -596,20 +564,18 @@ body: "Khasnajigu wuxuu furaa biilka miiska 5. Markay martidu $2.63 ku bixiyaan 
     popular: "Inta badan la doorto",
     cta: "Codso bandhig",
     seats: "Ilaa {n} xubnood oo shaqaale ah",
-    demo: { name: "Bandhig bilaash ah", text: "Arag Hiilsan oo loo dejiyay ganacsigaaga, oo leh liiskaaga cuntada ama alaabtaada. Lacag looma baahna.", cta: "Codso bandhig" },
     extras: {
-      basic: { blurb: "Kafateeriyo ama dukaan bilaabaya.", points: ["Ilaa 2 laamood", "Dalbashada miiska QR iyo hore u dalbo", "Qiimeyn (quotation) iyo qaansheegaad gaar ah", "Kaarka daacadnimada macaamiisha", "Taageero chat iyo taleefan ah"] },
+      basic: { blurb: "Kafateeriyo ama dukaan bilaabaya.", points: ["Ilaa 2 laamood", "Dalbashada miiska QR iyo hore u dalbo", "Qiimeyn (quotation) iyo qaansheegaad gaar ah", "Kaarka daacadnimada macaamiisha", "Xasuusin dib u soo celin ah oo telefoon iyo email ah", "Taageero chat iyo taleefan ah"] },
       premium: { blurb: "Makhaayad mashquul ah ama koox koraysa.", points: ["Ilaa 10 laamood", "Wax kasta oo Basic ku jira", "Kaaliyaha AI", "Qolka shirarka", "Fariimaha SMS iyo WhatsApp ee macaamiisha", "Taageero mudnaan leh"] },
-      pro: { blurb: "Kooxo waaweyn iyo ganacsiyo laamo badan leh.", points: ["Laamo aan xad lahayn", "Wax kasta oo Premium ku jira", "Shaqaalaysiinta", "Taageero mudnaan leh", "Caawin dejinta iyo u guurinta xogtaada"] },
+      pro: { blurb: "Kooxo waaweyn iyo ganacsiyo laamo badan leh.", points: ["Laamo aan xad lahayn", "Wax kasta oo Premium ku jira", "Shaqaalaysiinta", "Caawin dejinta iyo u guurinta xogtaada"] },
     },
     compare: {
       title: "Isbarbardhig qorshayaasha",
-      lead: "Waxa qorshe kasta ku siinayo, dhinac dhinac.",
       feature: "Waxa aad hesho",
       yes: "Waa ku jiraa",
       no: "Kuma jiro",
       seats: "Xubnaha kooxda ee geli kara",
-      branches: { label: "Laamaha", values: { basic: "2", premium: "Ilaa 10", pro: "Xad la'aan" } },
+      branches: { label: "Laamaha", values: { basic: "Ilaa 2", premium: "Ilaa 10", pro: "Xad la'aan" } },
       rows: [
         { label: "Dalbashada miiska QR: martidu way iskaan gareeyaan, dalbadaan oo bixiyaan", on: ["basic", "premium", "pro"] },
         { label: "Hore u dalbo, oo leh \"Waan imid\" marka la yimaado", on: ["basic", "premium", "pro"] },
@@ -622,10 +588,10 @@ body: "Khasnajigu wuxuu furaa biilka miiska 5. Markay martidu $2.63 ku bixiyaan 
         { label: "Taageero chat iyo taleefan ah", on: ["basic", "premium", "pro"] },
         { label: "Taageero mudnaan leh", on: ["premium", "pro"] },
         { label: "Caawin dejinta iyo u guurinta xogtaada", on: ["pro"] },
-        { label: "Bandhig bilaash ah ka hor intaadan bixin", on: ["basic", "premium", "pro"] },
+        { label: "30 maalmood oo tijaabo bilaash ah", on: ["basic", "premium", "pro"] },
       ],
     },
-    yearlyNote: "Sanadkii ku bixi oo ilaa {n}% badbaadi.",    includedTitle: "Qorshe kasta wuxuu leeyahay",
+    includedTitle: "Qorshe kasta wuxuu leeyahay",
     included: [
       "Khasnad iibka sii qaadda marka internetku go'o",
       "Dalabyo, tigidhada jikada, qaansheegaadyo iyo rasiidyo",
@@ -664,7 +630,7 @@ body: "Khasnajigu wuxuu furaa biilka miiska 5. Markay martidu $2.63 ku bixiyaan 
       },
       {
         q: "Lacag-bixinnadee ayaan diiwaangelin karaa?",
-        a: "Caddaan, EVC Plus, eDahab, ZAAD, SAHAL, JEEB, MyCash, Premier Wallet, xawilaad bangi iyo kaar, iyo habab aad adigu ku darto. Waxaad sidoo kale kala qaybin kartaa lacagta ama deyn ku qori kartaa macaamiisha aad aaminto.",
+        a: "Caddaan, EVC Plus, eDahab, ZAAD, SAHAL, WAAFI, JEEB, MyCash, Premier Wallet, xawilaad bangi iyo kaar, iyo habab aad adigu ku darto. Waxaad sidoo kale kala qaybin kartaa lacagta ama deyn ku qori kartaa macaamiisha aad aaminto.",
       },
       {
         q: "Yaa arki kara xogta ganacsigayga?",
@@ -674,7 +640,7 @@ body: "Khasnajigu wuxuu furaa biilka miiska 5. Markay martidu $2.63 ku bixiyaan 
   },
   cta: {
     title: "Ku arag Hiilsan alaabtaada",
-    body: "Ballanso tijaabo gaaban. Waxaan ku tusinaa khasnadda, alaabta iyo lacagta maalinta, loo habeeyay ganacsigaaga.",
+    body: "Ballanso tijaabo gaaban oo bilaash ah. Waxaan ku tusinaa khasnadda, alaabta iyo lacagta maalinta, loo habeeyay ganacsigaaga.",
     button: "Ballanso tijaabo",
   },
   footer: {
