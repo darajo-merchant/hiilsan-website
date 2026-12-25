@@ -5,11 +5,16 @@ import { entryLinks, type Locale } from "@/content/copy";
 import { businessTypes, entry } from "@/content/entry";
 import { homeHref } from "@/content/pages";
 import { TrackingLinks } from "./RequestTracking";
+import { BusinessPicture, type Pictured } from "./BusinessPicture";
+import { Go } from "./Sections";
 import { Shot } from "./Shot";
 import { plans, usd } from "@/content/plans";
 import styles from "./EntryPreview.module.css";
 
-const groups = [["business", "type", "staff", "city", "plan", "cycle"], ["name", "phone", "email", "message"]] as const;
+const groups = [["business", "type", "city"], ["name", "phone", "email", "staff", "plan", "cycle", "message"]] as const;
+const extra: string[] = ["staff", "plan", "cycle", "message"]; // asked only when the visitor wants to say more
+// The picture beside the form follows the business type.
+const pictures: Record<string, Pictured> = { general: "shops", supermarket: "shops", retail: "shops", wholesale: "shops", clothing: "clothing", hotel: "hotels" };
 const empty = { business: "", type: "", staff: "", city: "", plan: "", cycle: plans.default_cycle as string, name: "", phone: "", email: "", message: "" };
 
 export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" | "demo" }) {
@@ -17,6 +22,7 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
   const [step, setStep] = useState(0);
   const [values, setValues] = useState(empty);
   const [show, setShow] = useState(false);
+  const [more, setMore] = useState(false);
   const title = useRef<HTMLHeadingElement>(null);
   const t = entry[language];
   const home = homeHref(language);
@@ -27,6 +33,7 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
   const [failed, setFailed] = useState(false);
   const [tracking, setTracking] = useState("preview");
   const submission = useRef("");
+  const picture = pictures[values.type] ?? "restaurants";
   const finished = step === (demo ? 3 : 1);
   const types = Object.entries(businessTypes).map(([id, labels]) => ({ id, label: labels[language === "en" ? 0 : 1] }));
 
@@ -147,18 +154,12 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
               </>
             ) : demo ? (
               <form autoComplete="off" onSubmit={submit}>
-                <ol className={styles.progress}>
-                  {t.steps.map((label, index) => (
-                    <li key={index} aria-current={step === index ? "step" : undefined} data-reached={step >= index}>
-                      {label}
-                    </li>
-                  ))}
-                </ol>
                 <p>{live && step === 2 ? t.review : t.intro[step]}</p>
+                <p className={styles.step}>{t.stepOf.replace("{n}", String(step + 1))}</p>
                 {step < 2 ? (
                   <div className={styles.fields}>
                     {groups[step].map(field => {
-                      if (field === "cycle" && !values.plan) return null;
+                      if ((field === "cycle" && !values.plan) || (extra.includes(field) && !more)) return null;
                       const optional = ["staff", "city", "plan", "cycle", "email", "message"].includes(field);
                       const bind = {
                         value: values[field],
@@ -167,7 +168,7 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
                           setValues({ ...values, [field]: event.target.value }),
                       };
                       return (
-                        <label key={field} className={["staff", "city", "plan", "cycle"].includes(field) ? styles.half : undefined}>
+                        <label key={field} className={["staff", "plan"].includes(field) ? styles.half : undefined}>
                           <span>{t.fields[field]} {optional && field !== "cycle" && <small>{t.optional}</small>}</span>
                           {field === "plan" ? (
                             <select {...bind}>
@@ -193,11 +194,12 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
                             <input {...bind} type="tel" maxLength={40} pattern={String.raw`\+?(?:[0-9] ?){7,15}`} title={t.phoneHint} placeholder="+252 61 000 0000" />
                           ) : (
                             <input {...bind} type={field === "email" ? "email" : "text"} maxLength={field === "name" || field === "city" ? 120 : 150}
-                              pattern={optional ? undefined : ".*\\S.*"} placeholder={field === "business" ? "Hiilsan Café" : undefined} />
+                              pattern={optional ? undefined : ".*\\S.*"} placeholder={field === "business" ? t.example : undefined} />
                           )}
                         </label>
                       );
                     })}
+                    {step === 1 && !more && <button type="button" className={styles.more} onClick={() => setMore(true)}>{t.more}</button>}
                     {step === 1 && (
                       <label className={styles.consent}>
                         <input type="checkbox" checked={whatsapp} onChange={event => setWhatsapp(event.target.checked)} />
@@ -220,12 +222,12 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
                     {index === 1 && whatsapp && <p className={styles.notice}>{t.whatsapp}</p>}
                   </section>
                 ))}
-                <p className={styles.notice}>{live ? <a href="/privacy/">{t.privacy}</a> : t.notice}</p>
                 {failed && <p role="alert">{t.error}</p>}
                 <div className={styles.actions}>
-                  {step > 0 && <button className="btn btn--secondary btn--lg" type="button" disabled={sending} onClick={() => move(step - 1)}>{t.backStep}</button>}
-                  <button className="btn btn--primary btn--lg" type="submit" disabled={sending}>{sending ? t.sending : step < 2 ? t.next : live ? t.send : t.finish} →</button>
+                  {step > 0 && <button className="btn btn--secondary" type="button" disabled={sending} onClick={() => move(step - 1)}>{t.backStep}</button>}
+                  <button className="btn btn--primary btn--go" type="submit" disabled={sending}>{sending ? t.sending : step < 2 ? t.next : live ? t.send : t.finish}<Go /></button>
                 </div>
+                {!live && <p className={styles.notice}>{t.notice}</p>}
               </form>
             ) : (
               <>
@@ -243,13 +245,14 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
                 <button className="btn btn--primary btn--lg" onClick={() => move(1)}>{t.login} →</button>
               </>
             )}
-            {!(finished && demo) && <p className={styles.cross}>{demo ? t.existing : t.newHere} <a href={demo ? entryLinks(language).login : entryLinks(language).demo}>{demo ? t.open : t.demo}</a></p>}
+            {!(finished && demo) && <p className={styles.cross}>{demo ? t.existing : t.newHere} <a href={demo ? entryLinks(language).login : entryLinks(language).demo}>{demo ? t.open : t.demo}</a>{live && <> <a href="/privacy/">{t.privacy}</a></>}</p>}
           </div>
         </section>
-        <aside className={styles.visual}>
+        <aside className={styles.visual} data-demo={demo || undefined}>
+          {demo && <div key={picture} className={styles.picture}><BusinessPicture name={picture} locale={language} /></div>}
           <h2 className="h2">{demo ? t.demoHeading : t.heading}</h2>
           <p>{demo ? t.demoCaption : t.caption}</p>
-          <Shot name={demo ? "till" : "hero"} alt="" sizes="(min-width: 900px) 46vw, 1px" className={demo ? styles.shotPos : styles.shotHero} />
+          {!demo && <Shot name="hero" alt="" sizes="(min-width: 900px) 46vw, 1px" className={styles.shotHero} />}
         </aside>
       </main>
     </div>

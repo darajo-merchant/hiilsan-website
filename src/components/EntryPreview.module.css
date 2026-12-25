@@ -24,31 +24,36 @@
 .content { position: relative; max-width: 470px; margin: auto; min-width: 0; width: 100%; }
 .back { display: inline-block; font-size: .94rem; color: var(--muted); margin-bottom: 28px; }
 .page a:hover, .review button:hover, .password button:hover { text-decoration: underline; text-underline-offset: 4px; }
-.panel h1 { font-size: clamp(2rem, 3vw, 2.65rem); outline: none; margin-bottom: 12px; }
+.panel h1 { font-size: clamp(2.25rem, 3.6vw, 3.25rem); letter-spacing: -0.04em; outline: none; margin-bottom: 12px; }
 .panel > button { width: 100%; margin-top: 24px; }
 .panel > p:not(:first-child), .panel form > p { color: var(--muted); }
-.panel .cross { text-align: center; font-size: .94rem; margin-top: 22px; }
+.panel .cross { font-size: .94rem; margin-top: 28px; }
+.panel .cross a + a { display: table; margin-top: 10px; font-weight: 400; color: var(--muted); }
 .cross a { font-weight: 600; white-space: nowrap; }
-.progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 24px 0 18px; }
-.progress li { font-size: .88rem; line-height: 1.35; color: var(--muted); }
-.progress li::before { content: ""; display: block; margin-bottom: 9px; height: 4px; background: var(--line); border-radius: 3px; }
-.progress li[data-reached="true"]::before { background: var(--ink); }
-.progress li[aria-current] { color: var(--ink); font-weight: 600; }
-.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 14px; margin-top: 24px; }
+.panel form > .step { margin: 28px 0 0; color: var(--hs-purple-600); font-size: .94rem; font-weight: 500; }
+.fields .more { grid-column: 1 / -1; justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--hs-purple-600); font: 500 1rem var(--font); }
+.fields .more:hover { text-decoration: underline; text-underline-offset: 4px; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; margin-top: 16px; }
 .fields label, .passField { grid-column: 1 / -1; font-size: .95rem; color: var(--ink); font-weight: 500; }
 .fields .half { grid-column: auto; }
 .fields small { color: var(--muted); font-size: .8rem; font-weight: 400; }
 .fields input, .fields select, .fields textarea {
   width: 100%;
   display: block;
-  margin-top: 6px;
+  margin-top: 8px;
   border: 1px solid var(--line-strong);
-  border-radius: var(--r-field);
+  border-radius: 12px;
   background: var(--surface);
   font: 400 1rem var(--font);
   color: var(--ink);
-  height: 50px;
-  padding: 0 14px;
+  height: 52px;
+  padding: 0 16px;
+}
+.fields input::placeholder { color: #767c8a; }
+.fields :is(input, select, textarea):hover:not(:focus) { border-color: var(--hs-purple-600); }
+.fields select {
+  appearance: none; padding-inline-end: 44px; text-overflow: ellipsis; cursor: pointer;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e1220' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center / 20px;
 }
 .fields textarea { min-height: 86px; padding-block: 10px; resize: vertical; }
 .fields input:focus, .fields select:focus, .fields textarea:focus { outline: 3px solid var(--hs-purple-50); border-color: var(--hs-purple-600); }
@@ -57,9 +62,8 @@
 .password input { padding-right: 80px; }
 .password button { position: absolute; top: 3px; right: 10px; }
 .notice { margin: 20px 0 12px; font-size: .88rem; }
-.actions { gap: 12px; }
-.actions button { padding-inline: 16px; white-space: normal; line-height: 1.25; }
-.actions button:last-child { flex: 1; }
+.panel .actions { gap: 12px; justify-content: flex-start; margin-top: 28px; }
+.actions > :global(.btn--secondary) { min-height: 0; height: 46px; padding-inline: 20px; }
 .review { margin-top: 16px; border-bottom: 1px solid var(--line); }
 .review dl { margin: 0 0 16px; }
 .review dl div { align-items: baseline; gap: 12px; margin-top: 5px; font-size: .95rem; }
@@ -75,6 +79,13 @@
     background: var(--canvas); border: 1px solid var(--line); border-radius: 16px;
     padding: clamp(32px, 3.6vw, 48px);
   }
+  /* Demo: one large picture, with the words under it */
+  .layout:has([data-demo]) { align-items: start; padding-top: clamp(40px, 8svh, 88px); }
+  .visual[data-demo] { padding: 0; border: 0; background: none; }
+  .picture { border-radius: 28px; overflow: hidden; margin-bottom: 28px; background: var(--hs-purple-50); }
+  .picture > div { height: clamp(380px, 52svh, 520px); }
+  .visual[data-demo] h2 { font-size: clamp(1.5rem, 2vw, 1.875rem); margin-bottom: 8px; }
+  .visual[data-demo] p { margin: 0; max-width: 46ch; }
   .visual h2 { color: var(--ink); margin: 0 0 12px; font-size: clamp(1.75rem, 2.5vw, 2.25rem); }
   .visual p { color: var(--muted); margin: 0 0 32px; max-width: 40ch; font-size: 1rem; }
   .visual picture {
@@ -86,8 +97,6 @@
   .visual picture::after { content: ""; position: absolute; inset-inline-end: 0; }
   .visual .shotHero { align-items: flex-start; background: var(--canvas); }
   .visual .shotHero::after { top: 47.2%; height: 7.8%; width: 1.9%; background: #fff; border-right: 2px solid #f4f6f9; }
-  .visual .shotPos { aspect-ratio: 1898 / 828; align-items: flex-start; background: #f4f6fa; }
-  .visual .shotPos::after { top: 40.8%; height: 10.3%; width: 2.5%; background: #f4f6fa; }
 }
 @media (max-width: 520px) {
   .header { min-height: 64px; }
@@ -95,8 +104,6 @@
   .layout { padding-top: 18px; }
   .back { margin-bottom: 18px; }
   .fields { gap: 14px 10px; margin-top: 18px; }
-  .progress { margin: 18px 0 14px; }
-  .progress li { font-size: .81rem; }
   .panel > p:first-child { position: absolute; top: 0; right: 0; }
 
   .notice { margin-block: 14px 10px; }
@@ -107,12 +114,12 @@
 @media (prefers-reduced-motion: no-preference) {
   .panel > :not(:first-child) { animation: enter .29s var(--ease); }
   .visual { animation: rise .7s cubic-bezier(.2,.7,.2,1); }
-  .progress li[aria-current]::before { transform-origin: left; animation: fill .34s var(--ease); }
   .fields input, .fields select, .fields textarea { transition: border-color .16s; }
 }
+@media (prefers-reduced-motion: no-preference) { .picture > div { animation: show .4s var(--ease); } }
+@keyframes show { from { opacity: 0; } }
 @keyframes enter { from { opacity: .35; transform: translateY(7px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
-@keyframes fill { from { transform: scaleX(0); } }
 
 .fields .consent { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-weight: 400; }
 .fields .consent input { flex: none; width: 19px; height: 19px; margin: 3px 0 0; accent-color: var(--hs-purple-600); cursor: pointer; }

@@ -2389,31 +2389,31 @@ main .plan--popular .btn:focus-visible { outline-color: #fff; outline-offset: -5
 .biz-show__shot[data-on] { opacity: 1; }
 .biz-show__shot:not([data-on]) * { animation: none; }
 .biz-show__shot > div { height: 100%; }
-/* The open type sits on the brand purple; the others stay quiet */
+/* The open type sits on a light panel; the others stay quiet */
 .biz-show__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; align-content: center; }
 .biz-show__list li { border-radius: 16px; transition: background-color 420ms var(--ease); }
-.biz-show__list li[data-on] { background: var(--hs-purple-600); }
-.biz-show__list h3 { font-size: clamp(1.375rem, 1.1rem + 1.1vw, 2rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; }
+.biz-show__list li[data-on] { background: var(--hs-purple-50); }
+.biz-show__list h3 { font-size: clamp(1.25rem, 1.05rem + 0.75vw, 1.625rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; }
 /* Headings change colour under the mouse on this site; here the whole row does */
 .biz-show__list li h3, .biz-show__list li:hover h3, .biz-show__list li h3:hover { width: 100%; background: none; color: inherit; -webkit-text-fill-color: currentColor; }
 .biz-show__list button { display: block; width: 100%; padding: 16px 20px; border: 0; border-radius: 16px; background: none; color: var(--muted); font: inherit; letter-spacing: inherit; text-align: start; cursor: pointer; transition: color 240ms var(--ease), background-color 240ms var(--ease), padding 420ms var(--ease); }
-.biz-show__list li[data-on] button { color: #fff; padding-block: 24px 8px; }
+.biz-show__list li[data-on] button { color: var(--hs-purple-600); padding-block: 20px 6px; }
 .biz-show__more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 420ms var(--ease), opacity 260ms var(--ease); }
 .biz-show__list li[data-on] .biz-show__more { grid-template-rows: 1fr; opacity: 1; }
 .biz-show__more > div { min-height: 0; overflow: hidden; padding-inline: 20px; }
-.biz-show__more p { max-width: 38ch; min-height: 3.2em; color: #e3dcf8; }
-.biz-show__more a { display: inline-block; margin-block: 14px 24px; color: #fff; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.biz-show__more p { color: var(--ink); }
+.biz-show__more a { display: inline-block; margin-block: 10px 20px; color: var(--hs-purple-600); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .biz-show__more a:hover { text-decoration-thickness: 2px; }
 .biz-show__list :is(button, a):focus-visible { outline: 2px solid var(--hs-purple-600); outline-offset: 2px; }
-.biz-show__more a:focus-visible { outline-color: #fff; border-radius: 4px; }
+.biz-show__more a:focus-visible { border-radius: 4px; }
 .biz-show__time { position: absolute; width: 0; height: 0; visibility: hidden; }
-@media (hover: hover) { .biz-show__list li:not([data-on]) button:hover { color: var(--hs-purple-600); background: var(--hs-purple-50); } }
+@media (hover: hover) { .biz-show__list li:not([data-on]) button:hover { color: var(--hs-purple-600); background: var(--canvas); } }
 @media (min-width: 1024px) {
   .biz__head { margin-block-end: 56px; }
-  .biz-show { grid-template-columns: 5fr 7fr; gap: 40px; }
-  .biz-show__stage { order: 1; height: auto; min-height: 540px; }
-  .biz-show__list button { padding-inline: 28px; }
-  .biz-show__more > div { padding-inline: 28px; }
+  .biz-show { grid-template-columns: 6fr 7fr; gap: 40px; }
+  .biz-show__stage { order: 1; height: 440px; }
+  .biz-show__list button { padding-inline: 24px; }
+  .biz-show__more > div { padding-inline: 24px; }
 }
 /* How long a type stays open: an animation nobody sees, so it can wait and carry on */
 @media (prefers-reduced-motion: no-preference) {

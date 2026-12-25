@@ -2,50 +2,38 @@ import type { Locale } from "@/content/copy";
 import s from "./BusinessPicture.module.css";
 
 // One picture per main business type: a thing people there handle every day, in the brand
-// colours; only food keeps its own. No shadows. CSS alone moves them; they stand still for reduced motion.
+// colours; the menu uses a real photo. No shadows. CSS alone moves them; they stand still for reduced motion.
 // Keep what matters between x 62 and 418: narrow screens cut the sides.
 
 export const pictured = ["restaurants", "shops", "clothing", "hotels"] as const;
 export type Pictured = (typeof pictured)[number];
 
 const words = {
-  en: { table: "Table 5", unpaid: "to pay", rice: "RICE", stock: "In stock", guest: "Guest", clean: "Cleaning" },
-  so: { table: "Miiska 5", unpaid: "ma bixin", rice: "BARIIS", stock: "Kaydka", guest: "Marti", clean: "Nadiifin" },
+  en: { table: "Table 5", menu: "Menu", rice: "RICE", stock: "In stock", guest: "Guest", clean: "Cleaning" },
+  so: { table: "Miiska 5", menu: "Cuntada", rice: "BARIIS", stock: "Kaydka", guest: "Marti", clean: "Nadiifin" },
 };
 
 const BARS = [3, 1, 2, 1, 1, 3, 2, 1, 1, 2, 3, 1, 1, 1, 2, 3, 1, 2, 1, 1, 3, 1, 2, 2];
-const SEATED: Record<number, [number, string][]> = {
-  0: [[0, "#a8542f"], [180, "#dfbf7c"]],
-  2: [[90, "#dfbf7c"], [270, "#6f8f4e"], [0, "#a8542f"]],
-  4: [[0, "#dfbf7c"], [90, "#a8542f"], [180, "#6f8f4e"], [270, "#dfbf7c"]],
-};
+// Adds up to the $12.50 on the bill
+const DISHES = [["Suqaar", "$7.00"], ["Casiir mango", "$3.00"], ["Shuwaarmo", "$2.00"], ["Canjeero", "$0.50"]];
 const SHIRTS: [string, number, string][] = [["S", 4, "#2b1b66"], ["M", 9, "#47d1c1"], ["L", 6, "#fbfaff"], ["XL", 0, ""], ["XXL", 2, "#7a62cc"]];
 const ROOMS = ["guest", "free", "guest", "clean", "free", "guest", "free", "free"];
 
-function Room({ t }: { t: (typeof words)["en"] }) {
+function Menu({ t }: { t: (typeof words)["en"] }) {
   return (
     <>
-      <rect width="480" height="340" fill="#e9e6f3" />
-      {[0, 1, 2, 3, 4, 5].map((i) => (
-        <g key={i} transform={`translate(${112 + (i % 3) * 128} ${i < 3 ? 84 : 212})`}>
-          {[0, 90, 180, 270].map((a) => <rect key={a} transform={`rotate(${a})`} x="-17" y="-54" width="34" height="13" rx="5" fill="#9d8bd3" />)}
-          <circle r="38" fill="#492ba5" />
-          {SEATED[i]?.map(([a, food]) => (
-            <g key={a} transform={`rotate(${a})`}>
-              <circle cy="-24" r="10.5" fill="#fff" />
-              <circle cy="-24" r="6" fill={food} />
-              <circle cx="14" cy="-19" r="4" fill="#fff" />
-              <circle cx="14" cy="-19" r="2.8" fill="#a3541f" />
-            </g>
-          ))}
-          <text textAnchor="middle" y="6" fontSize="17" fontWeight="600" fill="#fff">{i + 1}</text>
+      <image href="/screens/menu-mango-800.webp" x="-10" width="227" height="340" preserveAspectRatio="xMidYMid slice" />
+      <rect x="200" width="280" height="340" fill="#f3f0fb" />
+      <text x="222" y="62" fontSize="30" fontWeight="600" letterSpacing="-1" fill="#120b2e">{t.menu}</text>
+      {DISHES.map(([dish, price], i) => (
+        <g key={dish} transform={`translate(0 ${112 + i * 42})`} fontSize="16" fill="#120b2e">
+          <text x="222" fontWeight="500">{dish}</text>
+          <text x="414" textAnchor="end">{price}</text>
         </g>
       ))}
-      <g className={s.bill}>
-        <path d="M124 274h232v44l-8-5-8 5l-8-5-8 5l-8-5-8 5l-8-5-8 5l-8-5-8 5l-8-5-8 5l-8-5-8 5l-8-5-8 5l-8-5-8 5l-8-5-8 5l-8-5-8 5l-8-5-8 5l-8-5-8 5l-8-5-8 5l-8-5z" fill="#fff" />
-        <text x="138" y="299" fontSize="15" fill="#2b2f38">{t.table}</text>
-        <text x="342" y="299" fontSize="15" textAnchor="end" fill="#5f6675"><tspan fontWeight="600" fill="#14171f">$12.50</tspan> {t.unpaid}</text>
-      </g>
+      <rect x="200" y="276" width="280" height="64" fill="#492ba5" />
+      <text x="222" y="314" fontSize="16" fill="#fff">{t.table}</text>
+      <text x="414" y="315" fontSize="20" fontWeight="600" textAnchor="end" fill="#fff">$12.50</text>
     </>
   );
 }
@@ -158,7 +146,7 @@ export function BusinessPicture({ name, locale }: { name: Pictured; locale: Loca
   return (
     <div className={s.pic} aria-hidden="true">
       <svg viewBox="0 0 480 340" preserveAspectRatio="xMidYMid slice">
-        {name === "restaurants" && <Room t={t} />}
+        {name === "restaurants" && <Menu t={t} />}
         {name === "shops" && <Shelf t={t} />}
         {name === "clothing" && <Rail />}
         {name === "hotels" && <Keys t={t} />}

@@ -8,10 +8,9 @@
 @media (min-width: 1024px) { .pic { height: 390px; } }
 
 @media (prefers-reduced-motion: no-preference) {
-  .bill, .laser, .before, .after, .sold {
+  .laser, .before, .after, .sold {
     animation-duration: 6s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-fill-mode: both;
   }
-  .bill { animation-name: bill; }
   .laser { animation-name: scan; }
   .before, .sold { animation-name: before; }
   .after { animation-name: after; }
@@ -21,5 +20,4 @@
 @keyframes scan { 0%, 10% { transform: translateX(0); } 42%, 90% { transform: translateX(104px); } 100% { transform: translateX(0); } }
 @keyframes before { 0%, 46% { opacity: 1; } 52%, 94% { opacity: 0; } 100% { opacity: 1; } }
 @keyframes after { 0%, 46% { opacity: 0; } 52%, 94% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes bill { 0%, 8% { opacity: 0; transform: translateY(-10px); } 18%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
 @keyframes sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
