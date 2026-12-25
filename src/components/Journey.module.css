@@ -3,7 +3,7 @@
 .intro > div { margin-block-end: 0; }
 @media (min-width: 1024px) { .intro { padding-block: 128px 32px; } }
 /* The browser must not remember its place by something in here: the parts move, and a refresh would jump. */
-.journey { position: relative; overflow-anchor: none; --slip: 204px; --ticket: 156px; --step: 82svh; --length: 4.8; --last: 4.6; }
+.journey { position: relative; overflow-anchor: none; --slip: 204px; --ticket: 156px; --step: 82svh; --length: 4.8; --lead: 0; --last: 4.6; }
 .stage { position: relative; }
 .scene { position: relative; display: grid; gap: 40px; padding: 80px var(--gutter); overflow: hidden; isolation: isolate; background: var(--surface); }
 .s2, .s5 { background: var(--canvas); }
@@ -94,7 +94,7 @@
 .over5 { position: absolute; left: -100%; top: 0; width: 210.08%; max-width: none; margin-block-start: -32.32%; overflow: visible; visibility: hidden; pointer-events: none; }
 /* The guest's fingertip on the slip's button. */
 .tap { position: absolute; left: 68%; bottom: 0; width: 10%; margin-block-end: 3.6%; overflow: visible; visibility: hidden; pointer-events: none; }
-.stop, .snap { position: absolute; left: 0; width: 1px; height: 1px; }
+.stop { position: absolute; left: 0; width: 1px; height: 1px; }
 .steps { position: absolute; z-index: 7; left: var(--gutter); bottom: 20px; display: flex; padding: 4px; background: #fff; border: 1px solid var(--line-strong); border-radius: 999px; }
 .now, .over { position: absolute; left: 0; top: 4px; bottom: 4px; border-radius: 999px; transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), width 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms; }
 .now { background: var(--ink); }
@@ -115,7 +115,8 @@
 }
 
 /* Full screen, tied to the scroll. --length steps, matching LENGTH in Journey.tsx. */
-.live { height: calc(100svh + var(--length) * var(--step)); }
+/* The page and the smooth scroll keep 152px free above a link's target; the story fills the screen, so that is taken back. */
+.live { height: calc(100svh + var(--length) * var(--step)); scroll-margin-block-start: -153px; }
 .live .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .live .scene { position: absolute; inset: 0; grid-template-rows: auto minmax(0, 1fr); gap: 20px; padding: calc(var(--header-h) + 24px) var(--gutter) 84px; }
 .live .view { min-height: 0; will-change: transform, opacity; }
@@ -123,11 +124,9 @@
 
 /* Under a finger: one short swipe per place, and each place on its own layer (Journey.tsx moves them whole). */
 @media (hover: none) and (pointer: coarse) {
-  .journey { --step: 75svh; --length: 4.25; --last: 4; }
-  /* The page keeps 80px free above a target; the story fills the screen, so that is taken back. */
-  .live .snap { scroll-snap-stop: always; scroll-margin-block-start: -80px; }
+  .journey { --step: 100svh; --length: 6.5; --lead: 0.5; --last: 4.5; }
   .live .scene { will-change: transform; }
-  .live .s4, .live .s5 { border-radius: 28px 28px 0 0; box-shadow: 0 -10px 36px rgb(14 18 32 / 0.1); }
+  .live .s4, .live .s5 { border-radius: 28px 28px 0 0; border-top: 1px solid var(--line); }
 }
 
 /* Before the scripts start: the same height as the full-screen version and nothing drawn yet,

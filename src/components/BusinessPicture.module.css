@@ -1,68 +1,25 @@
-.pic { position: relative; display: grid; place-items: center; height: 320px; padding: 24px; overflow: hidden; background: var(--hs-purple-50); color: var(--ink); }
-.pic p { margin: 0; }
-.pic b { font-weight: 600; font-variant-numeric: tabular-nums; }
-
-/* Cafes and restaurants: the room, and the one table that still has to pay */
-.floor { align-self: start; width: 100%; max-width: 420px; height: calc(100% - 34px); }
-.floor .top { fill: #fff; }
-.floor .seat { fill: #ddd6f3; }
-.floor text { font-size: 17px; font-weight: 600; fill: var(--ink); }
-.busy .top { fill: var(--hs-purple-600); }
-.busy .seat { fill: var(--hs-purple-600); opacity: 0.45; }
-.floor .busy text { fill: #fff; }
-.due .top { fill: var(--hs-teal); }
-.due .seat { fill: var(--hs-teal); opacity: 0.6; }
-.bill {
-  position: absolute; right: 16px; bottom: 14px; display: flex; gap: 10px; padding: 11px 14px; border-radius: 10px;
-  background: #fff; font-size: 14px; line-height: 1.2; box-shadow: 0 8px 24px rgb(14 18 32 / 0.1);
-}
-.bill span { color: var(--muted); }
-
-/* Shops: a shelf label under the scanner, and the stock going down by one */
-.label { width: min(100%, 300px); padding: 22px; border-radius: 12px; background: #fff; }
-.label p { display: flex; justify-content: space-between; font-size: 16px; }
-.code { position: relative; margin-block: 20px; }
-.code svg { display: block; width: 100%; height: 96px; fill: var(--hs-night); }
-.code i { position: absolute; inset: -8px auto -8px 62%; width: 3px; border-radius: 2px; background: var(--hs-teal); box-shadow: 0 0 0 5px rgb(71 209 193 / 0.22); }
-.count { display: grid; }
-.count span { grid-area: 1 / 1; }
-.count span:first-child { opacity: 0; }
-
-/* Clothing: how many are left in each size and colour */
-.sizes { display: grid; grid-template-columns: minmax(82px, 1.5fr) repeat(4, 1fr); gap: 8px; align-items: center; width: min(100%, 440px); padding: 20px; border-radius: 12px; background: #fff; font-size: 14px; }
-.size { text-align: center; color: var(--muted); }
-.colour { display: flex; align-items: center; gap: 8px; }
-.colour i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--hs-purple-600); }
-.colour i[data-tone="1"] { background: var(--hs-teal); }
-.colour i[data-tone="2"] { background: var(--hs-night); }
-.cell { display: grid; place-items: center; height: 44px; border-radius: 8px; background: var(--hs-purple-50); font-weight: 600; font-variant-numeric: tabular-nums; }
-.cell[data-none] { background: none; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--muted); }
-.cell[data-pick] { background: var(--hs-purple-600); color: #fff; }
-
-/* Hotels: every room and what it is doing now */
-.rooms { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: min(100%, 460px); }
-.rooms li { display: grid; align-content: space-between; height: 112px; padding: 12px; border-radius: 10px; background: #fff; font-size: 13px; color: var(--muted); }
-.rooms b { font-size: 18px; color: var(--ink); }
-.rooms [data-state="guest"] { background: var(--hs-purple-600); color: rgb(255 255 255 / 0.85); }
-.rooms [data-state="guest"] b { color: #fff; }
-.rooms [data-state="clean"] { background: var(--hs-teal); color: var(--hs-night); }
-@media (max-width: 479px) {
-  .pic { padding: 16px; height: 288px; }
-  .rooms { gap: 8px; }
-  .rooms li { padding: 10px 8px; font-size: 12px; }
-  .sizes { padding: 14px; gap: 6px; }
-}
+.pic { height: 300px; overflow: hidden; }
+.pic svg { display: block; width: 100%; height: 100%; }
+.pic text { font-variant-numeric: tabular-nums; }
+.before { opacity: 0; }
+.sold { opacity: 0; }
+.laser { transform: translateX(52px); }
+.hang, .key { transform-box: view-box; }
+@media (min-width: 1024px) { .pic { height: 390px; } }
 
 @media (prefers-reduced-motion: no-preference) {
-  .code i, .count span, .bill, .due .top {
+  .bill, .laser, .before, .after, .sold {
     animation-duration: 6s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-fill-mode: both;
   }
-  .code i { animation-name: scan; }
-  .count span:first-child { animation-name: before; }
-  .count span:last-child { animation-name: after; }
   .bill { animation-name: bill; }
+  .laser { animation-name: scan; }
+  .before, .sold { animation-name: before; }
+  .after { animation-name: after; }
+  .hang, .key { animation-name: sway; animation-duration: 5s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
+  .key { transform-origin: 0 42px; }
 }
-@keyframes scan { 0%, 12% { left: 0%; } 45%, 88% { left: 99%; } 100% { left: 0%; } }
-@keyframes before { 0%, 46% { opacity: 1; } 50%, 94% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes after { 0%, 46% { opacity: 0; } 50%, 94% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes bill { 0%, 8% { opacity: 0; transform: translateY(8px); } 16%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes scan { 0%, 10% { transform: translateX(0); } 42%, 90% { transform: translateX(104px); } 100% { transform: translateX(0); } }
+@keyframes before { 0%, 46% { opacity: 1; } 52%, 94% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes after { 0%, 46% { opacity: 0; } 52%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes bill { 0%, 8% { opacity: 0; transform: translateY(-10px); } 18%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }

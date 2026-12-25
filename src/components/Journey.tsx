@@ -15,7 +15,11 @@ import s from "./Journey.module.css";
 // Timeline units; scene n is settled at time n. The same lengths are --length in the CSS.
 const LENGTH = 4.8;
 const LENGTH_TOUCH = 4.5;
-const SCROLL_TOUCH = 4.25; // --length on a touch screen, where the scroll only picks the place
+// --length on a touch screen, where the scroll only picks the place. The first place rests at the start and the
+// last one at the very end; the others are LEAD further on. That leaves room at both ends for a hard swipe.
+const SCROLL_TOUCH = 6.5;
+const LEAD = 0.5; // --lead
+const SWIPE = 0.04; // how far a finger must go to open the next place, in steps
 const own = (food: { shawarma: string; fries: string }) => ({ no: "0778", lines: [[`1 × ${food.shawarma}`, "$2.00"], [`1 × ${food.fries}`, "$0.50"], ["VAT 5%", "$0.13"]], total: "$2.63" });
 // Other tables' food. Drinks are not made in the kitchen, so none are listed here.
 const others = (food: { rice: string; fish: string; pasta: string; meat: string }) => [
@@ -23,8 +27,8 @@ const others = (food: { rice: string; fish: string; pasta: string; meat: string 
   { no: "0776", lines: [[`1 × ${food.pasta}`, "$2.50"], [`1 × ${food.meat}`, "$3.50"], ["VAT 5%", "$0.30"]], total: "$6.30" },
 ];
 
-// Under a finger the story goes one place at a time: a small swipe brings the next place at once,
-// and it always finishes. While a place is open it gives a little with the finger.
+// Under a finger the story goes one place at a time: every swipe, small or hard, brings the next place
+// at once, and it always finishes.
 const TOUCH = "(hover: none) and (pointer: coarse)";
 
 type Order = { no: string; lines: string[][]; total: string };
@@ -696,16 +700,9 @@ export function Journey({ t, locale }: { t: Copy; locale: Locale }) {
       const give = { y: 0 };
       const lean = gsap.quickTo(give, "y", { duration: 0.45, ease: "power3.out", onUpdate: () => loose.forEach((el) => el.style.setProperty("translate", `0 ${give.y.toFixed(1)}px`, "important")) });
       let place = 0;
-      let heading = 1;
-      let far = 0; // the furthest point in that direction
-      // Only the open place holds the scroll, so a small swipe ends at the new place and a hard flick stops there too.
-      const holds = q<HTMLElement>("[data-hold]");
-      const hold = () => holds.forEach((el, i) => (el.style.scrollSnapAlign = i === place ? "start" : "none"));
-      hold();
       const go = (to: number) => {
         const from = place;
         place = to;
-        hold();
         const end = to === 4 ? LENGTH_TOUCH : to;
         if (fresh) {
           gsap.killTweensOf(tl);
@@ -713,19 +710,57 @@ export function Journey({ t, locale }: { t: Copy; locale: Locale }) {
           return;
         }
         // Nothing moves right after a place has opened, so a step starts where its movement starts.
-        if (to > from) tl.time(Math.max(tl.time(), from + 0.18));
-        gsap.to(tl, { time: end, duration: (to === 4 ? 1.15 : 0.7) + 0.15 * (Math.abs(to - from) - 1), ease: "power2.out", overwrite: true });
+        // When the last step is still playing it simply carries on from there.
+        if (to > from && Math.abs(tl.time() - from) < 0.02) tl.time(from + 0.18);
+        gsap.to(tl, { time: end, duration: (to === 4 ? 1.25 : 0.85) + 0.15 * (Math.abs(to - from) - 1), ease: "power3.out", overwrite: true });
+      };
+      // Every swipe opens one place, counted from where the finger started, however short or hard it is.
+      // Once the page rests, the scroll is lined up with the open place. The stage is pinned, so nobody sees that.
+      let down = false;
+      let swiping = false; // from the first move of a finger until the page rests
+      let start: number | null = null; // where this swipe began; null when it opens nothing (more)
+      let rest = 0;
+      const pinned = () => {
+        const box = section.getBoundingClientRect();
+        return box.top <= 1 && box.bottom >= innerHeight - 1;
+      };
+      // The last place rests at the very end, so that one more swipe leaves the story.
+      const home = (slack: number) => {
+        if (!pinned()) return;
+        const y = place === 4 ? scrollY + section.getBoundingClientRect().bottom - innerHeight - 1 : track.start + 1 + ((place && place + LEAD) / SCROLL_TOUCH) * (track.end - track.start);
+        if (Math.abs(scrollY - y) > slack) scrollTo({ top: y, behavior: "instant" });
+      };
+      const lineUp = () => {
+        if (down) return;
+        swiping = false;
+        start = null;
+        lean(0);
+        home(2);
+      };
+      const wait = () => {
+        clearTimeout(rest);
+        rest = window.setTimeout(lineUp, 140);
       };
       const swipe = (self: ScrollTrigger) => {
         const raw = self.progress * SCROLL_TOUCH;
-        // A tenth of a step is enough, in the direction the finger goes. Turning round takes as much.
-        if ((raw - far) * heading > 0) far = raw;
-        else if (Math.abs(raw - far) > 0.1) [heading, far] = [-heading, raw];
-        const next = Math.min(4, heading > 0 ? Math.max(place, Math.ceil(raw - 0.1)) : Math.min(place, Math.floor(raw + 0.1)));
-        if (next !== place) go(next);
-        lean(self.isActive ? gsap.utils.clamp(-24, 24, (place - raw) * 26) : 0);
+        wait();
+        if (!swiping) {
+          // A link, a refresh or the lining up above: the place is where the page is.
+          const to = Math.min(4, Math.max(0, Math.round(raw - LEAD)));
+          if (to !== place) go(to);
+          return;
+        }
+        if (self.progress === 1 && place < 4) return go(4);
+        if (self.progress === 0 && place > 0) return go(0);
+        if (start === null) return;
+        const moved = raw - start;
+        if (Math.abs(moved) < SWIPE) return lean(-moved * 220);
+        start = null;
+        lean(0);
+        const to = Math.min(4, Math.max(0, place + Math.sign(moved)));
+        if (to !== place) go(to);
       };
-      ScrollTrigger.create({
+      const track = ScrollTrigger.create({
         trigger: section,
         start: "top top",
         end: "bottom bottom",
@@ -737,9 +772,33 @@ export function Journey({ t, locale }: { t: Copy; locale: Locale }) {
           show();
         },
       });
-      const page = document.documentElement;
-      page.style.scrollSnapType = "y proximity";
-      return () => void (page.style.scrollSnapType = "");
+      const touched = () => {
+        down = true;
+        swiping = false;
+        clearTimeout(rest);
+        home(innerHeight / 4); // a new swipe while the last one still rolls
+      };
+      const moving = () => {
+        if (swiping) return;
+        swiping = true;
+        start = pinned() ? track.progress * SCROLL_TOUCH : null;
+      };
+      const lifted = (e: TouchEvent) => {
+        down = e.touches.length > 0;
+        wait();
+      };
+      const on = { passive: true } as const;
+      addEventListener("touchstart", touched, on);
+      addEventListener("touchmove", moving, on);
+      addEventListener("touchend", lifted, on);
+      addEventListener("touchcancel", lifted, on);
+      return () => {
+        clearTimeout(rest);
+        removeEventListener("touchstart", touched);
+        removeEventListener("touchmove", moving);
+        removeEventListener("touchend", lifted);
+        removeEventListener("touchcancel", lifted);
+      };
     }, section);
     const refresh = () => ScrollTrigger.refresh();
     document.fonts?.ready.then(refresh);
@@ -804,8 +863,7 @@ export function Journey({ t, locale }: { t: Copy; locale: Locale }) {
     </div>
     <section id="story" ref={root} className={live ? `${s.journey} ${s.live}` : s.journey} data-wait={live === null || undefined} aria-labelledby="story-title">
       {/* 156px: the space the smooth scroll and the page keep free above a link's target */}
-      {live && j.scenes.map((_, i) => <span key={i} id={`story-${i + 1}`} className={s.stop} style={{ top: `calc(${i === 4 ? "var(--last)" : i} * var(--step) + 156px)` }} />)}
-      {live && j.scenes.map((x, i) => <span key={x.place} className={s.snap} data-hold style={{ top: `calc(${i} * var(--step))` }} />)}
+      {live && j.scenes.map((_, i) => <span key={i} id={`story-${i + 1}`} className={s.stop} style={{ top: `calc(${i === 4 ? "var(--last)" : i ? `(${i} + var(--lead))` : 0} * var(--step) + 156px)` }} />)}
       <div className={s.stage} data-stage>
         <div className={`${s.scene} ${s.s1}`} data-scene>
           {text(0)}

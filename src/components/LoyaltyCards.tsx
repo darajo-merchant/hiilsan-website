@@ -6,7 +6,8 @@ import s from "./LoyaltyCards.module.css";
 
 // The four loyalty cards, in the colours of the guest's card page in the app. The front card
 // slides to the back and the next one comes forward; picking a level brings its card to the
-// front and waits. Without motion Bronze stays in front until someone picks another.
+// front and waits. Pointing at a card in the stack pulls it out and lays it in front; it goes
+// back when the mouse leaves, and a click keeps it. Without motion Bronze stays in front until someone picks another.
 
 const TIERS = ["bronze", "silver", "gold", "platinum"];
 const POINTS = [40, 180, 420, 960];
@@ -19,6 +20,8 @@ export function LoyaltyCards({ points, locale }: { points: Copy["guests"]["point
   const t = words[locale];
   const [{ on, last }, setTurn] = useState({ on: 0, last: -1 });
   const [held, setHeld] = useState(false);
+  const [peek, setPeek] = useState(-1);
+  const shown = peek < 0 ? on : peek;
   const [seen, setSeen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const deck = useRef<HTMLDivElement>(null);
@@ -35,6 +38,11 @@ export function LoyaltyCards({ points, locale }: { points: Copy["guests"]["point
     turn(i);
     setHeld(true);
   };
+  const look = (i: number) => {
+    setTurn((now) => ({ on: now.on, last: -1 }));
+    setPeek(i === on ? -1 : i);
+    setHeld(true);
+  };
   const tilt = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse" || !deck.current) return;
     const r = deck.current.getBoundingClientRect();
@@ -42,6 +50,8 @@ export function LoyaltyCards({ points, locale }: { points: Copy["guests"]["point
     deck.current.style.setProperty("--rx", `${((0.5 - (e.clientY - r.top) / r.height) * 10).toFixed(2)}deg`);
   };
   const level = () => {
+    setPeek(-1);
+    setHeld(false);
     deck.current?.style.removeProperty("--rx");
     deck.current?.style.removeProperty("--ry");
   };
@@ -56,7 +66,7 @@ export function LoyaltyCards({ points, locale }: { points: Copy["guests"]["point
             <button
               key={x.title}
               type="button"
-              aria-pressed={i === on}
+              aria-pressed={i === shown}
               onClick={() => pick(i)}
               onFocus={() => pick(i)}
               onPointerEnter={(e) => e.pointerType === "mouse" && pick(i)}
@@ -68,7 +78,7 @@ export function LoyaltyCards({ points, locale }: { points: Copy["guests"]["point
         </div>
         <div className={s.notes}>
           {points.items.map((x, i) => (
-            <p key={x.title} data-on={i === on || undefined}>{x.body}</p>
+            <p key={x.title} data-on={i === shown || undefined}>{x.body}</p>
           ))}
         </div>
       </div>
@@ -80,6 +90,8 @@ export function LoyaltyCards({ points, locale }: { points: Copy["guests"]["point
               className={s.slot}
               data-back={(i - on + TIERS.length) % TIERS.length}
               data-left={i === last || undefined}
+              data-peek={i === peek || undefined}
+              data-under={(peek >= 0 && i !== peek) || undefined}
               style={{ "--tier": `var(--${k})` } as CSSProperties}
             >
               <div className={s.card} data-tier={k}>
@@ -95,6 +107,24 @@ export function LoyaltyCards({ points, locale }: { points: Copy["guests"]["point
               </div>
             </div>
           ))}
+        </div>
+        {/* What the mouse meets: the places in the stack, which stay put while the cards move. */}
+        <div className={s.places}>
+          {TIERS.map((k, back) => {
+            const i = (on + back) % TIERS.length;
+            return (
+              <div
+                key={k}
+                className={s.slot}
+                data-back={back}
+                onPointerEnter={(e) => e.pointerType === "mouse" && look(i)}
+                onClick={() => {
+                  setPeek(-1);
+                  pick(i);
+                }}
+              />
+            );
+          })}
         </div>
       </div>
     </div>

@@ -4,13 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import type { Copy, Locale } from "@/content/copy";
 import { BusinessPicture, type Pictured } from "./BusinessPicture";
 
-// Home: four business types beside one large picture. The line above the open type fills
-// and then the next one opens. Pointing at a type, or tabbing to it, opens it and waits.
-// Without motion the first type stays open until someone picks another.
+// Home: the names of four business types beside one large picture. Only the open one shows its
+// text, on the brand purple, and after 6 s the next one opens. It waits while a mouse is over the
+// list, and once someone picks a type it stays there. Without motion the first one stays open.
+
+const more = { en: "See what you get", so: "Eeg waxa aad helayso" };
 
 export function BusinessList({ items, href, locale }: { items: Copy["businesses"]["items"]; href: string; locale: Locale }) {
   const [on, setOn] = useState(0);
-  const [held, setHeld] = useState(false);
+  const [picked, setPicked] = useState(false);
+  const [over, setOver] = useState(false);
   const [seen, setSeen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
 
@@ -21,13 +24,8 @@ export function BusinessList({ items, href, locale }: { items: Copy["businesses"
     return () => io.disconnect();
   }, []);
 
-  const pick = (i: number) => {
-    setOn(i);
-    setHeld(true);
-  };
-
   return (
-    <div className="biz-show" ref={box} data-run={(seen && !held) || undefined} data-reveal>
+    <div className="biz-show" ref={box} data-run={!picked || undefined} data-wait={!seen || over || undefined} data-reveal>
       <div className="biz-show__stage">
         {items.map((b, i) => (
           <div key={b.kind} className="biz-show__shot" data-on={i === on || undefined}>
@@ -35,22 +33,35 @@ export function BusinessList({ items, href, locale }: { items: Copy["businesses"
           </div>
         ))}
       </div>
-      <ul className="biz-show__list" onPointerLeave={() => setHeld(false)} onBlur={() => setHeld(false)}>
+      <ul
+        className="biz-show__list"
+        onPointerEnter={(e) => e.pointerType === "mouse" && setOver(true)}
+        onPointerLeave={() => setOver(false)}
+        onFocus={() => setOver(true)}
+        onBlur={() => setOver(false)}
+      >
         {items.map((b, i) => (
           <li key={b.kind} data-on={i === on || undefined}>
-            <span className="biz-show__line" onAnimationEnd={() => setOn((i + 1) % items.length)} />
-            <a
-              href={href + "#" + b.kind}
-              aria-labelledby={"biz-" + b.kind}
-              onPointerEnter={(e) => e.pointerType === "mouse" && pick(i)}
-              onFocus={() => pick(i)}
-            >
-              <h3 id={"biz-" + b.kind}>{b.title}</h3>
-              <p>{b.body}</p>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 12h12M13 7l5 5-5 5" />
-              </svg>
-            </a>
+            <h3>
+              <button
+                type="button"
+                aria-expanded={i === on}
+                aria-controls={"biz-" + b.kind}
+                onClick={() => {
+                  setOn(i);
+                  setPicked(true);
+                }}
+              >
+                {b.title}
+              </button>
+            </h3>
+            <div id={"biz-" + b.kind} className="biz-show__more" inert={i !== on}>
+              <div>
+                <p>{b.body}</p>
+                <a href={href + "#" + b.kind} aria-label={more[locale] + ": " + b.title}>{more[locale]}</a>
+                <i className="biz-show__time" onAnimationEnd={() => setOn((i + 1) % items.length)} />
+              </div>
+            </div>
           </li>
         ))}
       </ul>

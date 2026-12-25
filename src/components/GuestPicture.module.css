@@ -1,70 +1,22 @@
-.pic { position: relative; height: 340px; overflow: hidden; background: var(--hs-purple-50); }
-.pic p { margin: 0; }
-
-/* The guest's phone, standing in the picture and cut off by its lower edge */
-.phone {
-  position: absolute; inset-inline: 0; top: 36px; margin-inline: auto; width: 236px; height: 360px; padding: 20px 18px;
-  background: #fff; border: 7px solid var(--hs-night); border-radius: 38px; color: var(--ink);
-}
-.cafe { font-size: 12px; color: var(--muted); }
-.title { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
-.button {
-  display: grid; place-items: center; height: 42px; border-radius: 999px;
-  background: var(--hs-purple-600); color: #fff; font-size: 14px; font-weight: 500;
-}
-
-.game { position: relative; width: 148px; margin: 14px auto 14px; }
-.wheel { display: block; width: 100%; transform: rotate(0deg); }
-.wheel path { stroke: #fff; stroke-width: 2; }
-.wheel [data-tone="dark"] { fill: var(--hs-purple-600); }
-.wheel [data-tone="light"] { fill: var(--hs-purple-100); }
-.wheel [data-tone="prize"] { fill: var(--hs-teal); }
-.wheel circle { fill: #fff; }
-.game i { position: absolute; top: -7px; left: calc(50% - 8px); border: 8px solid transparent; border-top: 14px solid var(--hs-night); border-bottom: 0; }
-
-.prize, .fee, .way {
-  position: absolute; padding: 10px 14px; border-radius: 12px; background: #fff; color: var(--ink);
-  font-size: 14px; font-weight: 500; line-height: 1.2; box-shadow: 0 8px 24px rgb(14 18 32 / 0.1);
-}
-.prize { top: 118px; right: max(12px, calc(50% - 184px)); white-space: nowrap; }
-.prize::before, .way::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 8px; border-radius: 50%; background: var(--hs-teal); }
-@media (max-width: 479px) { .prize { top: 14px; } }
-
-.steps { list-style: none; margin: 20px 0 22px; padding: 0; display: grid; gap: 18px; }
-.steps li { position: relative; display: flex; align-items: center; gap: 12px; font-size: 15px; }
-.steps svg { width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--hs-purple-600); fill: none; stroke: #fff; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
-.steps li:last-child { font-weight: 600; }
-.steps li:last-child svg { background: var(--hs-teal); stroke: var(--hs-night); }
-.steps li + li::before { content: ""; position: absolute; left: 12px; bottom: 100%; width: 2px; height: 18px; background: var(--hs-purple-100); }
-
-.map { position: absolute; inset: 0; width: 100%; height: 100%; }
-.park { fill: #dcf3ef; }
-.street { fill: none; stroke: #fff; stroke-width: 15; }
-.road, .done { fill: none; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
-.road { stroke: #c9c1ea; }
-.done { stroke: var(--hs-purple-600); stroke-dasharray: 1; stroke-dashoffset: 0.42; }
-.home circle { fill: var(--hs-night); }
-.home path { fill: #fff; stroke: #fff; stroke-width: 2; stroke-linejoin: round; }
-.driver { offset-path: path("M64 300 V214 H176 V136 H292 V92"); offset-distance: 58%; offset-rotate: 0deg; }
-.driver circle { fill: var(--hs-teal); stroke: #fff; stroke-width: 3; }
-.driver path { fill: none; stroke: var(--hs-night); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.fee { top: 20px; left: 20px; display: flex; gap: 14px; }
-.fee b { font-weight: 600; }
-.way { right: 20px; bottom: 20px; }
-
+.pic { height: 340px; overflow: hidden; }
+.pic svg { display: block; width: 100%; height: 100%; }
+.pic text { font-variant-numeric: tabular-nums; }
+.done { stroke-dasharray: 1; stroke-dashoffset: 0.42; }
+.driver { offset-path: path("M116 300V222H224V140H344V96"); offset-distance: 58%; offset-rotate: 0deg; }
+.here { transform-box: fill-box; transform-origin: center; }
 /* Each picture plays its moment and starts again. It holds still under the mouse. */
 @media (prefers-reduced-motion: no-preference) {
-  .wheel, .prize, .driver, .done, .steps li, .here {
+  .wheel, .prize, .driver, .done, .step1, .step2, .here {
     animation-duration: 7s; animation-timing-function: linear; animation-iteration-count: infinite; animation-fill-mode: both;
   }
   .wheel { animation-name: spin; }
   .prize { animation-name: win; }
   .driver { animation-name: drive; }
   .done { animation-name: draw; }
-  .steps li:nth-child(2) { animation-name: second; }
-  .steps li:nth-child(3) { animation-name: third; }
+  .step1 { animation-name: second; }
+  .step2 { animation-name: third; }
   .here { animation-name: press; }
-  .pic:hover :is(.wheel, .prize, .driver, .done, .steps li, .here) { animation-play-state: paused; }
+  .pic:hover :is(.wheel, .prize, .driver, .done, .step1, .step2, .here) { animation-play-state: paused; }
 }
 @keyframes spin { 0% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.3, 0, 0.15, 1); } 60%, 100% { transform: rotate(1440deg); } }
 @keyframes win { 0%, 57% { opacity: 0; transform: translateY(10px); animation-timing-function: ease-out; } 62%, 95% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
