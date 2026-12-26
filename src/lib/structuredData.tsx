@@ -1,6 +1,7 @@
 import type { Locale } from "@/content/copy";
 import { CONTACT_EMAIL, copy } from "@/content/copy";
 import plans from "@/content/plans.json";
+import { SOCIALS } from "@/content/socials";
 
 const SITE_URL = "https://hiilsans.com";
 
@@ -18,6 +19,7 @@ export function StructuredData({ locale }: { locale: Locale }) {
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/brand/hiilsan-app-icon-512.png`,
     email: CONTACT_EMAIL,
+    sameAs: SOCIALS.map((s) => s.href),
     founder: { "@type": "Person", name: "Shuceyb Ali Abdinor" },
     address: { "@type": "PostalAddress", addressLocality: "Mogadishu", addressCountry: "SO" },
     contactPoint: { "@type": "ContactPoint", contactType: "sales", telephone: "+252619501054", email: CONTACT_EMAIL, availableLanguage: ["en", "so"] },

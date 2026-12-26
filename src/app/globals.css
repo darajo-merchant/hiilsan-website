@@ -631,6 +631,9 @@ picture img { width: 100%; height: auto; }
 .footer__top { display: grid; gap: 40px; padding-block-end: 40px; border-block-end: 1px solid rgba(255, 255, 255, 0.12); }
 .footer__brand img { height: 30px; width: auto; }
 .footer__brand p { margin-block-start: 12px; }
+/* 44 px to tap; pulled left so the first mark lines up with the logo */
+.footer__social { display: flex; gap: 4px; margin: 20px 0 0 -12px; }
+.footer__social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-btn); transition: color 150ms var(--ease); }
 .footer__cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
 .footer__h { font-size: 15px; font-weight: 600; color: #fff; margin-block-end: 12px; }
 .footer__cols li { padding-block: 5px; }

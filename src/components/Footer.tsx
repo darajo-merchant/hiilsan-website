@@ -1,6 +1,7 @@
 import type { Copy, Locale } from "@/content/copy";
 import { APP_URL, WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/content/copy";
 import { LangSwitch } from "./LangSwitch";
+import { SocialLinks } from "./SocialLinks";
 import { pageHref, pages } from "@/content/pages";
 import type { PageKey } from "@/content/pages";
 
@@ -14,6 +15,7 @@ export function Footer({ t, locale, current }: { t: Copy; locale: Locale; curren
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/hiilsan-logo-light.svg" alt="Hiilsan" width={128} height={32} />
             <p>{t.footer.tagline}</p>
+            <SocialLinks locale={locale} />
           </div>
           <nav className="footer__cols" aria-label={t.footer.product}>
             <div>
