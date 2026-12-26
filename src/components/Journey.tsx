@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Copy, Locale } from "@/content/copy";
 import { journey } from "@/content/journey";
+import { StoryPath } from "./StoryPath";
 import s from "./Journey.module.css";
 
 // One order slip travels through five places while the visitor scrolls.
@@ -856,10 +857,15 @@ export function Journey({ t, locale }: { t: Copy; locale: Locale }) {
     <div className={`container ${s.intro}`}>
       <div className="section__head" data-reveal>
         <h2 id="story-title" className="h2">
-          {j.title}
+          <span className={s.wide}>{j.title}</span>
+          <span className={s.narrow}>{j.short.title}</span>
         </h2>
-        <p className="section__lead">{j.intro}</p>
+        <p className="section__lead">
+          <span className={s.wide}>{j.intro}</span>
+          <span className={s.narrow}>{j.short.intro}</span>
+        </p>
       </div>
+      <StoryPath places={j.scenes.map((x) => x.place)} />
     </div>
     <section id="story" ref={root} className={live ? `${s.journey} ${s.live}` : s.journey} data-wait={live === null || undefined} aria-labelledby="story-title">
       {/* 156px: the space the smooth scroll and the page keep free above a link's target */}

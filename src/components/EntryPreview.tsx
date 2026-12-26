@@ -5,7 +5,7 @@ import { entryLinks, type Locale } from "@/content/copy";
 import { businessTypes, entry } from "@/content/entry";
 import { homeHref } from "@/content/pages";
 import { TrackingLinks } from "./RequestTracking";
-import { BusinessPicture, type Pictured } from "./BusinessPicture";
+import { DemoPhone } from "./DemoPhone";
 import { Go } from "./Sections";
 import { Shot } from "./Shot";
 import { plans, usd } from "@/content/plans";
@@ -13,8 +13,6 @@ import styles from "./EntryPreview.module.css";
 
 const groups = [["business", "type", "city"], ["name", "phone", "email", "staff", "plan", "cycle", "message"]] as const;
 const extra: string[] = ["staff", "plan", "cycle", "message"]; // asked only when the visitor wants to say more
-// The picture beside the form follows the business type.
-const pictures: Record<string, Pictured> = { general: "shops", supermarket: "shops", retail: "shops", wholesale: "shops", clothing: "clothing", hotel: "hotels" };
 const empty = { business: "", type: "", staff: "", city: "", plan: "", cycle: plans.default_cycle as string, name: "", phone: "", email: "", message: "" };
 
 export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" | "demo" }) {
@@ -33,7 +31,6 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
   const [failed, setFailed] = useState(false);
   const [tracking, setTracking] = useState("preview");
   const submission = useRef("");
-  const picture = pictures[values.type] ?? "restaurants";
   const finished = step === (demo ? 3 : 1);
   const types = Object.entries(businessTypes).map(([id, labels]) => ({ id, label: labels[language === "en" ? 0 : 1] }));
 
@@ -122,10 +119,16 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
     }
   }
 
+  const label = (id: string) => types.find(type => type.id === id)?.label ?? "";
+  const phone = (["business", "type", "name", "phone"] as const).map(field => ({
+    label: t.fields[field], pick: field === "type",
+    value: field === "type" ? label(values.type) : values[field],
+    example: field === "type" ? label(t.sampleForm.type) : t.sampleForm[field],
+  }));
   const done = live ? t.received : t.done;
-  const heading = demo ? (finished ? done : t.demo) : (finished ? t.dashboard : t.welcome);
+  const heading = demo ? (finished ? done : step === 0 ? t.demo : t.steps[step]) : (finished ? t.dashboard : t.welcome);
   return (
-    <div className={styles.page} lang={language}>
+    <div className={styles.page} lang={language} data-demo={demo || undefined}>
       <header className={styles.header}>
         <a href={home} aria-label="Hiilsan">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -143,6 +146,8 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
           <a className={styles.back} href={home}>← {t.back}</a>
           <div key={step} className={styles.panel}>
             {!live && <p className="eyebrow">{t.preview}</p>}
+            {demo && !finished && <p className={styles.step}>{t.stepOf.replace("{n}", String(step + 1))}</p>}
+            {demo && !finished && <div className={styles.bars} aria-hidden="true">{[0, 1, 2].map(n => <i key={n} data-on={n <= step || undefined} />)}</div>}
             <h1 className="h2" ref={title} tabIndex={-1}>{heading}</h1>
             {finished ? (
               <>
@@ -155,7 +160,6 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
             ) : demo ? (
               <form autoComplete="off" onSubmit={submit}>
                 <p>{live && step === 2 ? t.review : t.intro[step]}</p>
-                <p className={styles.step}>{t.stepOf.replace("{n}", String(step + 1))}</p>
                 {step < 2 ? (
                   <div className={styles.fields}>
                     {groups[step].map(field => {
@@ -191,7 +195,7 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
                           ) : field === "staff" ? (
                             <input {...bind} type="number" min="0" max="100000" inputMode="numeric" placeholder="5" />
                           ) : field === "phone" ? (
-                            <input {...bind} type="tel" maxLength={40} pattern={String.raw`\+?(?:[0-9] ?){7,15}`} title={t.phoneHint} placeholder="+252 61 000 0000" />
+                            <input {...bind} type="tel" maxLength={40} pattern={String.raw`\+?(?:[0-9] ?){7,15}`} title={t.phoneHint} placeholder="+252 XX XXX XXXX" />
                           ) : (
                             <input {...bind} type={field === "email" ? "email" : "text"} maxLength={field === "name" || field === "city" ? 120 : 150}
                               pattern={optional ? undefined : ".*\\S.*"} placeholder={field === "business" ? t.example : undefined} />
@@ -245,15 +249,21 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
                 <button className="btn btn--primary btn--lg" onClick={() => move(1)}>{t.login} →</button>
               </>
             )}
-            {!(finished && demo) && <p className={styles.cross}>{demo ? t.existing : t.newHere} <a href={demo ? entryLinks(language).login : entryLinks(language).demo}>{demo ? t.open : t.demo}</a>{live && <> <a href="/privacy/">{t.privacy}</a></>}</p>}
+            {!(finished && demo) && <p className={styles.cross}><span>{demo ? t.existing : t.newHere} <a href={demo ? entryLinks(language).login : entryLinks(language).demo}>{demo ? t.open : t.demo}</a></span>{live && <a href="/privacy/">{t.privacy}</a>}</p>}
           </div>
         </section>
-        <aside className={styles.visual} data-demo={demo || undefined}>
-          {demo && <div key={picture} className={styles.picture}><BusinessPicture name={picture} locale={language} /></div>}
-          <h2 className="h2">{demo ? t.demoHeading : t.heading}</h2>
-          <p>{demo ? t.demoCaption : t.caption}</p>
-          {!demo && <Shot name="hero" alt="" sizes="(min-width: 900px) 46vw, 1px" className={styles.shotHero} />}
-        </aside>
+        {demo ? (
+          <aside className={styles.side}>
+            <DemoPhone title={t.demo} send={t.send} received={done} fields={phone} sent={finished} />
+            {!finished && <p>{phone.some(field => field.value.trim()) ? t.ownCaption : t.demoCaption}</p>}
+          </aside>
+        ) : (
+          <aside className={styles.visual}>
+            <h2 className="h2">{t.heading}</h2>
+            <p>{t.caption}</p>
+            <Shot name="hero" alt="" sizes="(min-width: 900px) 46vw, 1px" className={styles.shotHero} />
+          </aside>
+        )}
       </main>
     </div>
   );

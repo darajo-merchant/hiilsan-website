@@ -27,8 +27,8 @@
 .panel h1 { font-size: clamp(2.25rem, 3.6vw, 3.25rem); letter-spacing: -0.04em; outline: none; margin-bottom: 12px; }
 .panel > button { width: 100%; margin-top: 24px; }
 .panel > p:not(:first-child), .panel form > p { color: var(--muted); }
-.panel .cross { font-size: .94rem; margin-top: 28px; }
-.panel .cross a + a { display: table; margin-top: 10px; font-weight: 400; color: var(--muted); }
+.panel .cross { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 12px; font-size: .875rem; margin-top: 28px; }
+.panel .cross > a { font-weight: 400; color: var(--muted); }
 .cross a { font-weight: 600; white-space: nowrap; }
 .panel form > .step { margin: 28px 0 0; color: var(--hs-purple-600); font-size: .94rem; font-weight: 500; }
 .fields .more { grid-column: 1 / -1; justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--hs-purple-600); font: 500 1rem var(--font); }
@@ -79,13 +79,6 @@
     background: var(--canvas); border: 1px solid var(--line); border-radius: 16px;
     padding: clamp(32px, 3.6vw, 48px);
   }
-  /* Demo: one large picture, with the words under it */
-  .layout:has([data-demo]) { align-items: start; padding-top: clamp(40px, 8svh, 88px); }
-  .visual[data-demo] { padding: 0; border: 0; background: none; }
-  .picture { border-radius: 28px; overflow: hidden; margin-bottom: 28px; background: var(--hs-purple-50); }
-  .picture > div { height: clamp(380px, 52svh, 520px); }
-  .visual[data-demo] h2 { font-size: clamp(1.5rem, 2vw, 1.875rem); margin-bottom: 8px; }
-  .visual[data-demo] p { margin: 0; max-width: 46ch; }
   .visual h2 { color: var(--ink); margin: 0 0 12px; font-size: clamp(1.75rem, 2.5vw, 2.25rem); }
   .visual p { color: var(--muted); margin: 0 0 32px; max-width: 40ch; font-size: 1rem; }
   .visual picture {
@@ -116,10 +109,57 @@
   .visual { animation: rise .7s cubic-bezier(.2,.7,.2,1); }
   .fields input, .fields select, .fields textarea { transition: border-color .16s; }
 }
-@media (prefers-reduced-motion: no-preference) { .picture > div { animation: show .4s var(--ease); } }
-@keyframes show { from { opacity: 0; } }
 @keyframes enter { from { opacity: .35; transform: translateY(7px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 
 .fields .consent { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-weight: 400; }
 .fields .consent input { flex: none; width: 19px; height: 19px; margin: 3px 0 0; accent-color: var(--hs-purple-600); cursor: pointer; }
+
+/* Book a demo: the form on white; beside it, on light purple, a phone filling in the same form */
+.page[data-demo] .header { border: 0; }
+.page[data-demo] .header img { width: auto; height: 32px; } /* its own shape, so it lines up with the form */
+.languages button { transition: color .2s var(--ease); }
+.page[data-demo] .languages { margin-inline-end: -12px; }
+.page[data-demo] .languages button { background: none; }
+.page[data-demo] .languages button[aria-pressed="true"] { color: var(--hs-purple-600); font-weight: 600; }
+.page[data-demo] .panel h1 { font-size: clamp(2.125rem, 2.9vw, 2.75rem); font-weight: 600; }
+.page[data-demo] .panel .step { margin-bottom: 10px; color: var(--muted); font-size: .95rem; }
+.bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 28px; }
+.bars i { height: 4px; border-radius: 4px; background: var(--line); }
+.bars i[data-on] { background: var(--hs-purple-600); }
+.page[data-demo] .actions :global(.btn) { height: 54px; }
+.page[data-demo] .actions :global(.btn--primary) { flex: 1; justify-content: center; }
+/* The label sits inside its field */
+.page[data-demo] .fields { gap: 12px; margin-top: 28px; }
+.page[data-demo] .fields label:not(.consent) {
+  position: relative; display: block; padding: 11px 18px 0; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface);
+  color: var(--muted); font-size: .85rem; font-weight: 500; line-height: 1.3; cursor: text; transition: border-color .2s var(--ease), background-color .2s var(--ease);
+}
+.page[data-demo] .fields label:not(.consent) > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.page[data-demo] .fields label:not(.consent) :is(input, select, textarea) {
+  width: calc(100% + 36px); height: 38px; margin: 0 -18px; padding: 0 18px 8px; border: 0; border-radius: 0 0 14px 14px; outline: 0;
+  background-color: transparent; font-size: 1.0625rem;
+}
+.page[data-demo] .fields label:not(.consent) textarea { height: 88px; padding-top: 4px; }
+.page[data-demo] .fields select { padding-inline-end: 44px; background-position: right 16px top 0; cursor: pointer; }
+.page[data-demo] .fields :is(input, textarea)::placeholder { color: #767c8a; font-weight: 400; }
+.page[data-demo] .fields label:not(.consent):hover { border-color: #a99ad6; }
+.page[data-demo] .fields label:not(.consent):focus-within { border-color: var(--hs-purple-600); box-shadow: inset 0 0 0 1px var(--hs-purple-600); color: var(--hs-purple-600); }
+.page[data-demo] .fields .consent { margin-top: 6px; font-size: .95rem; color: var(--ink-2); }
+
+.side { display: none; }
+@media (min-width: 900px) {
+  .page[data-demo] { display: flex; flex-direction: column; padding-inline-end: 50%; }
+  .page[data-demo] :is(.header, .layout) { width: min(480px, 100% - 64px); margin: 0 auto; }
+  /* Spacing follows the height of the window, so the first step fits without scrolling */
+  .page[data-demo] .header { min-height: clamp(68px, 10svh, 96px); }
+  .page[data-demo] .back { margin-bottom: clamp(14px, 2.6svh, 28px); }
+  .page[data-demo] .bars { margin-bottom: clamp(16px, 2.8svh, 28px); }
+  .page[data-demo] .fields { margin-top: clamp(16px, 2.6svh, 28px); }
+  .page[data-demo] .actions { margin-top: clamp(16px, 2.4svh, 28px); }
+  .page[data-demo] .cross { margin-top: clamp(16px, 2.4svh, 28px); }
+  .page[data-demo] .layout { display: block; min-height: 0; margin-block: auto; padding-block: 0 clamp(20px, 6svh, 72px); }
+  .page[data-demo] .content { max-width: none; padding: 0; }
+  .side { position: fixed; inset: 16px 16px 16px 50%; border-radius: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 24px; background: var(--hs-purple-50); }
+  .side p { margin: 0; color: var(--ink-2); font-size: .95rem; }
+}

@@ -2,6 +2,15 @@
 .intro { padding-block: 72px 24px; }
 .intro > div { margin-block-end: 0; }
 @media (min-width: 1024px) { .intro { padding-block: 128px 32px; } }
+/* Phones get a shorter text and the path of the order (StoryPath.tsx); smaller than the story's own headings. */
+.narrow { display: none; }
+@media (max-width: 639px) {
+  .wide { display: none; }
+  .narrow { display: inline; }
+  .intro { padding-block: 56px 0; }
+  .intro h2 { font-size: 1.875rem; line-height: 1.1; }
+  .intro p { margin-block-start: 10px; font-size: 1.0625rem; }
+}
 /* The browser must not remember its place by something in here: the parts move, and a refresh would jump. */
 .journey { position: relative; overflow-anchor: none; --slip: 204px; --ticket: 156px; --step: 82svh; --length: 4.8; --lead: 0; --last: 4.6; }
 .stage { position: relative; }

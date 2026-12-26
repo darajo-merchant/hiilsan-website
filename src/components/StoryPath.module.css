@@ -1,0 +1,10 @@
+.path { display: none; }
+@media (max-width: 639px) {
+  .path { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); margin: 28px -6px 0; padding: 0; list-style: none; }
+  .path::before, .path::after { content: ""; position: absolute; top: 23px; left: 10%; width: 80%; height: 2px; background: var(--line); }
+  .path::after { background: var(--hs-purple-600); transform: scaleX(var(--p, 1)); transform-origin: left; }
+  .path li { position: relative; z-index: 1; display: grid; justify-items: center; gap: 8px; color: var(--muted); font-size: .8125rem; font-weight: 500; line-height: 1.3; }
+  .path svg { width: 48px; height: 48px; padding: 12px; border-radius: 50%; border: 2px solid var(--line); background: #fff; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: background-color .25s, border-color .25s, color .25s; }
+  .path li[data-on] { color: var(--ink); }
+  .path li[data-on] svg { background: var(--hs-purple-600); border-color: var(--hs-purple-600); color: #fff; }
+}

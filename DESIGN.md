@@ -182,3 +182,6 @@ The home hero (headline and HeroScene) is not part of this pass and stays as it 
 - Business types on the homepage (BusinessList.tsx, 2026-12-26) are light purple cards that stack under the
   header as the page scrolls. Each has one line icon, drawn by the scroll: 6 px purple round lines, white
   inside, one teal part that moves once drawn. The owner asked for icons instead of photos here.
+- Book a demo (EntryPreview.tsx, 2026-12-26) is quiet on purpose: the form on white, and beside it, on a light purple
+  rounded panel, a phone (DemoPhone.tsx) typing an example into the same form. Once the visitor starts, it shows
+  their own answers. Small screens show only the form. Example phone numbers use X's, never digits that look real.

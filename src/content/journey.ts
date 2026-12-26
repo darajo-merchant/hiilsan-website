@@ -9,6 +9,7 @@ import type { Locale } from "./copy";
 export type Journey = {
   title: string;
   intro: string;
+  short: { title: string; intro: string }; // on phones, above the path of the order
   nav: string;
   table: string;
   order: string;
@@ -26,6 +27,7 @@ export const journey: Record<Locale, Journey> = {
   en: {
     title: "The system behind your business",
     intro: "Hiilsan runs the till, stock, payments and reports for cafes, shops, boutiques and hotels. Here is one order in a cafe that uses it.",
+    short: { title: "Follow one order", intro: "Here is one order in a cafe that uses Hiilsan. It also works for shops, boutiques and hotels." },
     nav: "Steps of the story",
     table: "Table 5",
     order: "Order",
@@ -47,6 +49,7 @@ export const journey: Record<Locale, Journey> = {
   so: {
     title: "Nidaamka ka dambeeya ganacsigaaga",
     intro: "Hiilsan wuxuu isku hayaa khasnadda, kaydka, lacag-bixinta iyo warbixinnada kafateeriyada, dukaamada, bootikada iyo hoteellada. Halkan ka arag hal dalab oo ka socda kafateeri isticmaala Hiilsan.",
+    short: { title: "Raac hal dalab", intro: "Halkan ka arag hal dalab oo ka socda kafateeri isticmaala Hiilsan. Wuxuu sidoo kale u shaqeeyaa dukaamada, bootikada iyo hoteellada." },
     nav: "Tallaabooyinka sheekada",
     table: "Miiska 5",
     order: "Dalab",
