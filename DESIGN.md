@@ -172,10 +172,13 @@ The home hero (headline and HeroScene) is not part of this pass and stays as it 
   without scripts or in a window under 560px high the five places are stacked.
 - The one dark band is the payment scene of that story and names the ways to pay as
   small outlined labels under a normal heading (the owner found the very large names too big). Teal is used there only for "and more" and for the way used and the paid slip.
-- Text is not put in boxes. The notebook comparison and the business types are lists with
+- Text is not put in boxes. The notebook comparison and the long business list are lists with
   hairlines. Panels that hold a screen are plain canvas, radius 28, no outline.
 - Buttons and the question helper are pills.
 - The closing call to action is a canvas band across the page with one line and one button.
 - Each idea is told in full on one page and at most once, in short, on the homepage.
   Homepage: hero, the Table 5 story, business types, prices with their limits, three
   questions, demo. The starting steps are on How it works, the full tour on Features, plan contents on Pricing.
+- Business types on the homepage (BusinessList.tsx, 2026-12-26) are light purple cards that stack under the
+  header as the page scrolls. Each has one line icon, drawn by the scroll: 6 px purple round lines, white
+  inside, one teal part that moves once drawn. The owner asked for icons instead of photos here.

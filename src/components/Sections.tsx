@@ -235,8 +235,8 @@ export function Businesses({ t, href, label, locale }: { t: Copy; href: string; 
           <h2 id="biz-title" className="h2">{t.businesses.title}</h2>
           <More href={href} label={label} />
         </div>
-        <BusinessList items={t.businesses.items} href={href} locale={locale} />
       </div>
+      <BusinessList items={t.businesses.items} href={href} locale={locale} />
     </section>
   );
 }
