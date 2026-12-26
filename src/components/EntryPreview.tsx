@@ -11,16 +11,21 @@ import { Shot } from "./Shot";
 import { plans, usd } from "@/content/plans";
 import styles from "./EntryPreview.module.css";
 
-const groups = [["business", "type", "city"], ["name", "phone", "email", "staff", "plan", "cycle", "message"]] as const;
-const extra: string[] = ["staff", "plan", "cycle", "message"]; // asked only when the visitor wants to say more
-const empty = { business: "", type: "", staff: "", city: "", plan: "", cycle: plans.default_cycle as string, name: "", phone: "", email: "", message: "" };
+const groups = [["business", "type", "city", "staff", "branches"], ["plan", "cycle"], ["name", "phone", "email", "message"]] as const;
+const last = groups.length; // the review step
+const unsure = "unsure"; // wants help choosing a plan; sent as no plan
+const branchLimit: Record<string, number> = { basic: 2, premium: 10 }; // Pro has no limit
+const empty = { business: "", type: "", staff: "", branches: "", city: "", plan: "", cycle: plans.default_cycle as string, name: "", phone: "", email: "", message: "" };
+
+function Arrow() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>;
+}
 
 export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" | "demo" }) {
   const [language, setLanguage] = useState(locale);
   const [step, setStep] = useState(0);
   const [values, setValues] = useState(empty);
   const [show, setShow] = useState(false);
-  const [more, setMore] = useState(false);
   const title = useRef<HTMLHeadingElement>(null);
   const t = entry[language];
   const home = homeHref(language);
@@ -31,9 +36,11 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
   const [failed, setFailed] = useState(false);
   const [tracking, setTracking] = useState("preview");
   const submission = useRef("");
-  const finished = step === (demo ? 3 : 1);
+  const finished = step === (demo ? last + 1 : 1);
   const types = Object.entries(businessTypes).map(([id, labels]) => ({ id, label: labels[language === "en" ? 0 : 1] }));
 
+  const chosen = plans.plans.find(p => p.key === values.plan);
+  const stepBack = demo && step > 0 && !finished;
   const focusStep = useRef(false);
   function move(to: number) {
     focusStep.current = true;
@@ -74,7 +81,7 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sending) return;
-    if (!live || step < 2) {
+    if (!live || step < last) {
       move(step + 1);
       return;
     }
@@ -98,9 +105,10 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
           city: values.city,
           phone: values.phone,
           email: values.email,
-          message: values.message,
-          plan: values.plan || null,
-          cycle: values.plan ? values.cycle : null,
+          // The app has no field for branches, so they lead the note.
+          message: ["Branches: " + values.branches, values.message.trim()].filter(Boolean).join("\n"),
+          plan: chosen?.key ?? null,
+          cycle: chosen ? values.cycle : null,
         }),
       });
       const receipt = await response.json();
@@ -111,7 +119,7 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
       setTracking(receipt.tracking);
       setValues({ ...empty, cycle: values.cycle });
       submission.current = "";
-      move(3);
+      move(last + 1);
     } catch {
       setFailed(true);
     } finally {
@@ -143,11 +151,13 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
       </header>
       <main className={styles.layout}>
         <section className={styles.content}>
-          <a className={styles.back} href={home}>← {t.back}</a>
+          {/* On phones this is the only back button: the website from the first step, the step before from the others. */}
+          <a className={styles.back} data-first={!stepBack || undefined} href={home}><Arrow />{t.back}</a>
+          {stepBack && <button type="button" className={styles.stepBack} disabled={sending} onClick={() => move(step - 1)}><Arrow />{t.backStep}</button>}
           <div key={step} className={styles.panel}>
             {!live && <p className="eyebrow">{t.preview}</p>}
             {demo && !finished && <p className={styles.step}>{t.stepOf.replace("{n}", String(step + 1))}</p>}
-            {demo && !finished && <div className={styles.bars} aria-hidden="true">{[0, 1, 2].map(n => <i key={n} data-on={n <= step || undefined} />)}</div>}
+            {demo && !finished && <div className={styles.bars} aria-hidden="true">{[0, 1, 2, 3].map(n => <i key={n} data-on={n <= step || undefined} />)}</div>}
             <h1 className="h2" ref={title} tabIndex={-1}>{heading}</h1>
             {finished ? (
               <>
@@ -159,12 +169,31 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
               </>
             ) : demo ? (
               <form autoComplete="off" onSubmit={submit}>
-                <p>{live && step === 2 ? t.review : t.intro[step]}</p>
-                {step < 2 ? (
+                <p>{live && step === last ? t.review : t.intro[step]}</p>
+                {step === 1 ? (
+                  <div className={styles.plans}>
+                    <div className={styles.cycle} role="radiogroup" aria-label={t.fields.cycle}>
+                      {(["monthly", "yearly"] as const).map(c => (
+                        <label key={c}>
+                          <input type="radio" name="cycle" value={c} checked={values.cycle === c} onChange={() => setValues({ ...values, cycle: c })} />
+                          <span>{t.cycles[c]}{c === "yearly" && <small>{t.save.replace("{n}", String(plans.yearly_saving))}</small>}</span>
+                        </label>
+                      ))}
+                    </div>
+                    {[...plans.plans, null].map(p => (
+                      <label key={p?.key ?? unsure} className={styles.plan}>
+                        <input type="radio" name="plan" required value={p?.key ?? unsure} checked={values.plan === (p?.key ?? unsure)}
+                          onChange={event => setValues({ ...values, plan: event.target.value })} />
+                        <span><strong>{p?.name ?? t.planNone}</strong>
+                          <small>{!p ? t.planHelp : (branchLimit[p.key] ? t.planSize : t.planAny).replace("{staff}", String(p.seats)).replace("{branches}", String(branchLimit[p.key]))}</small></span>
+                        {p && <span className={styles.price}><strong>{usd(p[values.cycle as "monthly" | "yearly"])}</strong><small>{t.aMonth}</small></span>}
+                      </label>
+                    ))}
+                  </div>
+                ) : step < last ? (
                   <div className={styles.fields}>
                     {groups[step].map(field => {
-                      if ((field === "cycle" && !values.plan) || (extra.includes(field) && !more)) return null;
-                      const optional = ["staff", "city", "plan", "cycle", "email", "message"].includes(field);
+                      const optional = field === "message";
                       const bind = {
                         value: values[field],
                         required: !optional,
@@ -172,39 +201,27 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
                           setValues({ ...values, [field]: event.target.value }),
                       };
                       return (
-                        <label key={field} className={["staff", "plan"].includes(field) ? styles.half : undefined}>
-                          <span>{t.fields[field]} {optional && field !== "cycle" && <small>{t.optional}</small>}</span>
-                          {field === "plan" ? (
-                            <select {...bind}>
-                              <option value="">{t.planNone}</option>
-                              {plans.plans.map(p => <option key={p.key} value={p.key}>{p.name}</option>)}
-                            </select>
-                          ) : field === "cycle" ? (
-                            <select {...bind}>
-                              {(["monthly", "yearly"] as const).map(c => (
-                                <option key={c} value={c}>{t.cycles[c]}, {t.perMonth.replace("{price}", usd(plans.plans.find(p => p.key === values.plan)?.[c] ?? 0))}</option>
-                              ))}
-                            </select>
-                          ) : field === "type" ? (
+                        <label key={field} className={["staff", "branches"].includes(field) ? styles.half : ["type", "city"].includes(field) ? styles.pair : undefined}>
+                          <span>{t.fields[field]} {optional && <small>{t.optional}</small>}</span>
+                          {field === "type" ? (
                             <select {...bind}>
                               <option value="">{t.choose}</option>
                               {types.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
                             </select>
                           ) : field === "message" ? (
-                            <textarea {...bind} rows={3} maxLength={1000} />
-                          ) : field === "staff" ? (
-                            <input {...bind} type="number" min="0" max="100000" inputMode="numeric" placeholder="5" />
+                            <textarea {...bind} rows={3} maxLength={900} />
+                          ) : field === "staff" || field === "branches" ? (
+                            <input {...bind} type="number" min="1" max={field === "staff" ? 100000 : 1000} inputMode="numeric" placeholder={field === "staff" ? "5" : "1"} />
                           ) : field === "phone" ? (
                             <input {...bind} type="tel" maxLength={40} pattern={String.raw`\+?(?:[0-9] ?){7,15}`} title={t.phoneHint} placeholder="+252 XX XXX XXXX" />
                           ) : (
                             <input {...bind} type={field === "email" ? "email" : "text"} maxLength={field === "name" || field === "city" ? 120 : 150}
-                              pattern={optional ? undefined : ".*\\S.*"} placeholder={field === "business" ? t.example : undefined} />
+                              pattern={field === "email" ? String.raw`[^@\s]+@[^@\s]+\.[A-Za-z]{2,}` : ".*\\S.*"} placeholder={field === "business" ? t.example : undefined} />
                           )}
                         </label>
                       );
                     })}
-                    {step === 1 && !more && <button type="button" className={styles.more} onClick={() => setMore(true)}>{t.more}</button>}
-                    {step === 1 && (
+                    {step === 2 && (
                       <label className={styles.consent}>
                         <input type="checkbox" checked={whatsapp} onChange={event => setWhatsapp(event.target.checked)} />
                         {t.whatsapp}
@@ -217,19 +234,19 @@ export function EntryPreview({ locale, mode }: { locale: Locale; mode: "login" |
                       <button type="button" disabled={sending} aria-label={t.edit + " " + t.steps[index]} onClick={() => move(index)}>{t.edit}</button>
                     </div>
                     <dl>
-                      {group.map(field => values[field].trim() && (
+                      {group.map(field => values[field].trim() && !(field === "cycle" && !chosen) && (
                         <div key={field}><dt>{t.fields[field]}</dt><dd>{field === "type" ? types.find(type => type.id === values.type)?.label
-                          : field === "plan" ? plans.plans.find(p => p.key === values.plan)?.name
-                          : field === "cycle" ? (values.plan ? t.cycles[values.cycle as "monthly" | "yearly"] : null) : values[field]}</dd></div>
+                          : field === "plan" ? chosen?.name ?? t.planNone
+                          : field === "cycle" && chosen ? `${t.cycles[values.cycle as "monthly" | "yearly"]}, ${t.perMonth.replace("{price}", usd(chosen[values.cycle as "monthly" | "yearly"]))}` : values[field]}</dd></div>
                       ))}
                     </dl>
-                    {index === 1 && whatsapp && <p className={styles.notice}>{t.whatsapp}</p>}
+                    {index === 2 && whatsapp && <p className={styles.notice}>{t.whatsapp}</p>}
                   </section>
                 ))}
                 {failed && <p role="alert">{t.error}</p>}
                 <div className={styles.actions}>
                   {step > 0 && <button className="btn btn--secondary" type="button" disabled={sending} onClick={() => move(step - 1)}>{t.backStep}</button>}
-                  <button className="btn btn--primary btn--go" type="submit" disabled={sending}>{sending ? t.sending : step < 2 ? t.next : live ? t.send : t.finish}<Go /></button>
+                  <button className="btn btn--primary btn--go" type="submit" disabled={sending}>{sending ? t.sending : step < last ? t.next : live ? t.send : t.finish}<Go /></button>
                 </div>
                 {!live && <p className={styles.notice}>{t.notice}</p>}
               </form>
