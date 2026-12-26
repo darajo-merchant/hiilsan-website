@@ -640,8 +640,8 @@ picture img { width: 100%; height: auto; }
 .footer .lang a:hover, .footer .lang a[aria-current="true"] { background: rgba(255, 255, 255, 0.08); color: #fff; }
 @media (min-width: 1024px) {
   .footer { padding-block: 80px 32px; }
-  .footer__top { grid-template-columns: 1fr 1.6fr; }
-  .footer__cols { grid-template-columns: repeat(3, 1fr); }
+  .footer__top { grid-template-columns: 1fr 2.6fr; }
+  .footer__cols { grid-template-columns: repeat(4, auto); justify-content: space-between; }
 }
 
 [dir="rtl"] .icon-dir { transform: scaleX(-1); }

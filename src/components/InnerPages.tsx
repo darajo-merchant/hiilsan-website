@@ -83,6 +83,9 @@ export function PricingPage({ locale }: { locale: Locale }) {
     <Shell t={t} locale={locale} current="pricing">
       <PageHero title={p.pricing.title} lead={p.pricing.lead} />
       <Pricing t={t} head={false} compare />
+      <div className="container">
+        <More href={pageHref(locale, "trust")} label={p.more.trust} />
+      </div>
       <Cta t={t} />
     </Shell>
   );
@@ -95,6 +98,9 @@ export function FaqPage({ locale }: { locale: Locale }) {
     <Shell t={t} locale={locale} current="faq">
       <PageHero title={p.faq.title} lead={p.faq.lead} />
       <Faq t={t} items={[...t.faq.items, ...p.faq.extra]} title="" />
+      <div className="container">
+        <More href={pageHref(locale, "trust")} label={p.more.trust} />
+      </div>
       <Cta t={t} />
     </Shell>
   );

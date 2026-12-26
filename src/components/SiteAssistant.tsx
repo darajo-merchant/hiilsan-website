@@ -125,6 +125,7 @@ export function SiteAssistant({ locale }: { locale: Locale }) {
       businesses: page("businesses"),
       features: page("features"),
       faq: page("faq"),
+    trust: page("trust"),
       about: page("about"),
       whatsapp: wa(q),
       email: `mailto:${CONTACT_EMAIL}`,

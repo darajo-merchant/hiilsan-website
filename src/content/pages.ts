@@ -3,7 +3,7 @@ import type { Locale } from "./copy";
 // Text for the inner pages (How it works, Features, Businesses, Pricing,
 // Questions). The homepage text and the shared sections live in copy.ts.
 
-export type PageKey = "how" | "features" | "businesses" | "pricing" | "faq" | "about" | "contact" | "status";
+export type PageKey = "how" | "features" | "businesses" | "pricing" | "faq" | "about" | "contact" | "status" | "trust";
 
 export const PAGE_SLUG: Record<PageKey, string> = {
   how: "how-it-works",
@@ -14,6 +14,7 @@ export const PAGE_SLUG: Record<PageKey, string> = {
   about: "about",
   contact: "contact",
   status: "status",
+  trust: "trust",
 };
 
 export function homeHref(locale: Locale) {
@@ -42,13 +43,17 @@ type Pages = {
     next: { title: string; body: string };
   };
   status: Head;
+  trust: Head & {
+    items: { title: string; body: string }[];
+    see: { title: string } & Record<"status" | "news" | "help" | "privacy", { label: string; body: string }>;
+  };
   contact: Head & {
     whatsapp: { title: string; body: string; action: string };
     email: { title: string; body: string; action: string };
     demo: { title: string; body: string; action: string };
     language: string;
   };
-  more: { features: string; businesses: string; pricing: string; faq: string; how: string };
+  more: { features: string; businesses: string; pricing: string; faq: string; how: string; trust: string };
 };
 
 const en: Pages = {
@@ -250,6 +255,65 @@ const en: Pages = {
       body: "We're starting with cafes and restaurants, then shops, hotels and the other businesses Hiilsan already runs. As more businesses join, the team grows with them, starting with setup and support. The goal stays simple: a system any business can trust at closing time, wherever the power and the network are unreliable.",
     },
   },
+  trust: {
+    metaTitle: "Trust and safety",
+    metaDescription: "How Hiilsan looks after your business records: who can see them, how they are copied, and what happens if you leave.",
+    title: "How we look after your records",
+    lead: "Your sales, stock and customer credit are the memory of your business. This is how we take care of them.",
+    items: [
+      {
+        title: "Your records belong to you",
+        body: "Everything you record is owned by your business. We do not sell it and we do not use it for advertising."
+      },
+      {
+        title: "Kept apart from other businesses",
+        body: "No other business can see your records. Inside yours, each person sees what their role and branch allow. If our support team opens your account to help you, that is recorded."
+      },
+      {
+        title: "Changes are recorded",
+        body: "We keep a list of sign-ins and changes to records, with the name and the time, for 12 months. Nobody can edit that list from the app."
+      },
+      {
+        title: "Passwords stay secret",
+        body: "We store passwords and till PINs in a form that cannot be turned back, so our own team cannot read them. Repeated wrong passwords pause the sign-in."
+      },
+      {
+        title: "Copies are made all day",
+        body: "Your records are copied to a second place every few minutes. A restore test runs every month to check that the copies work."
+      },
+      {
+        title: "The till keeps selling without internet",
+        body: "If the connection drops, a till that is already open keeps selling. The sales are sent when the internet is back."
+      },
+      {
+        title: "You can take your records with you",
+        body: "If you close your account, you can still get a copy of your records for 90 days. After that we delete them, except what the law says must be kept."
+      },
+      {
+        title: "We tell you when something goes wrong",
+        body: "No system is perfect. If a security problem affects your records, we tell you without delay and help you deal with it."
+      }
+    ],
+    see: {
+      title: "See for yourself",
+      status: {
+        label: "System status",
+        body: "Whether Hiilsan is working right now."
+      },
+      news: {
+        label: "What's new",
+        body: "What we have added and improved."
+      },
+      help: {
+        label: "Help articles",
+        body: "How to do the everyday things, step by step."
+      },
+      privacy: {
+        label: "Privacy policy",
+        body: "What we keep, why, and who else sees it."
+      }
+    }
+  },
   status: {
     metaTitle: "System status",
     metaDescription: "See if Hiilsan is working right now.",
@@ -272,6 +336,7 @@ const en: Pages = {
     pricing: "See plans and prices",
     faq: "See all questions",
     how: "See how it works",
+    trust: "How we look after your records",
   },
 };
 
@@ -474,6 +539,65 @@ const so: Pages = {
       body: "Marka ganacsiyo badan ku soo biiraan, kooxdu way la kortaa, laga bilaabo dejinta iyo taageerada. Waxaan ka bilaabaynaa kafateeriyada iyo makhaayadaha, kadibna dukaamada, hoteellada iyo ganacsiyada kale ee Hiilsan horey u maamulo. Hadafku weli waa fudud yahay: nidaam ganacsi kasta ku kalsoonaan karo waqtiga xiritaanka, meel kasta oo korontadu iyo shabakaddu aysan la isku hallayn karin.",
     },
   },
+  trust: {
+    metaTitle: "Kalsooni iyo ammaan",
+    metaDescription: "Sida Hiilsan u ilaaliso diiwaannada ganacsigaaga: cidda arki karta, sida loo koobiyeeyo, iyo waxa dhaca haddii aad ka tagto.",
+    title: "Sida aan u ilaalino diiwaannadaada",
+    lead: "Iibkaaga, alaabtaada iyo deynta macaamiishu waa xusuusta ganacsigaaga. Sidan ayaan u ilaalinaa.",
+    items: [
+      {
+        title: "Diiwaannada adigaa iska leh",
+        body: "Wax kasta oo aad diiwaangeliso waxaa iska leh ganacsigaaga. Ma iibinno, xayaysiisna uma isticmaalno."
+      },
+      {
+        title: "Waa ka gooni ganacsiyada kale",
+        body: "Ganacsi kale ma arki karo diiwaannadaada. Ganacsigaaga gudihiisa, qof kastaa wuxuu arkaa waxa doorkiisa iyo laantiisu u oggol yihiin. Haddii kooxdayada caawimaaddu furto akoonkaaga si ay kuu caawiso, taas waa la diiwaangeliyaa."
+      },
+      {
+        title: "Isbeddellada waa la diiwaangeliyaa",
+        body: "Waxaan haynaa liis muujinaya gelitaanka iyo isbeddelka diiwaannada, oo leh magaca iyo waqtiga, muddo 12 bilood ah. Cidna app-ka kama beddeli karto liiskaas."
+      },
+      {
+        title: "Furaha sirta ahi waa sir",
+        body: "Furaha sirta ah iyo PIN-ka khasnadda waxaan u kaydinnaa qaab aan dib loo akhrin karin, xataa kooxdayadu ma arki karto. Haddii furaha dhowr jeer la khaldo, gelitaanku wuu istaagaa in muddo ah."
+      },
+      {
+        title: "Koobiyo ayaa la sameeyaa maalintii oo dhan",
+        body: "Diiwaannadaada waxaa dhowrkii daqiiqoba mar loo koobiyeeyaa meel labaad. Bil kasta waxaa la tijaabiyaa in koobiyada dib loo soo celin karo."
+      },
+      {
+        title: "Khasnaddu way iibisaa internet la’aan",
+        body: "Haddii internetku go’o, khasnad hore u furnayd way sii iibin kartaa. Iibka waxaa la diraa marka internetku soo noqdo."
+      },
+      {
+        title: "Diiwaannadaada waad qaadan kartaa",
+        body: "Haddii aad akoonka xirto, 90 maalmood gudahood nuqul ka mid ah diiwaannadaada waad heli kartaa. Kaddib waan tirtirnaa, marka laga reebo waxa sharcigu yiraahdo ha la hayo."
+      },
+      {
+        title: "Waan kuu sheegnaa haddii wax khaldamaan",
+        body: "Nidaam dhammaystiran ma jiro. Haddii dhibaato ammaan ay saamayso diiwaannadaada, dib u dhac la’aan ayaan kuugu sheegnaa, waanan kaa caawinnaa."
+      }
+    ],
+    see: {
+      title: "Adigu eeg",
+      status: {
+        label: "Xaaladda nidaamka",
+        body: "Haddii Hiilsan hadda shaqaynayo."
+      },
+      news: {
+        label: "Maxaa cusub",
+        body: "Waxa aan ku darnay iyo waxa aan hagaajinnay."
+      },
+      help: {
+        label: "Maqaallada caawimaadda",
+        body: "Sida loo sameeyo hawlaha maalinlaha ah, tallaabo tallaabo."
+      },
+      privacy: {
+        label: "Arrimaha gaarka ah",
+        body: "Waxa aan hayno, sababta, iyo cidda kale ee aragta. Waa Ingiriisi."
+      }
+    }
+  },
   status: {
     metaTitle: "Xaaladda nidaamka",
     metaDescription: "Arag haddii Hiilsan hadda shaqaynayo.",
@@ -496,6 +620,7 @@ const so: Pages = {
     pricing: "Arag qorshayaasha iyo qiimaha",
     faq: "Arag su'aalaha oo dhan",
     how: "Arag sida uu u shaqeeyo",
+    trust: "Sida aan u ilaalino diiwaannadaada",
   },
 };
 

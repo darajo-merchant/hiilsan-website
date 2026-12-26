@@ -67,7 +67,7 @@ export type TopicId =
   | "person";
 
 /** Where an answer can send the visitor. Resolved to real links in the component. */
-export type Action = "demo" | "pricing" | "businesses" | "features" | "faq" | "about" | "whatsapp" | "email";
+export type Action = "demo" | "pricing" | "businesses" | "features" | "faq" | "about" | "trust" | "whatsapp" | "email";
 
 export type Topic = {
   q: string; // the question as the visitor would ask it, shown on the chip
@@ -169,6 +169,7 @@ const en: AssistantCopy = {
     businesses: "Business types",
     features: "All features",
     faq: "More questions",
+    trust: "How we look after your records",
     about: "About us",
     whatsapp: "WhatsApp us",
     email: "Email us",
@@ -270,7 +271,7 @@ const en: AssistantCopy = {
     data: {
       q: "Who can see my business data?",
       a: ["Each business's data is kept separate from every other business, and your staff see only what their role allows."],
-      actions: ["faq"],
+      actions: ["trust"],
       next: ["staff", "offline"],
       keys: ["data", "secure", "security", "safe", "privacy", "private", "who can see", "hack", "backup", "my records"],
     },
@@ -668,6 +669,7 @@ const so: AssistantCopy = {
     businesses: "Noocyada ganacsiga",
     features: "Dhammaan adeegyada",
     faq: "Su'aalo kale",
+    trust: "Sida aan u ilaalino diiwaannadaada",
     about: "Nagu saabsan",
     whatsapp: "WhatsApp noogu soo qor",
     email: "Email noo soo dir",
@@ -766,7 +768,7 @@ const so: AssistantCopy = {
     data: {
       q: "Yaa arki kara xogta ganacsigayga?",
       a: ["Xogta ganacsi kasta waa ka gooni ganacsiyada kale, shaqaalahuna waxay arkaan kaliya waxa doorkoodu u oggol yahay."],
-      actions: ["faq"],
+      actions: ["trust"],
       next: ["staff", "offline"],
       keys: ["xog", "xogta", "ammaan", "sir", "arki kara", "badbaado"],
     },

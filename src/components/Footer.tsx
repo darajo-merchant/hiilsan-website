@@ -1,5 +1,5 @@
 import type { Copy, Locale } from "@/content/copy";
-import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/content/copy";
+import { APP_URL, WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/content/copy";
 import { LangSwitch } from "./LangSwitch";
 import { pageHref, pages } from "@/content/pages";
 import type { PageKey } from "@/content/pages";
@@ -33,9 +33,17 @@ export function Footer({ t, locale, current }: { t: Copy; locale: Locale; curren
                 <li><a href={pageHref(locale, "contact")}>{t.nav.contact}</a></li>
                 <li><a href={t.links.demo}>{t.nav.demo}</a></li>
                 <li><a href={t.links.login}>{t.nav.signIn}</a></li>
-                <li><a href={pageHref(locale, "status")}>{pages[locale].status.title}</a></li>
                 <li><a href={`mailto:${t.footer.email}`}>{t.footer.email}</a></li>
                 <li><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" dir="ltr">WhatsApp {WHATSAPP_DISPLAY}</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2 className="footer__h">{t.footer.support}</h2>
+              <ul>
+                <li><a href={`${APP_URL}/help?lang=${locale}`}>{pages[locale].trust.see.help.label}</a></li>
+                <li><a href={`${APP_URL}/whats-new?lang=${locale}`}>{pages[locale].trust.see.news.label}</a></li>
+                <li><a href={pageHref(locale, "status")}>{pages[locale].status.title}</a></li>
+                <li><a href={pageHref(locale, "trust")}>{pages[locale].trust.metaTitle}</a></li>
               </ul>
             </div>
             <div>
