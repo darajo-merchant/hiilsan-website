@@ -1,7 +1,7 @@
 import type { Copy, Locale } from "@/content/copy";
 import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/content/copy";
 import { LangSwitch } from "./LangSwitch";
-import { pageHref } from "@/content/pages";
+import { pageHref, pages } from "@/content/pages";
 import type { PageKey } from "@/content/pages";
 
 export function Footer({ t, locale, current }: { t: Copy; locale: Locale; current?: PageKey }) {
@@ -33,6 +33,7 @@ export function Footer({ t, locale, current }: { t: Copy; locale: Locale; curren
                 <li><a href={pageHref(locale, "contact")}>{t.nav.contact}</a></li>
                 <li><a href={t.links.demo}>{t.nav.demo}</a></li>
                 <li><a href={t.links.login}>{t.nav.signIn}</a></li>
+                <li><a href={pageHref(locale, "status")}>{pages[locale].status.title}</a></li>
                 <li><a href={`mailto:${t.footer.email}`}>{t.footer.email}</a></li>
                 <li><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" dir="ltr">WhatsApp {WHATSAPP_DISPLAY}</a></li>
               </ul>

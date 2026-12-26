@@ -3,7 +3,7 @@ import type { Locale } from "./copy";
 // Text for the inner pages (How it works, Features, Businesses, Pricing,
 // Questions). The homepage text and the shared sections live in copy.ts.
 
-export type PageKey = "how" | "features" | "businesses" | "pricing" | "faq" | "about" | "contact";
+export type PageKey = "how" | "features" | "businesses" | "pricing" | "faq" | "about" | "contact" | "status";
 
 export const PAGE_SLUG: Record<PageKey, string> = {
   how: "how-it-works",
@@ -13,6 +13,7 @@ export const PAGE_SLUG: Record<PageKey, string> = {
   faq: "questions",
   about: "about",
   contact: "contact",
+  status: "status",
 };
 
 export function homeHref(locale: Locale) {
@@ -40,6 +41,7 @@ type Pages = {
     founder: { title: string; body: string[] };
     next: { title: string; body: string };
   };
+  status: Head;
   contact: Head & {
     whatsapp: { title: string; body: string; action: string };
     email: { title: string; body: string; action: string };
@@ -247,6 +249,12 @@ const en: Pages = {
       title: "Where we're going",
       body: "We're starting with cafes and restaurants, then shops, hotels and the other businesses Hiilsan already runs. As more businesses join, the team grows with them, starting with setup and support. The goal stays simple: a system any business can trust at closing time, wherever the power and the network are unreliable.",
     },
+  },
+  status: {
+    metaTitle: "System status",
+    metaDescription: "See if Hiilsan is working right now.",
+    title: "System status",
+    lead: "See if Hiilsan is working right now.",
   },
   contact: {
     metaTitle: "Contact Hiilsan",
@@ -465,6 +473,12 @@ const so: Pages = {
       title: "Halka aan u socono",
       body: "Marka ganacsiyo badan ku soo biiraan, kooxdu way la kortaa, laga bilaabo dejinta iyo taageerada. Waxaan ka bilaabaynaa kafateeriyada iyo makhaayadaha, kadibna dukaamada, hoteellada iyo ganacsiyada kale ee Hiilsan horey u maamulo. Hadafku weli waa fudud yahay: nidaam ganacsi kasta ku kalsoonaan karo waqtiga xiritaanka, meel kasta oo korontadu iyo shabakaddu aysan la isku hallayn karin.",
     },
+  },
+  status: {
+    metaTitle: "Xaaladda nidaamka",
+    metaDescription: "Arag haddii Hiilsan hadda shaqaynayo.",
+    title: "Xaaladda nidaamka",
+    lead: "Arag haddii Hiilsan hadda shaqaynayo.",
   },
   contact: {
     metaTitle: "La xiriir Hiilsan",
