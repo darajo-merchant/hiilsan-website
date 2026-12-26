@@ -172,7 +172,7 @@ export function SiteAssistant({ locale }: { locale: Locale }) {
           {pr?.after.map((p) => (
             <p key={p}>{p}</p>
           ))}
-          {tp.actions && <Links list={tp.actions} />}
+          {tp.actions && <Links list={tp.actions} q={tp.ask ? tp.q : undefined} />}
         </>
       );
     }

@@ -79,7 +79,8 @@ function prepare(topicSets: Record<TopicId, Topic>[]): Prepared[] {
 }
 
 function scoreAll(text: string, topics: Prepared[]) {
-  const flat = ` ${normalise(text).trim().split(" ").map(stem).join(" ")} `;
+  // "Do you support schools?" asks about schools, not about our support.
+  const flat = ` ${normalise(text).replace(" you support ", " you ").trim().split(" ").map(stem).join(" ")} `;
   const words = flat.trim().split(" ").filter((w) => w && !STOP.has(w));
   return topics
     .map(({ id, phrases, words: keys }) => {
@@ -133,6 +134,10 @@ export function answer(question: string, topicSets: Record<TopicId, Topic>[], me
   const nb = flat.match(/ (\d{1,4}) /);
   if (nb && Number(nb[1]) > 0 && (top?.id === "price" || top?.id === "staff") && has(flat, PEOPLE)) return [{ t: "plan", n: Number(nb[1]) }];
 
+  // "Can I pay for Hiilsan with ZAAD?" is about paying us, not about the till.
+  const ours = ranked.find((r) => r.id === "paysub")?.s ?? 0;
+  if (ours >= 5 || (top?.id === "paysub" && ours >= 3)) return [{ t: "topic", id: "paysub" }];
+
   // A named payment method gets a direct yes or no.
   const named = methods.find((m) => has(flat, m.keys.map((k) => normalise(k).trim())));
   if (named && (has(flat, PAY_CONTEXT) || flat.trim().split(" ").length <= 4 || !strong || top?.id === "payments")) {
@@ -154,7 +159,7 @@ export function answer(question: string, topicSets: Record<TopicId, Topic>[], me
 
   const second = ranked[1];
   // Two questions in one message: answer both.
-  if (second && second.s >= 2 && second.s >= top.s * 0.6 && JOIN.some((j) => flat.includes(j) || q.includes(j.trim()))) {
+  if (second && second.s >= 2 && second.s >= top.s * 0.6 && JOIN.some((j) => flat.includes(j) || (/[?,&]/.test(j) && q.replace(/[?!.,\s]+$/, "").includes(j.trim())))) {
     const words = flat.trim().split(" ").filter((w) => !STOP.has(w)).length;
     if (words >= 2) return [{ t: "topic", id: top.id }, { t: "topic", id: second.id }];
   }
